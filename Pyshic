@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn of Pyshic — Modul Interaktif Fisika Kelas X</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff5f7 0%, #ffffff 50%, #ffe4e6 100%);
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    .font-brand {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-style: italic;
+    }
+
+    .math-upright {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-style: normal;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff1f2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fda4af;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f43f5e;
+    }
+
+    /* Flower Canvas Overlay */
+    #flowerCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Blooming Flower Animations */
+    @keyframes bloomPop {
+      0% {
+        transform: scale(0) rotate(-30deg);
+        opacity: 0;
+      }
+      70% {
+        transform: scale(1.12) rotate(6deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-4deg) translateY(0px); }
+      50% { transform: rotate(4deg) translateY(-6px); }
+    }
+
+    .bloom-flower {
+      animation: bloomPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, gentleSway 3.5s ease-in-out infinite 0.9s;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.08), 0 4px 10px -2px rgba(244, 63, 94, 0.04);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-rose-900">
+
+  <!-- Canvas untuk Efek Kelopak Bunga Jatuh -->
+  <canvas id="flowerCanvas"></canvas>
+
+  <!-- Modal Perayaan 100 Poin -->
+  <div id="celebrationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/50 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-lg rounded-3xl bg-white border-2 border-rose-300 p-6 sm:p-8 text-center shadow-2xl overflow-hidden">
+      <!-- Dekorasi Bunga Sudut -->
+      <div class="flex justify-center gap-3 mb-4">
+        <svg class="w-12 h-12 bloom-flower text-rose-500" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="24" r="18" fill="#fda4af"/>
+          <circle cx="74" cy="42" r="18" fill="#fb7185"/>
+          <circle cx="65" cy="70" r="18" fill="#f43f5e"/>
+          <circle cx="35" cy="70" r="18" fill="#fb7185"/>
+          <circle cx="26" cy="42" r="18" fill="#fda4af"/>
+          <circle cx="50" cy="50" r="13" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+        </svg>
+        <svg class="w-16 h-16 bloom-flower text-red-600" style="animation-delay: 0.15s;" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="20" r="20" fill="#f43f5e"/>
+          <circle cx="78" cy="40" r="20" fill="#e11d48"/>
+          <circle cx="68" cy="74" r="20" fill="#be123c"/>
+          <circle cx="32" cy="74" r="20" fill="#e11d48"/>
+          <circle cx="22" cy="40" r="20" fill="#f43f5e"/>
+          <circle cx="50" cy="50" r="15" fill="#fff1f2" stroke="#9f1239" stroke-width="3"/>
+        </svg>
+        <svg class="w-12 h-12 bloom-flower text-pink-500" style="animation-delay: 0.3s;" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="24" r="18" fill="#fda4af"/>
+          <circle cx="74" cy="42" r="18" fill="#fb7185"/>
+          <circle cx="65" cy="70" r="18" fill="#f43f5e"/>
+          <circle cx="35" cy="70" r="18" fill="#fb7185"/>
+          <circle cx="26" cy="42" r="18" fill="#fda4af"/>
+          <circle cx="50" cy="50" r="13" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <span class="inline-block px-3.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold uppercase tracking-wider mb-2">
+        Pencapaian Istimewa • 100+ Poin
+      </span>
+      <h2 class="font-brand text-2xl sm:text-3xl font-extrabold text-rose-900 mb-3">
+        Selamat! Bunga Ilmu Telah Mekar! 🌸
+      </h2>
+      <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+        Luar biasa! Kamu telah mengumpulkan <strong id="modalPointCount" class="text-rose-600">100 Poin Pembelajaran</strong> pada modul Fisika Kelas X. Terus pertahankan semangat belajarmu menghadapi PSAS Ganjil!
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="closeCelebrationModal()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-semibold shadow-lg shadow-rose-500/30 hover:from-rose-600 hover:to-red-700 transition cursor-pointer">
+          Lanjutkan Belajar
+        </button>
+        <button onclick="triggerFlowerBurst(8000)" class="px-5 py-3 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-semibold hover:bg-rose-100 transition cursor-pointer">
+          Tabur Bunga Lagi 🌸
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-40 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 rounded-2xl bg-white border border-rose-200 px-4 py-3 shadow-xl">
+      <span id="toastIcon" class="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-rose-600 font-bold">+5</span>
+      <p id="toastMessage" class="text-sm font-medium text-gray-800">Poin bertambah!</p>
+    </div>
+  </div>
+
+  <!-- Header Utama: Learn of Pyshic -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-rose-600 via-pink-600 to-red-600 text-white shadow-lg shadow-rose-900/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand Title -->
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 shadow-inner">
+            <!-- Ikon Atom & Bunga -->
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"/>
+              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-brand text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Learn of Pyshic
+              </h1>
+              <span class="hidden sm:inline-block px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-white text-rose-600">
+                Kelas X • PSAS
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-rose-100 mt-0.5">
+              Modul Interaktif Fisika Dasar: Hakikat Ilmu, Pengukuran &amp; Kinematika Gerak Lurus
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel Poin Pembelajaran -->
+        <div class="flex flex-wrap items-center gap-3 bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-4 py-2.5">
+          <div class="flex-1 min-w-[160px]">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1">
+              <span class="text-rose-100">Poin Pembelajaran</span>
+              <span class="text-white font-bold"><span id="totalPointsDisplay">0</span> / 100 Poin</span>
+            </div>
+            <div class="w-full h-2.5 bg-rose-950/35 rounded-full overflow-hidden p-0.5">
+              <div id="pointsProgressBar" class="h-full bg-gradient-to-r from-white via-pink-100 to-rose-200 rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <button id="flowerTriggerBtn" onclick="handleFlowerButtonClick()" title="Efek Bunga 100 Poin" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-rose-600 text-xs font-bold shadow hover:bg-rose-50 transition cursor-pointer">
+            <span>🌸</span>
+            <span id="flowerBtnLabel">Target 100</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi Utama -->
+      <nav class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-white/20 overflow-x-auto">
+        <div class="flex items-center gap-2">
+          <button id="tabMateriBtn" onclick="switchMainTab('materi')" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-rose-600 shadow-sm transition cursor-pointer whitespace-nowrap">
+            📖 Materi Lengkap (Bab I–IV)
+          </button>
+          <button id="tabLatihanBtn" onclick="switchMainTab('latihan')" class="px-4 py-2 rounded-xl text-sm font-bold text-white/90 hover:bg-white/15 transition cursor-pointer whitespace-nowrap">
+            ✍️ Latihan Soal &amp; Evaluasi (20 Soal)
+          </button>
+        </div>
+        <button onclick="resetAllProgress()" class="px-3 py-1.5 rounded-xl text-xs font-medium text-rose-100 hover:text-white hover:bg-white/15 transition cursor-pointer whitespace-nowrap">
+          ↺ Reset Poin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: MATERI LENGKAP ==================== -->
+    <section id="sectionMateri" class="space-y-6">
+      <!-- Banner Tujuan Pembelajaran -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 border-l-8 border-l-rose-500">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Panduan Belajar • PSAS Ganjil TP. 2026–2027</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-1">Tujuan Pembelajaran Modul</h2>
+            <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+              Peserta didik mampu memahami hakikat fisika sebagai produk, proses, dan sikap ilmiah; mengidentifikasi besaran, satuan SI, dan dimensi; menerapkan prinsip pengukuran menggunakan alat ukur panjang serta aturan angka penting; serta menganalisis besaran gerak dalam GLB, GLBB, dan gerak vertikal.
+            </p>
+          </div>
+          <div class="shrink-0 bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-rose-600">Bonus Membaca</div>
+            <div class="text-lg font-extrabold text-rose-700">+5 Poin / Bab</div>
+            <div class="text-[11px] text-gray-500">Klik tombol selesai di tiap bab</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-navigasi Bab -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="selectChapter(1)" id="chapBtn1" class="chap-nav-btn text-left p-3.5 rounded-2xl border-2 border-rose-500 bg-white shadow-sm transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-600 uppercase">Bab I</span>
+            <span id="chapBadge1" class="text-[11px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">Belum dibaca</span>
+          </div>
+          <div class="font-bold text-sm text-gray-900 mt-1">Hakikat Ilmu Fisika</div>
+        </button>
+
+        <button onclick="selectChapter(2)" id="chapBtn2" class="chap-nav-btn text-left p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-white transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-600 uppercase">Bab II</span>
+            <span id="chapBadge2" class="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 font-semibold">Belum dibaca</span>
+          </div>
+          <div class="font-bold text-sm text-gray-900 mt-1">Besaran, Satuan &amp; AP</div>
+        </button>
+
+        <button onclick="selectChapter(3)" id="chapBtn3" class="chap-nav-btn text-left p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-white transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-600 uppercase">Bab III</span>
+            <span id="chapBadge3" class="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 font-semibold">Belum dibaca</span>
+          </div>
+          <div class="font-bold text-sm text-gray-900 mt-1">Pengukuran &amp; Alat Ukur</div>
+        </button>
+
+        <button onclick="selectChapter(4)" id="chapBtn4" class="chap-nav-btn text-left p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-white transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-600 uppercase">Bab IV</span>
+            <span id="chapBadge4" class="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 font-semibold">Belum dibaca</span>
+          </div>
+          <div class="font-bold text-sm text-gray-900 mt-1">Kinematika Gerak 1D</div>
+        </button>
+      </div>
+
+      <!-- BAB I -->
+      <article id="chapterContent1" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-rose-100 pb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-2">Bab I</span>
+          <h2 class="text-2xl font-extrabold text-rose-950">Hakikat Ilmu Fisika dan Metode Ilmiah</h2>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-rose-700 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span> 1. Pengertian Ilmu Fisika
+          </h3>
+          <p class="text-gray-700 leading-relaxed">
+            <strong>Fisika</strong> adalah cabang ilmu pengetahuan alam (sains) yang mempelajari gejala alam tidak hidup atau materi dalam lingkup ruang dan waktu, serta interaksi antara materi dan energi. Melalui pengamatan empiris dan penalaran matematis, fisika merumuskan hukum-hukum dasar yang menjelaskan cara kerja alam semesta mulai dari partikel subatomik hingga galaksi.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-bold text-rose-700 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span> 2. Tiga Pilar Hakikat Fisika
+          </h3>
+          <p class="text-gray-700">Sebagai bagian dari sains, hakikat ilmu fisika dikelompokkan menjadi tiga unsur utama yang saling berkaitan:</p>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-5 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-600">A Body of Knowledge</div>
+              <h4 class="text-base font-bold text-gray-900">Fisika sebagai Produk</h4>
+              <p class="text-sm text-gray-700 leading-relaxed">
+                Kumpulan pengetahuan yang dihasilkan para ilmuwan dari penyelidikan ilmiah, meliputi:
+              </p>
+              <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                <li><strong>Fakta:</strong> Keadaan nyata suatu benda/gejala (misalnya es mencair pada suhu <span class="math">0 °C</span>).</li>
+                <li><strong>Konsep:</strong> Abstraksi dari berbagai kejadian (misalnya kecepatan, gaya, suhu).</li>
+                <li><strong>Prinsip:</strong> Generalisasi hubungan antarkonsep (misalnya prinsip Archimedes).</li>
+                <li><strong>Hukum:</strong> Prinsip spesifik yang berlaku universal dalam kondisi tertentu (misalnya Hukum II Newton).</li>
+                <li><strong>Rumus/Persamaan:</strong> Pernyataan matematis suatu hukum (misalnya <span class="math">F = m × a</span>).</li>
+                <li><strong>Teori:</strong> Penjelasan komprehensif atas fenomena alam berdasarkan bukti kuat (misalnya teori relativitas).</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl bg-pink-50/70 border border-pink-200 p-5 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-pink-600">A Way of Investigating</div>
+              <h4 class="text-base font-bold text-gray-900">Fisika sebagai Proses</h4>
+              <p class="text-sm text-gray-700 leading-relaxed">
+                Cara atau langkah sistematis yang ditempuh ilmuwan untuk memperoleh produk fisika melalui <strong>metode ilmiah</strong> secara berurutan:
+              </p>
+              <ol class="text-sm text-gray-700 space-y-1.5 list-decimal pl-4">
+                <li>Melakukan observasi / pengamatan awal.</li>
+                <li>Merumuskan masalah.</li>
+                <li>Menyusun hipotesis (dugaan sementara).</li>
+                <li>Merancang dan melakukan eksperimen untuk menguji hipotesis.</li>
+                <li>Mengumpulkan serta menganalisis data.</li>
+                <li>Menarik kesimpulan.</li>
+              </ol>
+            </div>
+
+            <div class="rounded-2xl bg-red-50/60 border border-red-200 p-5 space-y-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-red-600">A Way of Thinking</div>
+              <h4 class="text-base font-bold text-gray-900">Fisika sebagai Sikap</h4>
+              <p class="text-sm text-gray-700 leading-relaxed">
+                Karakter dan nilai moral yang harus dimiliki peneliti selama bekerja ilmiah, meliputi:
+              </p>
+              <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                <li>Rasa ingin tahu yang tinggi.</li>
+                <li><strong>Objektif:</strong> Jujur terhadap data apa adanya tanpa manipulasi.</li>
+                <li>Terbuka terhadap kritik dan pendapat baru.</li>
+                <li>Teliti, tekun, dan ulet dalam percobaan.</li>
+                <li>Bertanggung jawab terhadap keselamatan kerja di laboratorium.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-rose-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(1)" id="readBtn1" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-sm font-bold shadow hover:from-rose-600 hover:to-red-700 transition cursor-pointer">
+            ✓ Tandai Bab I Selesai Dibaca (+5 Poin)
+          </button>
+          <button onclick="selectChapter(2)" class="px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold hover:bg-rose-100 transition cursor-pointer">
+            Lanjut ke Bab II →
+          </button>
+        </div>
+      </article>
+
+      <!-- BAB II -->
+      <article id="chapterContent2" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-rose-100 pb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-2">Bab II</span>
+          <h2 class="text-2xl font-extrabold text-rose-950">Besaran, Satuan, Dimensi, dan Angka Penting</h2>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-rose-700">1. Besaran Pokok dan Besaran Turunan</h3>
+          <p class="text-gray-700 leading-relaxed">
+            <strong>Besaran</strong> adalah segala sesuatu yang dapat diukur dan dinyatakan dengan angka serta satuan. Berdasarkan penyusunnya, besaran dibagi menjadi <strong>besaran pokok</strong> (besaran dasar yang satuannya ditetapkan lebih dahulu) dan <strong>besaran turunan</strong> (besaran yang diturunkan dari satu atau lebih besaran pokok).
+          </p>
+
+          <div class="overflow-x-auto rounded-2xl border border-rose-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-gradient-to-r from-rose-600 to-red-600 text-white">
+                <tr>
+                  <th class="px-4 py-3">No</th>
+                  <th class="px-4 py-3">Besaran Pokok</th>
+                  <th class="px-4 py-3">Satuan SI</th>
+                  <th class="px-4 py-3">Lambang Satuan</th>
+                  <th class="px-4 py-3">Lambang Dimensi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rose-100 bg-white">
+                <tr class="hover:bg-rose-50/50"><td class="px-4 py-2.5">1</td><td class="px-4 py-2.5 font-medium">Panjang</td><td class="px-4 py-2.5">meter</td><td class="px-4 py-2.5 font-mono">m</td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[L]</td></tr>
+                <tr class="bg-rose-50/30 hover:bg-rose-50/50"><td class="px-4 py-2.5">2</td><td class="px-4 py-2.5 font-medium">Massa</td><td class="px-4 py-2.5">kilogram</td><td class="px-4 py-2.5 font-mono">kg</td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[M]</td></tr>
+                <tr class="hover:bg-rose-50/50"><td class="px-4 py-2.5">3</td><td class="px-4 py-2.5 font-medium">Waktu</td><td class="px-4 py-2.5">sekon</td><td class="px-4 py-2.5 font-mono">s</td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[T]</td></tr>
+                <tr class="bg-rose-50/30 hover:bg-rose-50/50"><td class="px-4 py-2.5">4</td><td class="px-4 py-2.5 font-medium">Suhu</td><td class="px-4 py-2.5">kelvin</td><td class="px-4 py-2.5 font-mono">K</td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[θ]</td></tr>
+                <tr class="hover:bg-rose-50/50"><td class="px-4 py-2.5">5</td><td class="px-4 py-2.5 font-medium">Kuat Arus Listrik</td><td class="px-4 py-2.5">ampere</td><td class="px-4 py-2.5 font-mono">A</td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[I]</td></tr>
+                <tr class="bg-rose-50/30 hover:bg-rose-50/50"><td class="px-4 py-2.5">6</td><td class="px-4 py-2.5 font-medium">Intensitas Cahaya</td><td class="px-4 py-2.5">kandela</td><td class="px-4 py-2.5 font-mono">cd</td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[J]</td></tr>
+                <tr class="hover:bg-rose-50/50"><td class="px-4 py-2.5">7</td><td class="px-4 py-2.5 font-medium">Jumlah Zat</td><td class="px-4 py-2.5">mol</td><td class="px-4 py-2.5 font-mono">mol</td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[N]</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="font-bold text-gray-800 pt-2">Contoh Besaran Turunan beserta Satuan SI dan Dimensinya:</p>
+          <div class="overflow-x-auto rounded-2xl border border-rose-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-rose-700 text-white">
+                <tr>
+                  <th class="px-4 py-3">Besaran Turunan</th>
+                  <th class="px-4 py-3">Rumus Dasar</th>
+                  <th class="px-4 py-3">Satuan SI</th>
+                  <th class="px-4 py-3">Dimensi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rose-100 bg-white">
+                <tr><td class="px-4 py-2.5 font-medium">Luas (<span class="math">A</span>)</td><td class="px-4 py-2.5">panjang × lebar</td><td class="px-4 py-2.5">m<sup>2</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[L]<sup>2</sup></td></tr>
+                <tr class="bg-rose-50/30"><td class="px-4 py-2.5 font-medium">Volume (<span class="math">V</span>)</td><td class="px-4 py-2.5">panjang × lebar × tinggi</td><td class="px-4 py-2.5">m<sup>3</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[L]<sup>3</sup></td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Massa Jenis (<span class="math">ρ</span>)</td><td class="px-4 py-2.5">massa / volume</td><td class="px-4 py-2.5">kg/m<sup>3</sup> atau kg·m<sup>−3</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[M][L]<sup>−3</sup></td></tr>
+                <tr class="bg-rose-50/30"><td class="px-4 py-2.5 font-medium">Kecepatan (<span class="math">v</span>)</td><td class="px-4 py-2.5">perpindahan / waktu</td><td class="px-4 py-2.5">m/s atau m·s<sup>−1</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[L][T]<sup>−1</sup></td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Percepatan (<span class="math">a</span>)</td><td class="px-4 py-2.5">kecepatan / waktu</td><td class="px-4 py-2.5">m/s<sup>2</sup> atau m·s<sup>−2</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[L][T]<sup>−2</sup></td></tr>
+                <tr class="bg-rose-50/30"><td class="px-4 py-2.5 font-medium">Gaya (<span class="math">F</span>)</td><td class="px-4 py-2.5">massa × percepatan</td><td class="px-4 py-2.5">newton (N) = kg·m·s<sup>−2</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[M][L][T]<sup>−2</sup></td></tr>
+                <tr><td class="px-4 py-2.5 font-medium">Usaha / Energi (<span class="math">W</span>)</td><td class="px-4 py-2.5">gaya × perpindahan</td><td class="px-4 py-2.5">joule (J) = kg·m<sup>2</sup>·s<sup>−2</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[M][L]<sup>2</sup>[T]<sup>−2</sup></td></tr>
+                <tr class="bg-rose-50/30"><td class="px-4 py-2.5 font-medium">Tekanan (<span class="math">P</span>)</td><td class="px-4 py-2.5">gaya / luas</td><td class="px-4 py-2.5">pascal (Pa) = kg·m<sup>−1</sup>·s<sup>−2</sup></td><td class="px-4 py-2.5 font-mono font-bold text-rose-700">[M][L]<sup>−1</sup>[T]<sup>−2</sup></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-rose-700">2. Analisis Dimensi dan Konversi Satuan</h3>
+          <p class="text-gray-700 leading-relaxed">
+            <strong>Dimensi</strong> menggambarkan cara suatu besaran turunan tersusun dari besaran-besaran pokok. Analisis dimensi berfungsi untuk: (a) membuktikan kebenaran atau kesetaraan suatu persamaan fisika, dan (b) menurunkan persamaan hubungan antarbesaran. Dua besaran hanya dapat dijumlahkan atau dikurangkan apabila memiliki dimensi yang sama.
+          </p>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-gray-800">
+            <strong>Konversi Satuan:</strong> Mengubah nilai suatu besaran ke satuan lain yang setara menggunakan faktor pengali awalan SI, seperti <span class="math-upright">kilo (k = 10<sup>3</sup>), hekto (h = 10<sup>2</sup>), senti (c = 10<sup>−2</sup>), mili (m = 10<sup>−3</sup>), mikro (μ = 10<sup>−6</sup>), dan nano (n = 10<sup>−9</sup>)</span>.<br>
+            <span class="text-rose-700 font-semibold">Contoh:</span> <span class="math-upright">72 km/jam = (72 × 1.000 m) / 3.600 s = 20 m/s</span>.
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-rose-700">3. Notasi Ilmiah dan Aturan Angka Penting (AP)</h3>
+          <p class="text-gray-700 leading-relaxed">
+            <strong>Notasi Ilmiah</strong> menuliskan bilangan sangat besar atau sangat kecil dalam bentuk <span class="math">a × 10<sup>n</sup></span>, dengan <span class="math">a</span> adalah koefisien bilangan penting (<span class="math">1 ≤ a &lt; 10</span>) dan <span class="math">n</span> adalah pangkat eksponen bilangan bulat.
+          </p>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white border border-rose-200 p-4">
+              <h4 class="font-bold text-rose-800 text-sm mb-2">5 Aturan Penentuan Angka Penting:</h4>
+              <ol class="text-sm text-gray-700 space-y-1.5 list-decimal pl-5">
+                <li>Semua angka bukan nol adalah angka penting (contoh: <span class="math-upright">24,5</span> memiliki 3 AP).</li>
+                <li>Angka nol di antara dua angka bukan nol adalah angka penting (contoh: <span class="math-upright">4005</span> memiliki 4 AP).</li>
+                <li>Angka nol di sebelah kiri angka bukan nol <strong>bukan</strong> angka penting (contoh: <span class="math-upright">0,0032</span> memiliki 2 AP).</li>
+                <li>Angka nol di sebelah kanan angka bukan nol pada bilangan desimal adalah angka penting (contoh: <span class="math-upright">2,500</span> memiliki 4 AP).</li>
+                <li>Pada bilangan bulat berakhiran nol tanpa tanda khusus, nol di belakang bukan AP; jika diberi garis bawah atau notasi ilmiah, nol hingga batas tanda adalah AP (contoh: <span class="math-upright">4.500</span> = 2 AP, sedangkan <span class="math-upright">4,50 × 10<sup>3</sup></span> = 3 AP).</li>
+              </ol>
+            </div>
+            <div class="rounded-2xl bg-rose-50/60 border border-rose-200 p-4">
+              <h4 class="font-bold text-rose-800 text-sm mb-2">Aturan Operasi Hitung &amp; Pembulatan AP:</h4>
+              <ul class="text-sm text-gray-700 space-y-2 list-disc pl-5">
+                <li><strong>Penjumlahan &amp; Pengurangan:</strong> Hasil akhir hanya boleh mengandung <strong>satu angka taksiran</strong> (mengikuti bilangan dengan angka di belakang koma paling sedikit).</li>
+                <li><strong>Perkalian &amp; Pembagian:</strong> Banyaknya angka penting hasil perhitungan mengikuti bilangan dengan <strong>jumlah angka penting paling sedikit</strong>.</li>
+                <li><strong>Aturan Pembulatan:</strong> Angka &gt; 5 dibulatkan ke atas; angka &lt; 5 dihilangkan; jika tepat angka 5, dibulatkan ke atas apabila angka sebelumnya ganjil dan tetap apabila angka sebelumnya genap.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-rose-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(2)" id="readBtn2" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-sm font-bold shadow hover:from-rose-600 hover:to-red-700 transition cursor-pointer">
+            ✓ Tandai Bab II Selesai Dibaca (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(1)" class="px-4 py-2.5 rounded-2xl bg-white text-gray-700 border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition cursor-pointer">← Bab I</button>
+            <button onclick="selectChapter(3)" class="px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold hover:bg-rose-100 transition cursor-pointer">Bab III →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB III -->
+      <article id="chapterContent3" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-rose-100 pb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-2">Bab III</span>
+          <h2 class="text-2xl font-extrabold text-rose-950">Pengukuran dan Alat Ukur Panjang</h2>
+        </div>
+
+        <p class="text-gray-700 leading-relaxed">
+          <strong>Pengukuran</strong> adalah kegiatan membandingkan nilai suatu besaran yang diukur dengan besaran sejenis yang ditetapkan sebagai satuan. Setiap alat ukur memiliki nilai skala terkecil (NST) yang menentukan tingkat ketelitiannya.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-rose-200">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-gradient-to-r from-rose-600 to-red-600 text-white">
+              <tr>
+                <th class="px-4 py-3">Alat Ukur</th>
+                <th class="px-4 py-3">Ketelitian (NST)</th>
+                <th class="px-4 py-3">Bagian Utama &amp; Fungsi</th>
+                <th class="px-4 py-3">Kegunaan Spesifik</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-rose-100 bg-white">
+              <tr>
+                <td class="px-4 py-3 font-bold text-rose-800">Mistar (Penggaris)</td>
+                <td class="px-4 py-3 font-semibold">1 mm atau 0,1 cm</td>
+                <td class="px-4 py-3">Skala milimeter dan sentimeter pada bilah lurus.</td>
+                <td class="px-4 py-3">Mengukur panjang benda lurus berukuran sedang (buku, meja, tali).</td>
+              </tr>
+              <tr class="bg-rose-50/30">
+                <td class="px-4 py-3 font-bold text-rose-800">Jangka Sorong</td>
+                <td class="px-4 py-3 font-semibold">0,1 mm (0,01 cm) atau 0,05 mm</td>
+                <td class="px-4 py-3">Rahang luar (diameter luar), rahang dalam (diameter dalam), tangkai ukur kedalaman, skala utama (SU), dan skala nonius/vernier (SN).</td>
+                <td class="px-4 py-3">Mengukur diameter luar/dalam pipa, ketebalan pelat, serta kedalaman tabung kecil.</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-bold text-rose-800">Mikrometer Sekrup</td>
+                <td class="px-4 py-3 font-semibold">0,01 mm atau 0,001 cm</td>
+                <td class="px-4 py-3">Poros tetap, poros geser, pengunci, selubung dalam (skala utama/SU), selubung luar (skala putar/nonius/SP), dan roda bergigi (ratchet).</td>
+                <td class="px-4 py-3">Mengukur benda sangat tipis atau berdiameter sangat kecil (tebal kertas, kawat, pelat tipis, bola baja kecil).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200 p-5 space-y-2">
+          <h3 class="font-bold text-rose-800 text-base">Rumus Pembacaan Alat Ukur Panjang:</h3>
+          <ul class="text-sm sm:text-base text-gray-800 space-y-2 list-disc pl-5">
+            <li><strong>Mistar:</strong> <span class="math font-semibold">Panjang = Skala Akhir − Skala Awal</span></li>
+            <li><strong>Jangka Sorong (ketelitian 0,01 cm):</strong> <span class="math font-semibold">Hasil = Skala Utama (cm) + (Skala Nonius berimpit × 0,01 cm)</span></li>
+            <li><strong>Mikrometer Sekrup (ketelitian 0,01 mm):</strong> <span class="math font-semibold">Hasil = Skala Utama (mm) + (Skala Putar berimpit × 0,01 mm)</span></li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-rose-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(3)" id="readBtn3" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-sm font-bold shadow hover:from-rose-600 hover:to-red-700 transition cursor-pointer">
+            ✓ Tandai Bab III Selesai Dibaca (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(2)" class="px-4 py-2.5 rounded-2xl bg-white text-gray-700 border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition cursor-pointer">← Bab II</button>
+            <button onclick="selectChapter(4)" class="px-4 py-2.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 text-sm font-semibold hover:bg-rose-100 transition cursor-pointer">Bab IV →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB IV -->
+      <article id="chapterContent4" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-rose-100 pb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-2">Bab IV</span>
+          <h2 class="text-2xl font-extrabold text-rose-950">Kinematika Gerak Satu Dimensi</h2>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-rose-700">1. Konsep Dasar Gerak: Posisi, Jarak, Perpindahan, Kelajuan, dan Kecepatan</h3>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-4 rounded-2xl bg-white border border-rose-200">
+              <strong class="text-rose-700">Jarak (<span class="math">s</span>):</strong> Panjang seluruh lintasan yang ditempuh benda tanpa memperhatikan arah (besaran skalar, selalu bernilai positif).
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-rose-200">
+              <strong class="text-rose-700">Perpindahan (<span class="math">Δx</span>):</strong> Perubahan posisi benda dari titik awal ke titik akhir beserta arahnya (besaran vektor, <span class="math">Δx = x<sub>akhir</sub> − x<sub>awal</sub></span>).
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-rose-200">
+              <strong class="text-rose-700">Kelajuan (<span class="math">v</span>):</strong> Jarak yang ditempuh tiap satuan waktu (besaran skalar, <span class="math">v = s / t</span>).
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-rose-200">
+              <strong class="text-rose-700">Kecepatan (<span class="math">v⃗</span>) &amp; Percepatan (<span class="math">a</span>):</strong> Kecepatan adalah perpindahan tiap satuan waktu (<span class="math">v⃗ = Δx / Δt</span>). Percepatan adalah perubahan kecepatan tiap satuan waktu (<span class="math">a = (v<sub>t</sub> − v<sub>0</sub>) / t</span>).
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-rose-700">2. Gerak Lurus Beraturan (GLB) dan Gerak Lurus Berubah Beraturan (GLBB)</h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-5">
+              <h4 class="font-bold text-rose-900 mb-1">Gerak Lurus Beraturan (GLB)</h4>
+              <p class="text-sm text-gray-700 mb-3">
+                Gerak benda pada lintasan lurus dengan <strong>kecepatan tetap (konstan)</strong> dan percepatan sama dengan nol (<span class="math">a = 0</span>). Grafik posisi terhadap waktu (<span class="math">x–t</span>) pada GLB berbentuk garis lurus miring yang gradiennya menyatakan kecepatan benda.
+              </p>
+              <div class="p-3 rounded-xl bg-white border border-rose-200 font-semibold text-sm text-rose-800">
+                Persamaan GLB: &nbsp; <span class="math">s = v × t</span> &nbsp; atau &nbsp; <span class="math">x<sub>t</sub> = x<sub>0</sub> + v × t</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-pink-50/70 border border-pink-200 p-5">
+              <h4 class="font-bold text-rose-900 mb-1">Gerak Lurus Berubah Beraturan (GLBB)</h4>
+              <p class="text-sm text-gray-700 mb-3">
+                Gerak benda pada lintasan lurus dengan <strong>percepatan tetap (konstan)</strong> sehingga kecepatannya berubah teratur tiap detik. Jika <span class="math">a</span> positif benda dipercepat; jika <span class="math">a</span> negatif benda diperlambat.
+              </p>
+              <div class="p-3 rounded-xl bg-white border border-pink-200 font-semibold text-sm text-rose-800 space-y-1">
+                <div>1. <span class="math">v<sub>t</sub> = v<sub>0</sub> + a · t</span></div>
+                <div>2. <span class="math">s = v<sub>0</sub> · t + ½ · a · t<sup>2</sup></span></div>
+                <div>3. <span class="math">v<sub>t</sub><sup>2</sup> = v<sub>0</sub><sup>2</sup> + 2 · a · s</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-lg font-bold text-rose-700">3. Gerak Vertikal (Penerapan GLBB pada Medan Gravitasi)</h3>
+          <p class="text-sm text-gray-700">
+            Gerak vertikal dipengaruhi percepatan gravitasi bumi (<span class="math">g ≈ 9,8 m/s<sup>2</sup></span> atau <span class="math">10 m/s<sup>2</sup></span>) yang arahnya selalu menuju pusat bumi (ke bawah):
+          </p>
+          <div class="overflow-x-auto rounded-2xl border border-rose-200">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-gradient-to-r from-rose-600 to-red-600 text-white">
+                <tr>
+                  <th class="px-4 py-3">Jenis Gerak Vertikal</th>
+                  <th class="px-4 py-3">Karakteristik Gerak</th>
+                  <th class="px-4 py-3">Persamaan Matematis</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rose-100 bg-white">
+                <tr>
+                  <td class="px-4 py-3 font-bold text-rose-800">Gerak Jatuh Bebas (GJB)</td>
+                  <td class="px-4 py-3">Benda dilepas dari ketinggian <span class="math">h</span> tanpa kecepatan awal (<span class="math">v<sub>0</sub> = 0</span>), bergerak searah gravitasi (<span class="math">a = +g</span>).</td>
+                  <td class="px-4 py-3 font-semibold text-gray-800">
+                    <span class="math">v<sub>t</sub> = g · t</span><br>
+                    <span class="math">h = ½ · g · t<sup>2</sup></span><br>
+                    <span class="math">v<sub>t</sub> = √(2 · g · h)</span>
+                  </td>
+                </tr>
+                <tr class="bg-rose-50/30">
+                  <td class="px-4 py-3 font-bold text-rose-800">Gerak Vertikal ke Bawah (GVB)</td>
+                  <td class="px-4 py-3">Benda dilempar ke bawah dengan kecepatan awal (<span class="math">v<sub>0</sub> ≠ 0</span>), bergerak searah gravitasi (<span class="math">a = +g</span>).</td>
+                  <td class="px-4 py-3 font-semibold text-gray-800">
+                    <span class="math">v<sub>t</sub> = v<sub>0</sub> + g · t</span><br>
+                    <span class="math">h = v<sub>0</sub> · t + ½ · g · t<sup>2</sup></span><br>
+                    <span class="math">v<sub>t</sub><sup>2</sup> = v<sub>0</sub><sup>2</sup> + 2 · g · h</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-bold text-rose-800">Gerak Vertikal ke Atas (GVA)</td>
+                  <td class="px-4 py-3">Benda dilempar ke atas dengan kecepatan awal (<span class="math">v<sub>0</sub> ≠ 0</span>), melawan arah gravitasi (<span class="math">a = −g</span>). Di titik tertinggi, <span class="math">v<sub>t</sub> = 0</span>.</td>
+                  <td class="px-4 py-3 font-semibold text-gray-800">
+                    <span class="math">v<sub>t</sub> = v<sub>0</sub> − g · t</span><br>
+                    <span class="math">h = v<sub>0</sub> · t − ½ · g · t<sup>2</sup></span><br>
+                    <span class="math">h<sub>maks</sub> = v<sub>0</sub><sup>2</sup> / (2 · g)</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-rose-100 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(4)" id="readBtn4" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-sm font-bold shadow hover:from-rose-600 hover:to-red-700 transition cursor-pointer">
+            ✓ Tandai Bab IV Selesai Dibaca (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(3)" class="px-4 py-2.5 rounded-2xl bg-white text-gray-700 border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition cursor-pointer">← Bab III</button>
+            <button onclick="switchMainTab('latihan')" class="px-5 py-2.5 rounded-2xl bg-rose-600 text-white text-sm font-bold shadow hover:bg-rose-700 transition cursor-pointer">
+              Mulai Latihan Soal ✍️
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: LATIHAN SOAL INTERAKTIF ==================== -->
+    <section id="sectionLatihan" class="hidden space-y-6">
+      <!-- Info Poin Latihan -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-8 border-l-red-500">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Paket Evaluasi PSAS • 20 Soal Lengkap</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 mt-0.5">Kumpulkan 100 Poin untuk Memekarkan Bunga! 🌸</h2>
+          <p class="text-sm text-gray-600 mt-1">
+            Setiap soal bernilai <strong>+5 Poin</strong> jika dijawab dengan benar (atau diperiksa pada soal esai). Selesaikan seluruh bagian untuk melihat efek visual bunga bermekaran!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="filterQuizPart('all')" id="filterAll" class="quiz-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm cursor-pointer">Semua (20)</button>
+          <button onclick="filterQuizPart('pg')" id="filterPg" class="quiz-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-rose-200 hover:bg-rose-50 cursor-pointer">PG (5)</button>
+          <button onclick="filterQuizPart('pgk')" id="filterPgk" class="quiz-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-rose-200 hover:bg-rose-50 cursor-pointer">PG Kompleks (5)</button>
+          <button onclick="filterQuizPart('bs')" id="filterBs" class="quiz-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-rose-200 hover:bg-rose-50 cursor-pointer">Benar–Salah (5)</button>
+          <button onclick="filterQuizPart('esai')" id="filterEsai" class="quiz-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-rose-200 hover:bg-rose-50 cursor-pointer">Esai (5)</button>
+        </div>
+      </div>
+
+      <!-- Kontainer Render Soal -->
+      <div id="quizContainer" class="space-y-8"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-8 border-t border-rose-200/70 text-center text-xs text-gray-500">
+    <p class="font-semibold text-rose-700">Learn of Pyshic • Modul Pembelajaran Interaktif Fisika Kelas X</p>
+    <p class="mt-1">Disusun berdasarkan Kisi-Kisi Penilaian Sumatif Akhir Semester (PSAS) Ganjil TP. 2026–2027</p>
+  </footer>
+
+  <script>
+    // ==================== DATA SOAL LENGKAP DARI MODUL ====================
+    const quizData = {
+      pg: [
+        {
+          id: 1,
+          question: `Perhatikan pernyataan-pernyataan berikut mengenai penyelidikan fenomena pelangi:<br>
+          <span class="block pl-3 mt-1 text-gray-700">(1) Cahaya putih matahari terurai menjadi spektrum warna ketika melewati titik-titik air hujan.<br>
+          (2) Peneliti merumuskan dugaan bahwa sudut pembiasan cahaya berbeda untuk setiap panjang gelombang.<br>
+          (3) Hukum Snellius menjelaskan hubungan sudut datang dan sudut bias cahaya.<br>
+          (4) Praktikan mencatat sudut deviasi cahaya apa adanya sesuai hasil pembacaan busur derajat.</span>
+          <span class="block mt-2">Pernyataan yang menunjukkan hakikat fisika sebagai <strong>produk ilmiah</strong> ditunjukkan oleh nomor ....</span>`,
+          options: [
+            "(1) dan (2)",
+            "(1) dan (3)",
+            "(2) dan (3)",
+            "(2) dan (4)",
+            "(3) dan (4)"
+          ],
+          correct: 1, // B
+          explanation: "Pernyataan (1) merupakan fakta ilmiah dan pernyataan (3) merupakan hukum fisika; keduanya adalah wujud fisika sebagai produk. Pernyataan (2) adalah proses (hipotesis) dan (4) adalah sikap ilmiah (objektif)."
+        },
+        {
+          id: 2,
+          question: `Sebuah benda bergerak dengan kecepatan awal <span class="math">v<sub>0</sub></span> dan mengalami percepatan <span class="math">a</span> selama selang waktu <span class="math">t</span> sehingga menempuh jarak <span class="math">s</span> yang dinyatakan dengan persamaan <span class="math">s = v<sub>0</sub>t + ½at<sup>2</sup></span>. Dimensi dari besaran <span class="math">½at<sup>2</sup></span> adalah ....`,
+          options: [
+            "[L]",
+            "[L][T]<sup>−1</sup>",
+            "[L][T]<sup>−2</sup>",
+            "[M][L][T]<sup>−2</sup>",
+            "[L]<sup>2</sup>[T]<sup>−2</sup>"
+          ],
+          correct: 0, // A
+          explanation: "Berdasarkan prinsip homogenitas dimensi, setiap suku dalam penjumlahan fisika harus memiliki dimensi yang sama dengan hasil akhirnya (s = panjang = [L]). Pembuktian: [L][T]⁻² · [T]² = [L]."
+        },
+        {
+          id: 3,
+          question: `Seorang siswa mengukur luas pelat logam tipis berbentuk persegi panjang menggunakan alat ukur presisi. Hasil pengukuran panjang pelat adalah <span class="math">12,45 cm</span> dan lebar pelat adalah <span class="math">4,2 cm</span>. Penulisan luas pelat logam berdasarkan aturan angka penting adalah ....`,
+          options: [
+            "52,29 cm<sup>2</sup>",
+            "52,3 cm<sup>2</sup>",
+            "52 cm<sup>2</sup>",
+            "5,23 × 10<sup>1</sup> cm<sup>2</sup>",
+            "50 cm<sup>2</sup>"
+          ],
+          correct: 2, // C
+          explanation: "Luas = 12,45 cm (4 AP) × 4,2 cm (2 AP) = 52,29 cm². Menurut aturan perkalian angka penting, hasil akhir harus dibulatkan menjadi 2 AP (mengikuti jumlah AP terkecil), yaitu 52 cm²."
+        },
+        {
+          id: 4,
+          question: `Pada pengukuran ketebalan sebuah pelat baja menggunakan mikrometer sekrup, garis skala utama terakhir yang terlihat tepat di sebelah kiri tepi selubung luar menunjukkan angka <span class="math">6,5 mm</span>, sedangkan garis pada skala putar yang berimpit lurus dengan garis horizontal skala utama adalah garis ke-<span class="math">38</span>. Tebal pelat baja tersebut adalah ....`,
+          options: [
+            "6,38 mm",
+            "6,538 mm",
+            "6,88 mm",
+            "7,08 mm",
+            "10,30 mm"
+          ],
+          correct: 2, // C
+          explanation: "Hasil = SU + (SP × 0,01 mm) = 6,5 mm + (38 × 0,01 mm) = 6,5 mm + 0,38 mm = 6,88 mm."
+        },
+        {
+          id: 5,
+          question: `Sebuah bola dilemparkan vertikal ke atas dari permukaan tanah dengan kecepatan awal <span class="math">30 m/s</span>. Jika percepatan gravitasi bumi <span class="math">g = 10 m/s<sup>2</sup></span> dan gesekan udara diabaikan, pernyataan yang benar mengenai gerak bola tersebut pada saat <span class="math">t = 2 s</span> adalah ....`,
+          options: [
+            "Bola telah mencapai titik tertinggi dan sesaat berhenti",
+            "Kecepatan bola menjadi 10 m/s dengan arah masih bergerak ke atas",
+            "Kecepatan bola menjadi 10 m/s dengan arah sudah bergerak turun ke bawah",
+            "Percepatan gravitasi yang bekerja pada bola berubah menjadi 0 m/s<sup>2</sup>",
+            "Ketinggian bola saat itu adalah 60 m dari permukaan tanah"
+          ],
+          correct: 1, // B
+          explanation: "Pada GVA: vₜ = v₀ − g · t = 30 − (10 × 2) = +10 m/s. Tanda positif menunjukkan bola masih bergerak ke atas (waktu mencapai puncak adalah t = v₀ / g = 3 s)."
+        }
+      ],
+      pgk: [
+        {
+          id: 6,
+          question: `Perhatikan daftar pasangan besaran fisika beserta satuan dalam Sistem Internasional (SI) berikut ini. Manakah pasangan <strong>besaran pokok dan satuan SI</strong> yang sesuai? <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Massa jenis — kg/m<sup>3</sup>",
+            "Kuat arus listrik — ampere (A)",
+            "Suhu — kelvin (K)",
+            "Gaya — newton (N)",
+            "Intensitas cahaya — kandela (cd)"
+          ],
+          correct: [1, 2, 4], // B, C, E
+          explanation: "Kuat arus listrik (ampere), suhu (kelvin), dan intensitas cahaya (kandela) adalah besaran pokok beserta satuan SI-nya. Massa jenis dan gaya merupakan besaran turunan."
+        },
+        {
+          id: 7,
+          question: `Dalam fisika, tekanan (<span class="math">P</span>) didefinisikan sebagai gaya (<span class="math">F</span>) yang bekerja tegak lurus pada suatu bidang tiap satuan luas (<span class="math">A</span>), atau <span class="math">P = F / A</span>. Berdasarkan konsep besaran turunan dan analisis dimensi, pernyataan yang benar adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Tekanan tersusun dari besaran pokok massa, panjang, dan waktu",
+            "Satuan SI dari tekanan dalam besaran pokok adalah kg · m<sup>−1</sup> · s<sup>−2</sup>",
+            "Dimensi dari besaran tekanan adalah [M][L][T]<sup>−2</sup>",
+            "Dimensi tekanan identik dengan dimensi energi per satuan volume",
+            "Besaran tekanan termasuk besaran pokok karena memiliki satuan khusus pascal (Pa)"
+          ],
+          correct: [0, 1, 3], // A, B, D
+          explanation: "Tekanan P = F / A memiliki satuan (kg·m·s⁻²) / m² = kg·m⁻¹·s⁻² dan dimensi [M][L]⁻¹[T]⁻², yang sama dengan dimensi energi per satuan volume ([M][L]²[T]⁻² / [L]³ = [M][L]⁻¹[T]⁻²)."
+        },
+        {
+          id: 8,
+          question: `Seorang siswa melakukan empat kali pengukuran besaran fisika dan mencatat hasilnya sebagai berikut:<br>
+          <span class="block pl-3 mt-1 text-gray-700">(1) Panjang pita = 0,0450 m &nbsp;|&nbsp; (2) Massa batu = 1.205 gram<br>
+          (3) Tebal kertas = 0,12 mm &nbsp;|&nbsp; (4) Waktu tempuh = 20,00 sekon</span>
+          <span class="block mt-2">Berdasarkan aturan angka penting, analisis yang tepat mengenai data di atas adalah .... <em>(Pilih lebih dari satu jawaban benar)</em></span>`,
+          options: [
+            "Hasil pengukuran (1) memiliki 3 angka penting",
+            "Hasil pengukuran (2) memiliki 3 angka penting",
+            "Hasil pengukuran (3) jika ditulis dalam notasi ilmiah adalah 1,2 × 10<sup>−1</sup> mm",
+            "Hasil pengukuran (4) memiliki 4 angka penting",
+            "Penjumlahan panjang pita 0,0450 m dengan 1,2 m menghasilkan 1,245 m menurut aturan AP"
+          ],
+          correct: [0, 2, 3], // A, C, D
+          explanation: "Angka 0,0450 memiliki 3 AP (nol di belakang desimal adalah AP, nol di depan bukan AP); 1.205 memiliki 4 AP; 0,12 = 1,2 × 10⁻¹; 20,00 memiliki 4 AP. Penjumlahan 0,0450 + 1,2 = 1,245 seharusnya dibulatkan menjadi satu angka di belakang koma (1,2 m)."
+        },
+        {
+          id: 9,
+          question: `Perhatikan perbandingan karakteristik alat ukur panjang mistar, jangka sorong (ketelitian 0,01 cm), dan mikrometer sekrup (ketelitian 0,01 mm). Pilihlah pernyataan yang benar mengenai ketelitian dan penggunaan ketiga alat tersebut! <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Mikrometer sekrup memiliki tingkat ketelitian 10 kali lebih teliti dibandingkan jangka sorong",
+            "Nilai skala terkecil (NST) mistar adalah 0,1 mm",
+            "Rahang dalam pada jangka sorong digunakan untuk mengukur diameter dalam cincin atau tabung",
+            "Mikrometer sekrup sangat tepat digunakan untuk mengukur panjang meja belajar siswa",
+            "Jangka sorong memiliki ketelitian 10 kali lebih tinggi dibandingkan mistar standar"
+          ],
+          correct: [0, 2, 4], // A, C, E
+          explanation: "Ketelitian mikrometer sekrup (0,01 mm) adalah 10 kali lebih kecil (lebih teliti) daripada jangka sorong (0,1 mm), dan jangka sorong 10 kali lebih teliti daripada mistar (1 mm)."
+        },
+        {
+          id: 10,
+          question: `Sebuah mobil mainan bergerak lurus di atas lintasan datar. Data posisi (<span class="math">x</span>) mobil terhadap waktu (<span class="math">t</span>) tercatat sebagai berikut: pada <span class="math">t = 0 s</span> posisi <span class="math">x = 4 m</span>; pada <span class="math">t = 2 s</span> posisi <span class="math">x = 10 m</span>; pada <span class="math">t = 4 s</span> posisi <span class="math">x = 16 m</span>; dan pada <span class="math">t = 6 s</span> posisi <span class="math">x = 22 m</span>. Karakteristik gerak mobil mainan tersebut adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Mobil mengalami Gerak Lurus Beraturan (GLB)",
+            "Kecepatan gerak mobil konstan sebesar 3 m/s",
+            "Percepatan gerak mobil adalah 3 m/s<sup>2</sup>",
+            "Pada saat t = 10 s, posisi mobil berada pada x = 34 m",
+            "Grafik posisi terhadap waktu (x–t) membentuk garis lengkung parabola ke atas"
+          ],
+          correct: [0, 1, 3], // A, B, D
+          explanation: "Setiap selang waktu 2 sekon posisi bertambah tetap sebesar 6 meter, sehingga kecepatannya konstan v = 6 m / 2 s = 3 m/s (GLB, a = 0). Pada t = 10 s, posisi x = x₀ + v · t = 4 + (3 × 10) = 34 m."
+        }
+      ],
+      bs: [
+        {
+          id: 11,
+          statement: `Dalam sebuah praktikum ayunan bandul sederhana, seorang siswa mengubah data periode ayunan pada tabel pengamatan agar sesuai dengan rumus teoretis di buku pelajaran. Tindakan siswa tersebut bertentangan dengan sikap ilmiah berupa <strong>objektivitas dan kejujuran ilmiah</strong>.`,
+          correct: true,
+          explanation: "Benar — Mengubah data eksperimen agar sesuai teori melanggar kejujuran dan objektivitas ilmiah."
+        },
+        {
+          id: 12,
+          statement: `Dalam Sistem Internasional (SI), pasangan besaran pokok suhu memiliki satuan <strong>Celcius</strong> dengan lambang satuan <strong>°C</strong>, sedangkan besaran massa memiliki satuan <strong>kilogram</strong> dengan lambang satuan <strong>Kg</strong>.`,
+          correct: false,
+          explanation: "Salah — Satuan SI untuk suhu adalah kelvin (K), bukan Celcius, dan penulisan lambang satuan kilogram yang benar dalam SI adalah huruf kecil kg."
+        },
+        {
+          id: 13,
+          statement: `Besaran energi kinetik (<span class="math">E<sub>k</sub> = ½mv<sup>2</sup></span>) dan besaran usaha (<span class="math">W = F · s</span>) memiliki dimensi yang sama, yaitu <span class="math">[M][L]<sup>2</sup>[T]<sup>−2</sup></span>, sehingga keduanya dapat dijumlahkan secara fisis.`,
+          correct: true,
+          explanation: "Benar — Energi kinetik dan usaha sama-sama memiliki dimensi [M][L]²[T]⁻², sehingga setara dan dapat dioperasikan secara fisis."
+        },
+        {
+          id: 14,
+          statement: `Untuk mengukur diameter luar sebuah kelereng berdiameter sekitar 1,5 cm secara akurat hingga ketelitian 0,01 cm, alat ukur yang paling tepat digunakan adalah <strong>mistar kayu</strong>.`,
+          correct: false,
+          explanation: "Salah — Mistar hanya memiliki ketelitian 0,1 cm (1 mm). Untuk ketelitian 0,01 cm, alat yang tepat adalah jangka sorong."
+        },
+        {
+          id: 15,
+          statement: `Seorang pelari berlari ke arah timur sejauh 80 meter, kemudian berbalik arah ke barat sejauh 30 meter. Jarak total yang ditempuh pelari adalah <strong>110 meter</strong>, sedangkan besar perpindahannya adalah <strong>50 meter ke arah timur</strong>.`,
+          correct: true,
+          explanation: "Benar — Jarak total = 80 m + 30 m = 110 m. Perpindahan = +80 m − 30 m = +50 m (50 m ke arah timur)."
+        }
+      ],
+      esai: [
+        {
+          id: 16,
+          question: `Bacalah ilustrasi berikut dengan saksama:<br>
+          <div class="my-2 p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200 italic text-gray-700 text-sm">
+            "Rani mengamati bahwa air yang dipanaskan di dalam panci tertutup mendidih lebih cepat dibandingkan air dalam panci terbuka. Ia menduga bahwa peningkatan tekanan uap di atas permukaan air memengaruhi titik didih air. Rani kemudian melakukan percobaan dengan memanaskan volume air yang sama pada tekanan berbeda, mencatat suhu didih secara jujur menggunakan termometer digital, dan menyimpulkan bahwa kenaikan tekanan meningkatkan titik didih air sesuai hukum termodinamika."
+          </div>
+          Berdasarkan ilustrasi di atas, uraikan penerapan hakikat fisika sebagai <strong>produk</strong>, <strong>proses</strong>, dan <strong>sikap ilmiah</strong> beserta bukti kalimat yang sesuai!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>Produk Ilmiah:</strong> Fakta bahwa air dalam panci tertutup mendidih lebih cepat serta hukum termodinamika yang menjelaskan hubungan tekanan dan titik didih.</li>
+              <li><strong>Proses Ilmiah:</strong> Rangkaian langkah metode ilmiah yang dilakukan Rani, mulai dari pengamatan awal, merumuskan hipotesis (dugaan pengaruh tekanan uap), melakukan eksperimen terkontrol, hingga menarik kesimpulan.</li>
+              <li><strong>Sikap Ilmiah:</strong> Sikap rasa ingin tahu terhadap fenomena sehari-hari serta sikap objektif dan jujur saat mencatat data suhu didih menggunakan termometer digital.</li>
+            </ul>`
+        },
+        {
+          id: 17,
+          question: `Perhatikan daftar besaran fisika berikut: <strong>(a) Waktu, (b) Daya, (c) Kuat Arus Listrik, (d) Momentum, (e) Suhu, dan (f) Massa Jenis</strong>. Kelompokkan besaran-besaran tersebut ke dalam kategori <strong>besaran pokok</strong> dan <strong>besaran turunan</strong>, kemudian tuliskan satuan SI yang tepat untuk masing-masing besaran tersebut!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>Besaran Pokok:</strong> (a) Waktu — satuan SI: <strong>sekon (s)</strong>; (c) Kuat Arus Listrik — satuan SI: <strong>ampere (A)</strong>; (e) Suhu — satuan SI: <strong>kelvin (K)</strong>.</li>
+              <li><strong>Besaran Turunan:</strong> (b) Daya — satuan SI: <strong>watt (W) atau kg·m<sup>2</sup>·s<sup>−3</sup></strong>; (d) Momentum — satuan SI: <strong>kg·m/s atau N·s</strong>; (f) Massa Jenis — satuan SI: <strong>kg/m<sup>3</sup></strong>.</li>
+            </ul>`
+        },
+        {
+          id: 18,
+          question: `Seorang teknisi melakukan dua pengukuran komponen mesin:<br>
+          <span class="block pl-3 mt-1"><strong>a.</strong> Mengukur diameter dalam cincin piston menggunakan jangka sorong berketelitian <span class="math">0,01 cm</span>. Terbaca angka <span class="math">0</span> pada skala nonius berada tepat di antara garis <span class="math">2,4 cm</span> dan <span class="math">2,5 cm</span> skala utama, sedangkan garis ke-<span class="math">7</span> skala nonius berimpit lurus dengan salah satu garis pada skala utama.<br>
+          <strong>b.</strong> Mengukur ketebalan ring logam menggunakan mikrometer sekrup berketelitian <span class="math">0,01 mm</span>. Garis skala utama terakhir yang tampak adalah <span class="math">4,0 mm</span>, dan garis skala putar yang sejajar dengan sumbu utama adalah angka <span class="math">23</span>.</span>
+          <span class="block mt-2">Tentukan hasil pembacaan kedua alat ukur tersebut disertai langkah perhitungannya!</span>`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>a. Jangka Sorong:</strong> Skala Utama (SU) = 2,4 cm; Skala Nonius (SN) = 7 × 0,01 cm = 0,07 cm. Total pembacaan = 2,4 cm + 0,07 cm = <strong>2,47 cm</strong>.</li>
+              <li><strong>b. Mikrometer Sekrup:</strong> Skala Utama (SU) = 4,0 mm; Skala Putar (SP) = 23 × 0,01 mm = 0,23 mm. Total pembacaan = 4,0 mm + 0,23 mm = <strong>4,23 mm</strong>.</li>
+            </ul>`
+        },
+        {
+          id: 19,
+          question: `Sebuah kereta api ekspres bergerak lurus beraturan dengan kelajuan tetap <span class="math">72 km/jam</span>. Ketika masinis melihat sinyal bahaya pada jarak <span class="math">150 meter</span> di depannya, ia segera melakukan pengereman sehingga kereta mengalami perlambatan tetap sebesar <span class="math">2 m/s<sup>2</sup></span>. Tuliskan besaran yang diketahui, hitung jarak yang ditempuh kereta sejak pengereman hingga berhenti total, dan simpulkan apakah kereta berhenti sebelum melewati sinyal bahaya!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>Diketahui:</strong> v<sub>0</sub> = 72 km/jam = 20 m/s; perlambatan a = −2 m/s<sup>2</sup>; berhenti total v<sub>t</sub> = 0 m/s; jarak sinyal = 150 m.</li>
+              <li><strong>Perhitungan:</strong> Gunakan v<sub>t</sub><sup>2</sup> = v<sub>0</sub><sup>2</sup> + 2 · a · s ⇒ 0<sup>2</sup> = 20<sup>2</sup> + 2(−2)s ⇒ 4s = 400 ⇒ s = <strong>100 meter</strong>.</li>
+              <li><strong>Kesimpulan:</strong> Karena jarak pengereman adalah 100 m (lebih pendek dari jarak sinyal 150 m), maka kereta <strong>berhenti 50 meter sebelum melewati sinyal bahaya</strong>.</li>
+            </ul>`
+        },
+        {
+          id: 20,
+          question: `Sebuah batu dijatuhkan bebas tanpa kecepatan awal dari puncak sebuah menara setinggi <span class="math">80 meter</span> di atas permukaan tanah. Jika percepatan gravitasi bumi di tempat tersebut <span class="math">g = 10 m/s<sup>2</sup></span> dan hambatan udara diabaikan, tentukan:<br>
+          <span class="block pl-3 mt-1"><strong>a.</strong> Waktu yang diperlukan batu untuk mencapai permukaan tanah;<br>
+          <strong>b.</strong> Kecepatan batu tepat saat menyentuh permukaan tanah;<br>
+          <strong>c.</strong> Ketinggian batu dari permukaan tanah setelah bergerak selama <span class="math">2 sekon</span>!</span>`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>Diketahui:</strong> h<sub>0</sub> = 80 m, v<sub>0</sub> = 0 m/s, g = 10 m/s<sup>2</sup>.</li>
+              <li><strong>a. Waktu jatuh ke tanah:</strong> h<sub>0</sub> = ½ · g · t<sup>2</sup> ⇒ 80 = ½ · 10 · t<sup>2</sup> ⇒ t<sup>2</sup> = 16 ⇒ t = <strong>4 sekon</strong>.</li>
+              <li><strong>b. Kecepatan saat menyentuh tanah:</strong> v<sub>t</sub> = g · t = 10 × 4 = <strong>40 m/s</strong>.</li>
+              <li><strong>c. Ketinggian batu setelah t = 2 s:</strong> Jarak tempuh turun Δh = ½ · g · t<sup>2</sup> = ½ · 10 · (2)<sup>2</sup> = 20 m. Maka ketinggian batu dari permukaan tanah adalah h = 80 m − 20 m = <strong>60 meter</strong>.</li>
+            </ul>`
+        }
+      ]
+    };
+
+    // ==================== STATE MANAJEMEN POIN ====================
+    let state = {
+      points: 0,
+      readChapters: {},
+      earnedItems: {}, // menyimpan id item (misal "chap_1", "q_1") yang sudah memberi poin
+      celebrated100: false,
+      bsSelections: {}
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('learnOfPyshicState_v1');
+        if (saved) {
+          state = Object.assign(state, JSON.parse(saved));
+        }
+      } catch (e) {
+        console.warn("Gagal memuat state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('learnOfPyshicState_v1', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function addPoints(key, amount, label) {
+      if (state.earnedItems[key]) {
+        showToast("Poin untuk bagian ini sudah kamu klaim!", "✓");
+        return false;
+      }
+      state.earnedItems[key] = true;
+      state.points += amount;
+      saveState();
+      updatePointsUI();
+      showToast(`${label} (+${amount} Poin)`, `+${amount}`);
+
+      if (state.points >= 100 && !state.celebrated100) {
+        state.celebrated100 = true;
+        saveState();
+        setTimeout(() => {
+          openCelebrationModal();
+          triggerFlowerBurst(9000);
+        }, 450);
+      }
+      return true;
+    }
+
+    function updatePointsUI() {
+      document.getElementById('totalPointsDisplay').textContent = state.points;
+      const pct = Math.min(100, (state.points / 100) * 100);
+      document.getElementById('pointsProgressBar').style.width = pct + '%';
+
+      const flowerBtnLabel = document.getElementById('flowerBtnLabel');
+      if (state.points >= 100) {
+        flowerBtnLabel.textContent = "Mekar! 🌸";
+      } else {
+        flowerBtnLabel.textContent = `${100 - state.points} lagi`;
+      }
+
+      // Perbarui status tombol bab
+      for (let i = 1; i <= 4; i++) {
+        const badge = document.getElementById(`chapBadge${i}`);
+        const btn = document.getElementById(`readBtn${i}`);
+        if (state.readChapters[i]) {
+          if (badge) {
+            badge.textContent = "Selesai ✓";
+            badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold";
+          }
+          if (btn) {
+            btn.textContent = `✓ Bab ${i} Sudah Dibaca (+5 Poin Diklaim)`;
+            btn.className = "px-5 py-2.5 rounded-2xl bg-emerald-600 text-white text-sm font-bold shadow cursor-default";
+          }
+        }
+      }
+    }
+
+    function showToast(msg, badgeText) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = badgeText;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    function handleFlowerButtonClick() {
+      if (state.points >= 100) {
+        openCelebrationModal();
+        triggerFlowerBurst(7000);
+      } else {
+        showToast(`Kumpulkan ${100 - state.points} poin lagi untuk memekarkan bunga!`, "🌸");
+      }
+    }
+
+    function openCelebrationModal() {
+      document.getElementById('modalPointCount').textContent = `${state.points} Poin Pembelajaran`;
+      const modal = document.getElementById('celebrationModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById('celebrationModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetAllProgress() {
+      state = {
+        points: 0,
+        readChapters: {},
+        earnedItems: {},
+        celebrated100: false,
+        bsSelections: {}
+      };
+      saveState();
+      // Reset tombol bab
+      for (let i = 1; i <= 4; i++) {
+        const badge = document.getElementById(`chapBadge${i}`);
+        const btn = document.getElementById(`readBtn${i}`);
+        if (badge) {
+          badge.textContent = "Belum dibaca";
+          badge.className = "text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 font-semibold";
+        }
+        if (btn) {
+          btn.textContent = `✓ Tandai Bab ${['I','II','III','IV'][i-1]} Selesai Dibaca (+5 Poin)`;
+          btn.className = "px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-sm font-bold shadow hover:from-rose-600 hover:to-red-700 transition cursor-pointer";
+        }
+      }
+      renderQuiz();
+      updatePointsUI();
+      showToast("Progres poin telah direset ke 0.", "↺");
+    }
+
+    // ==================== NAVIGASI TAB & BAB ====================
+    function switchMainTab(tab) {
+      const secMateri = document.getElementById('sectionMateri');
+      const secLatihan = document.getElementById('sectionLatihan');
+      const btnMateri = document.getElementById('tabMateriBtn');
+      const btnLatihan = document.getElementById('tabLatihanBtn');
+
+      if (tab === 'materi') {
+        secMateri.classList.remove('hidden');
+        secLatihan.classList.add('hidden');
+        btnMateri.className = "px-4 py-2 rounded-xl text-sm font-bold bg-white text-rose-600 shadow-sm transition cursor-pointer whitespace-nowrap";
+        btnLatihan.className = "px-4 py-2 rounded-xl text-sm font-bold text-white/90 hover:bg-white/15 transition cursor-pointer whitespace-nowrap";
+      } else {
+        secMateri.classList.add('hidden');
+        secLatihan.classList.remove('hidden');
+        btnLatihan.className = "px-4 py-2 rounded-xl text-sm font-bold bg-white text-rose-600 shadow-sm transition cursor-pointer whitespace-nowrap";
+        btnMateri.className = "px-4 py-2 rounded-xl text-sm font-bold text-white/90 hover:bg-white/15 transition cursor-pointer whitespace-nowrap";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChapter(num) {
+      for (let i = 1; i <= 4; i++) {
+        const content = document.getElementById(`chapterContent${i}`);
+        const navBtn = document.getElementById(`chapBtn${i}`);
+        if (i === num) {
+          content.classList.remove('hidden');
+          navBtn.className = "chap-nav-btn text-left p-3.5 rounded-2xl border-2 border-rose-500 bg-white shadow-sm transition cursor-pointer";
+        } else {
+          content.classList.add('hidden');
+          navBtn.className = "chap-nav-btn text-left p-3.5 rounded-2xl border border-rose-200 bg-white/80 hover:bg-white transition cursor-pointer";
+        }
+      }
+    }
+
+    function markChapterRead(num) {
+      state.readChapters[num] = true;
+      addPoints(`chap_${num}`, 5, `Bab ${['I','II','III','IV'][num-1]} selesai dibaca!`);
+    }
+
+    // ==================== RENDER & LOGIKA LATIHAN SOAL ====================
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      let html = '';
+
+      // Bagian A: Pilihan Ganda
+      html += `
+        <div class="quiz-part space-y-4" data-part="pg">
+          <div class="flex items-center gap-3 border-b-2 border-rose-200 pb-2">
+            <span class="px-3 py-1 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Bagian A</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-rose-950">Soal Pilihan Ganda (Nomor 1–5)</h3>
+          </div>
+          ${quizData.pg.map(q => `
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-gray-800 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 text-rose-700 font-extrabold text-sm mr-2">${q.id}</span>
+                  ${q.question}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${state.earnedItems['q_' + q.id] ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-50 text-rose-600'}">
+                  ${state.earnedItems['q_' + q.id] ? '+5 Poin ✓' : '5 Poin'}
+                </span>
+              </div>
+              <div class="space-y-2">
+                ${q.options.map((opt, idx) => `
+                  <label class="flex items-center gap-3 p-3 rounded-2xl border border-rose-100 bg-white/80 hover:bg-rose-50/70 cursor-pointer transition">
+                    <input type="radio" name="pg_${q.id}" value="${idx}" class="w-4 h-4 accent-rose-600 cursor-pointer">
+                    <span class="text-sm text-gray-800"><strong class="text-rose-700 mr-1.5">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <button onclick="checkPG(${q.id})" class="px-5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-xs sm:text-sm font-bold shadow hover:from-rose-600 hover:to-red-700 transition cursor-pointer">
+                  Periksa Jawaban
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-2xl p-4 text-sm"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Bagian B: Pilihan Ganda Kompleks
+      html += `
+        <div class="quiz-part space-y-4" data-part="pgk">
+          <div class="flex items-center gap-3 border-b-2 border-rose-200 pb-2">
+            <span class="px-3 py-1 rounded-xl bg-pink-600 text-white text-xs font-extrabold">Bagian B</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-rose-950">Soal Pilihan Ganda Kompleks (Nomor 6–10)</h3>
+          </div>
+          ${quizData.pgk.map(q => `
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-gray-800 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-pink-100 text-pink-700 font-extrabold text-sm mr-2">${q.id}</span>
+                  ${q.question}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${state.earnedItems['q_' + q.id] ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-50 text-rose-600'}">
+                  ${state.earnedItems['q_' + q.id] ? '+5 Poin ✓' : '5 Poin'}
+                </span>
+              </div>
+              <div class="space-y-2">
+                ${q.options.map((opt, idx) => `
+                  <label class="flex items-center gap-3 p-3 rounded-2xl border border-pink-100 bg-white/80 hover:bg-pink-50/70 cursor-pointer transition">
+                    <input type="checkbox" name="pgk_${q.id}" value="${idx}" class="w-4 h-4 rounded accent-rose-600 cursor-pointer">
+                    <span class="text-sm text-gray-800"><strong class="text-pink-700 mr-1.5">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <button onclick="checkPGK(${q.id})" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white text-xs sm:text-sm font-bold shadow hover:from-pink-600 hover:to-rose-700 transition cursor-pointer">
+                  Periksa Pilihan Kompleks
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-2xl p-4 text-sm"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Bagian C: Benar - Salah
+      html += `
+        <div class="quiz-part space-y-4" data-part="bs">
+          <div class="flex items-center gap-3 border-b-2 border-rose-200 pb-2">
+            <span class="px-3 py-1 rounded-xl bg-red-600 text-white text-xs font-extrabold">Bagian C</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-rose-950">Soal Benar – Salah (Nomor 11–15)</h3>
+          </div>
+          ${quizData.bs.map(q => `
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-gray-800 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-red-100 text-red-700 font-extrabold text-sm mr-2">${q.id}</span>
+                  ${q.statement}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${state.earnedItems['q_' + q.id] ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-50 text-rose-600'}">
+                  ${state.earnedItems['q_' + q.id] ? '+5 Poin ✓' : '5 Poin'}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="selectBS(${q.id}, true)" id="btn_bs_${q.id}_true" class="px-5 py-2.5 rounded-2xl border-2 border-rose-200 bg-white text-gray-700 text-sm font-bold hover:border-rose-400 transition cursor-pointer">
+                  ✓ Benar
+                </button>
+                <button type="button" onclick="selectBS(${q.id}, false)" id="btn_bs_${q.id}_false" class="px-5 py-2.5 rounded-2xl border-2 border-rose-200 bg-white text-gray-700 text-sm font-bold hover:border-rose-400 transition cursor-pointer">
+                  ✕ Salah
+                </button>
+                <button type="button" onclick="checkBS(${q.id})" class="ml-auto px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white text-xs sm:text-sm font-bold shadow hover:from-rose-600 hover:to-red-700 transition cursor-pointer">
+                  Periksa Pernyataan
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-2xl p-4 text-sm"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Bagian D: Esai / Uraian
+      html += `
+        <div class="quiz-part space-y-4" data-part="esai">
+          <div class="flex items-center gap-3 border-b-2 border-rose-200 pb-2">
+            <span class="px-3 py-1 rounded-xl bg-rose-800 text-white text-xs font-extrabold">Bagian D</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-rose-950">Soal Esai / Uraian (Nomor 16–20)</h3>
+          </div>
+          ${quizData.esai.map(q => `
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-gray-800 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 text-rose-800 font-extrabold text-sm mr-2">${q.id}</span>
+                  ${q.question}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${state.earnedItems['q_' + q.id] ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-50 text-rose-600'}">
+                  ${state.earnedItems['q_' + q.id] ? '+5 Poin ✓' : '5 Poin'}
+                </span>
+              </div>
+              <div>
+                <textarea id="essay_input_${q.id}" rows="3" placeholder="Tuliskan langkah penyelesaian dan jawabanmu di sini sebelum memeriksa kunci jawaban..." class="w-full rounded-2xl border border-rose-200 bg-white/90 p-3.5 text-sm text-gray-800 focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-200"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="checkEssay(${q.id})" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 text-white text-xs sm:text-sm font-bold shadow hover:from-rose-700 hover:to-red-700 transition cursor-pointer">
+                  Lihat Pembahasan &amp; Klaim +5 Poin
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-2xl p-4 bg-rose-50/90 border border-rose-200 text-gray-800 space-y-2">
+                <div class="font-bold text-rose-800 text-sm">Kunci Jawaban &amp; Langkah Penyelesaian:</div>
+                ${q.rubric}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function filterQuizPart(part) {
+      document.querySelectorAll('.quiz-filter-btn').forEach(btn => {
+        btn.className = "quiz-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 border border-rose-200 hover:bg-rose-50 cursor-pointer";
+      });
+      const activeMap = { all: 'filterAll', pg: 'filterPg', pgk: 'filterPgk', bs: 'filterBs', esai: 'filterEsai' };
+      const activeBtn = document.getElementById(activeMap[part]);
+      if (activeBtn) {
+        activeBtn.className = "quiz-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm cursor-pointer";
+      }
+
+      document.querySelectorAll('.quiz-part').forEach(el => {
+        if (part === 'all' || el.dataset.part === part) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function markQuestionBadgeEarned(id) {
+      const badge = document.getElementById(`badge_q_${id}`);
+      if (badge) {
+        badge.textContent = "+5 Poin ✓";
+        badge.className = "shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700";
+      }
+    }
+
+    function checkPG(id) {
+      const q = quizData.pg.find(item => item.id === id);
+      const selected = document.querySelector(`input[name="pg_${id}"]:checked`);
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (!selected) {
+        showToast("Pilih salah satu jawaban terlebih dahulu!", "!");
+        return;
+      }
+
+      const val = parseInt(selected.value, 10);
+      fb.classList.remove('hidden');
+
+      if (val === q.correct) {
+        fb.className = "rounded-2xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fb.innerHTML = `<strong>✓ Jawaban Tepat!</strong> ${q.explanation}`;
+        if (addPoints(`q_${id}`, 5, `Soal No. ${id} benar!`)) {
+          markQuestionBadgeEarned(id);
+        }
+      } else {
+        fb.className = "rounded-2xl p-4 text-sm bg-red-50 border border-red-200 text-red-900";
+        fb.innerHTML = `<strong>✕ Belum Tepat.</strong> Jawaban yang benar adalah <strong>${String.fromCharCode(65 + q.correct)}</strong>. ${q.explanation}`;
+      }
+    }
+
+    function checkPGK(id) {
+      const q = quizData.pgk.find(item => item.id === id);
+      const checked = Array.from(document.querySelectorAll(`input[name="pgk_${id}"]:checked`)).map(el => parseInt(el.value, 10)).sort();
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (checked.length === 0) {
+        showToast("Pilih minimal satu jawaban!", "!");
+        return;
+      }
+
+      const isCorrect = checked.length === q.correct.length && checked.every((v, i) => v === q.correct[i]);
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        fb.className = "rounded-2xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fb.innerHTML = `<strong>✓ Semua Pilihan Benar!</strong> ${q.explanation}`;
+        if (addPoints(`q_${id}`, 5, `Soal Kompleks No. ${id} benar!`)) {
+          markQuestionBadgeEarned(id);
+        }
+      } else {
+        const correctLetters = q.correct.map(i => String.fromCharCode(65 + i)).join(', ');
+        fb.className = "rounded-2xl p-4 text-sm bg-red-50 border border-red-200 text-red-900";
+        fb.innerHTML = `<strong>✕ Belum Tepat.</strong> Kombinasi jawaban yang benar adalah <strong>${correctLetters}</strong>. ${q.explanation}`;
+      }
+    }
+
+    function selectBS(id, val) {
+      state.bsSelections[id] = val;
+      const btnTrue = document.getElementById(`btn_bs_${id}_true`);
+      const btnFalse = document.getElementById(`btn_bs_${id}_false`);
+
+      if (val === true) {
+        btnTrue.className = "px-5 py-2.5 rounded-2xl border-2 border-rose-600 bg-rose-600 text-white text-sm font-bold shadow-sm transition cursor-pointer";
+        btnFalse.className = "px-5 py-2.5 rounded-2xl border-2 border-rose-200 bg-white text-gray-700 text-sm font-bold hover:border-rose-400 transition cursor-pointer";
+      } else {
+        btnFalse.className = "px-5 py-2.5 rounded-2xl border-2 border-rose-600 bg-rose-600 text-white text-sm font-bold shadow-sm transition cursor-pointer";
+        btnTrue.className = "px-5 py-2.5 rounded-2xl border-2 border-rose-200 bg-white text-gray-700 text-sm font-bold hover:border-rose-400 transition cursor-pointer";
+      }
+    }
+
+    function checkBS(id) {
+      const q = quizData.bs.find(item => item.id === id);
+      const selected = state.bsSelections[id];
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (typeof selected !== 'boolean') {
+        showToast("Pilih Benar atau Salah terlebih dahulu!", "!");
+        return;
+      }
+
+      fb.classList.remove('hidden');
+      if (selected === q.correct) {
+        fb.className = "rounded-2xl p-4 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fb.innerHTML = `<strong>✓ Analisis Tepat!</strong> ${q.explanation}`;
+        if (addPoints(`q_${id}`, 5, `Soal Benar–Salah No. ${id} benar!`)) {
+          markQuestionBadgeEarned(id);
+        }
+      } else {
+        fb.className = "rounded-2xl p-4 text-sm bg-red-50 border border-red-200 text-red-900";
+        fb.innerHTML = `<strong>✕ Kurang Tepat.</strong> ${q.explanation}`;
+      }
+    }
+
+    function checkEssay(id) {
+      const input = document.getElementById(`essay_input_${id}`);
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (!input.value.trim()) {
+        showToast("Tuliskan jawaban singkatmu terlebih dahulu sebelum membuka pembahasan!", "✍️");
+        input.focus();
+        return;
+      }
+
+      fb.classList.remove('hidden');
+      if (addPoints(`q_${id}`, 5, `Pembahasan Esai No. ${id} selesai!`)) {
+        markQuestionBadgeEarned(id);
+      }
+    }
+
+    // ==================== EFEK VISUAL BUNGA & KELOPAK (CANVAS) ====================
+    const canvas = document.getElementById('flowerCanvas');
+    const ctx = canvas.getContext('2d');
+    let flowers = [];
+    let flowerAnimId = null;
+    let burstEndTime = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const flowerColors = [
+      { petal: '#fb7185', inner: '#ffe4e6', center: '#be123c' }, // Rose pink
+      { petal: '#f43f5e', inner: '#fecdd3', center: '#9f1239' }, // Crimson rose
+      { petal: '#fda4af', inner: '#ffffff', center: '#e11d48' }, // Soft sakura pink
+      { petal: '#e11d48', inner: '#ffe4e6', center: '#fff1f2' }, // Deep red flower
+      { petal: '#f472b6', inner: '#fce7f3', center: '#be185d' }  // Blossom pink
+    ];
+
+    function createFlowerParticle(spawnFromTop = true) {
+      const palette = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+      const isFullFlower = Math.random() > 0.38;
+      return {
+        x: Math.random() * canvas.width,
+        y: spawnFromTop ? -30 - Math.random() * 120 : Math.random() * canvas.height,
+        size: isFullFlower ? (12 + Math.random() * 14) : (7 + Math.random() * 8),
+        speedY: 1.2 + Math.random() * 2.2,
+        speedX: (Math.random() - 0.5) * 1.4,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.04,
+        swayPhase: Math.random() * Math.PI * 2,
+        palette,
+        isFullFlower,
+        opacity: 0.92
+      };
+    }
+
+    function drawFlowerParticle(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.opacity;
+
+      if (p.isFullFlower) {
+        // Gambar bunga 5 kelopak
+        const petals = 5;
+        for (let i = 0; i < petals; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / petals);
+          ctx.beginPath();
+          ctx.fillStyle = p.palette.petal;
+          ctx.ellipse(0, -p.size * 0.55, p.size * 0.42, p.size * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        // Putik tengah bunga
+        ctx.beginPath();
+        ctx.fillStyle = p.palette.center;
+        ctx.arc(0, 0, p.size * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Gambar kelopak bunga melayang
+        ctx.beginPath();
+        ctx.fillStyle = p.palette.petal;
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.8, -p.size * 0.4, p.size * 0.8, p.size * 0.6, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.6, -p.size * 0.8, -p.size * 0.4, 0, -p.size);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function animateFlowers() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const now = Date.now();
+      const stillSpawning = now < burstEndTime;
+
+      if (stillSpawning && flowers.length < 75 && Math.random() < 0.45) {
+        flowers.push(createFlowerParticle(true));
+      }
+
+      for (let i = flowers.length - 1; i >= 0; i--) {
+        const p = flowers[i];
+        p.swayPhase += 0.03;
+        p.x += p.speedX + Math.sin(p.swayPhase) * 0.7;
+        p.y += p.speedY;
+        p.angle += p.spin;
+
+        if (!stillSpawning && p.y > canvas.height * 0.75) {
+          p.opacity -= 0.015;
+        }
+
+        drawFlowerParticle(p);
+
+        if (p.y > canvas.height + 40 || p.opacity <= 0) {
+          if (stillSpawning) {
+            flowers[i] = createFlowerParticle(true);
+          } else {
+            flowers.splice(i, 1);
+          }
+        }
+      }
+
+      if (flowers.length > 0 || stillSpawning) {
+        flowerAnimId = requestAnimationFrame(animateFlowers);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flowerAnimId = null;
+      }
+    }
+
+    function triggerFlowerBurst(durationMs = 7000) {
+      burstEndTime = Date.now() + durationMs;
+      for (let i = 0; i < 36; i++) {
+        flowers.push(createFlowerParticle(true));
+      }
+      if (!flowerAnimId) {
+        animateFlowers();
+      }
+    }
+
+    // ==================== INISIALISASI ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderQuiz();
+      updatePointsUI();
+    });
+  </script>
+</body>
+</html>
