@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>informatika_fase_e.py — Vibe Coding Lab Kelas X</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #0d1117;
+      --bg-surface: #161b22;
+      --bg-elevated: #1f242c;
+      --border-subtle: #30363d;
+      --py-blue: #3776ab;
+      --py-yellow: #ffd43b;
+      --term-green: #3fb950;
+      --syn-purple: #c084fc;
+      --syn-cyan: #58a6ff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(55, 118, 171, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(255, 212, 59, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(48, 54, 61, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(48, 54, 61, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: #e6edf3;
+      min-height: 100vh;
+    }
+
+    .font-code {
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* Custom Dark IDE Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3776ab;
+    }
+
+    /* Celebration Canvas Overlay */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* IDE Card Glass Effect */
+    .ide-card {
+      background: rgba(22, 27, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid #30363d;
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .ide-code-window {
+      background: #090c10;
+      border: 1px solid #30363d;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Python Syntax Token Colors */
+    .py-kw { color: #ff7b72; font-weight: 600; }
+    .py-fn { color: #d2a8ff; font-weight: 600; }
+    .py-str { color: #a5d6ff; }
+    .py-num { color: #79c0ff; }
+    .py-cmt { color: #8b949e; font-style: italic; }
+    .py-var { color: #ffa657; }
+    .py-bool { color: #ffd43b; font-weight: 600; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.35); }
+      50% { box-shadow: 0 0 22px 4px rgba(63, 185, 80, 0.25); }
+    }
+    .success-glow {
+      animation: pulseGlow 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Canvas Partikel Perayaan Python -->
+  <canvas id="celebrationCanvas"></canvas>
+
+  <!-- Modal Notifikasi Poin Penuh: KAMU BERHASIL! -->
+  <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-lg rounded-2xl bg-[#161b22] border-2 border-[#3fb950] p-6 sm:p-8 text-center shadow-2xl success-glow overflow-hidden">
+      <!-- Top Terminal Bar -->
+      <div class="flex items-center justify-between border-b border-[#30363d] pb-3 mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+          <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+          <span class="font-code text-xs text-slate-400 ml-2">exit_code_0.py</span>
+        </div>
+        <span class="font-code text-xs px-2.5 py-0.5 rounded bg-emerald-500/15 text-[#3fb950] border border-emerald-500/30 font-semibold">
+          STATUS: 200 OK
+        </span>
+      </div>
+
+      <!-- Python Emblem -->
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3776ab]/30 to-[#ffd43b]/20 border border-[#ffd43b]/40">
+        <span class="font-code text-3xl font-bold text-[#ffd43b]">🐍</span>
+      </div>
+
+      <div class="font-code text-xs uppercase tracking-widest text-[#3fb950] font-bold mb-1">
+        &gt;&gt;&gt; print("100 / 100 POIN TERCAPAI!")
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+        Kamu Berhasil! 🎉
+      </h2>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+        Selamat! Seluruh <strong class="text-[#ffd43b]">100 Poin Pembelajaran</strong> pada modul <em>Informatika Kelas X Fase E</em> telah terisi penuh. Kamu telah menuntaskan seluruh materi Bab 01–06 dan paket 45 soal evaluasi PSAS Ganjil!
+      </p>
+
+      <div class="rounded-xl bg-[#090c10] border border-[#30363d] p-3.5 mb-6 text-left font-code text-xs text-slate-300 space-y-1">
+        <div class="text-[#3fb950]">✓ Modul Materi (Bab 01 – Bab 06) : Tuntas (30/30 Poin)</div>
+        <div class="text-[#58a6ff]">✓ Evaluasi 45 Soal PSAS Ganjil   : Tuntas (70/70 Poin)</div>
+        <div class="text-[#ffd43b]">★ Total Skor Akhir Belajar       : 100 / 100 Poin</div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="closeSuccessModal()" class="px-5 py-2.5 rounded-xl bg-[#3fb950] text-[#0d1117] font-bold text-sm hover:bg-emerald-400 transition cursor-pointer">
+          Tutup &amp; Ulas Materi
+        </button>
+        <button onclick="openEvaluationModal()" class="px-5 py-2.5 rounded-xl bg-[#21262d] text-slate-200 border border-[#30363d] font-semibold text-sm hover:bg-[#30363d] transition cursor-pointer">
+          📊 Lihat Rapor &amp; Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Evaluasi & Reset Materi -->
+  <div id="evalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-xl rounded-2xl bg-[#161b22] border border-[#30363d] p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-[#30363d] pb-3">
+        <div class="flex items-center gap-2">
+          <span class="font-code text-sm font-bold text-[#ffd43b]">📊 evaluation_report.py</span>
+          <span class="text-xs text-slate-400">— Ringkasan Progres Belajar</span>
+        </div>
+        <button onclick="closeEvaluationModal()" class="text-slate-400 hover:text-white font-code text-sm px-2 py-1 rounded hover:bg-[#30363d] cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-left">
+        <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-3">
+          <div class="text-[11px] font-code text-slate-400">Materi Bab 01–06</div>
+          <div id="statMateri" class="text-lg font-bold text-[#3fb950] mt-0.5">0 / 30 Poin</div>
+          <div id="statMateriSub" class="text-[11px] text-slate-500">0 dari 6 bab selesai</div>
+        </div>
+        <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-3">
+          <div class="text-[11px] font-code text-slate-400">Bagian A: PG (15)</div>
+          <div id="statPG" class="text-lg font-bold text-[#58a6ff] mt-0.5">0 / 15 Poin</div>
+          <div id="statPGSub" class="text-[11px] text-slate-500">0 dari 15 soal benar</div>
+        </div>
+        <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-3">
+          <div class="text-[11px] font-code text-slate-400">Bagian B: PGK (15)</div>
+          <div id="statPGK" class="text-lg font-bold text-[#c084fc] mt-0.5">0 / 30 Poin</div>
+          <div id="statPGKSub" class="text-[11px] text-slate-500">0 dari 15 soal benar</div>
+        </div>
+        <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-3">
+          <div class="text-[11px] font-code text-slate-400">Bagian C: B–S (10)</div>
+          <div id="statBS" class="text-lg font-bold text-[#ffd43b] mt-0.5">0 / 10 Poin</div>
+          <div id="statBSSub" class="text-[11px] text-slate-500">0 dari 10 pernyataan</div>
+        </div>
+        <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-3">
+          <div class="text-[11px] font-code text-slate-400">Bagian D: Esai (5)</div>
+          <div id="statEsai" class="text-lg font-bold text-orange-400 mt-0.5">0 / 15 Poin</div>
+          <div id="statEsaiSub" class="text-[11px] text-slate-500">0 dari 5 uraian diulas</div>
+        </div>
+        <div class="rounded-xl bg-gradient-to-br from-[#3776ab]/25 to-[#3fb950]/20 border border-[#3fb950]/40 p-3">
+          <div class="text-[11px] font-code text-emerald-300">Total Skor</div>
+          <div id="statTotal" class="text-lg font-extrabold text-white mt-0.5">0 / 100 Poin</div>
+          <div id="statStatus" class="text-[11px] text-emerald-300">Terus lanjutkan!</div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#090c10] border border-[#30363d] p-4 space-y-2">
+        <div class="font-code text-xs text-slate-400"># Rekomendasi Ulasan Materi:</div>
+        <p id="evalAdvice" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Baca seluruh materi Bab 01 hingga Bab 06 dan kerjakan 45 soal evaluasi untuk mencapai 100 Poin penuh.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-[#30363d]">
+        <button onclick="confirmResetProgress()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 font-code text-xs font-bold transition cursor-pointer">
+          ↺ reset_all_progress() — Ulangi dari 0
+        </button>
+        <div class="flex gap-2 w-full sm:w-auto justify-end">
+          <button onclick="goToReviewMateri()" class="px-4 py-2.5 rounded-xl bg-[#3776ab] text-white text-xs font-bold hover:bg-sky-600 transition cursor-pointer">
+            📖 Ulas Materi Bab 01–06
+          </button>
+          <button onclick="closeEvaluationModal()" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-200 border border-[#30363d] text-xs font-bold hover:bg-[#30363d] transition cursor-pointer">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Terminal Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-40 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 rounded-xl bg-[#161b22] border border-[#3fb950]/50 px-4 py-3 shadow-2xl">
+      <span id="toastIcon" class="font-code flex h-8 px-2.5 items-center justify-center rounded-lg bg-[#3fb950]/15 text-[#3fb950] text-xs font-bold">+5 XP</span>
+      <p id="toastMessage" class="text-xs sm:text-sm font-medium text-slate-200">Poin bertambah!</p>
+    </div>
+  </div>
+
+  <!-- Header IDE Python -->
+  <header class="sticky top-0 z-30 bg-[#161b22]/95 backdrop-blur-md border-b border-[#30363d] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <!-- Brand & File Tab Style -->
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3776ab] to-[#234d70] border border-[#ffd43b]/40 shadow-inner">
+            <span class="font-code text-xl font-extrabold text-[#ffd43b]">py</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-code text-base sm:text-xl font-bold tracking-tight text-white">
+                informatika_fase_e<span class="text-[#ffd43b]">.py</span>
+              </h1>
+              <span class="px-2 py-0.5 text-[10px] font-code font-bold uppercase tracking-wider rounded bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40">
+                SMAN 1 Sukatani • TA 2026/2027
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Vibe Coding Lab — Modul Interaktif Informatika Kelas X Fase E (PSAS Ganjil)
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel Poin Pembelajaran & Tombol Evaluasi/Reset -->
+        <div class="flex flex-wrap items-center gap-2.5 bg-[#0d1117] border border-[#30363d] rounded-xl px-3.5 py-2">
+          <div class="flex-1 min-w-[165px]">
+            <div class="flex items-center justify-between font-code text-[11px] mb-1">
+              <span class="text-slate-400">XP_POIN:</span>
+              <span class="text-[#ffd43b] font-bold"><span id="totalPointsDisplay">0</span> / 100 Poin</span>
+            </div>
+            <div class="w-full h-2 bg-[#21262d] rounded-full overflow-hidden">
+              <div id="pointsProgressBar" class="h-full bg-gradient-to-r from-[#3776ab] via-[#58a6ff] to-[#3fb950] rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <button onclick="openEvaluationModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#21262d] hover:bg-[#30363d] text-[#58a6ff] border border-[#30363d] font-code text-xs font-semibold transition cursor-pointer" title="Lihat Rapor Evaluasi & Reset">
+            <span>📊</span>
+            <span>Evaluasi / Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi Tab Utama -->
+      <nav class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[#30363d] overflow-x-auto">
+        <div class="flex items-center gap-2">
+          <button id="tabMateriBtn" onclick="switchMainTab('materi')" class="px-4 py-1.5 rounded-lg font-code text-xs sm:text-sm font-bold bg-[#3776ab] text-white shadow transition cursor-pointer whitespace-nowrap">
+            &gt;_ 01_materi_bab_1_6.py (30 Poin)
+          </button>
+          <button id="tabLatihanBtn" onclick="switchMainTab('latihan')" class="px-4 py-1.5 rounded-lg font-code text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-[#21262d] transition cursor-pointer whitespace-nowrap">
+            &gt;_ 02_evaluasi_45_soal.py (70 Poin)
+          </button>
+        </div>
+        <button onclick="confirmResetProgress()" class="px-3 py-1.5 rounded-lg font-code text-xs text-rose-400 hover:bg-rose-500/10 border border-transparent hover:border-rose-500/30 transition cursor-pointer whitespace-nowrap">
+          ↺ reset()
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: MATERI LENGKAP (BAB 01 - BAB 06) ==================== -->
+    <section id="sectionMateri" class="space-y-6">
+
+      <!-- System Boot Banner -->
+      <div class="ide-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#ffd43b]">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="font-code text-xs text-[#ffd43b] font-semibold">
+              [SYS://INFORMATIKA_FASE_E/MODUL_PSAS_GANJIL] • Kurikulum Merdeka
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">
+              SYSTEM BOOT: Petunjuk Penggunaan &amp; Tujuan Belajar
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Modul ini disusun sistematis mengikuti arsitektur komputer dan logika pemrograman berdasarkan Kisi-Kisi PSAS Ganjil SMAN 1 Sukatani. Setiap bab dilengkapi <strong>blok simulasi kode Python interaktif</strong> yang dapat kamu jalankan langsung untuk memahami konsep, serta tabel analisis dampak dalam kehidupan nyata.
+            </p>
+          </div>
+          <div class="shrink-0 rounded-xl bg-[#0d1117] border border-[#30363d] p-3.5 text-center min-w-[175px]">
+            <div class="font-code text-[11px] text-slate-400">REWARD MEMBACA</div>
+            <div class="font-code text-lg font-extrabold text-[#3fb950] mt-0.5">+5 Poin / Bab</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Total 30 Poin dari 6 Bab</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Navigasi 6 Bab -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <button onclick="selectChapter(1)" id="chapBtn1" class="chap-nav-btn text-left p-4 rounded-xl border-2 border-[#3776ab] bg-[#161b22] shadow transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-xs font-bold text-[#58a6ff]">[01] BAB_01.PY</span>
+            <span id="chapBadge1" class="font-code text-[11px] px-2 py-0.5 rounded bg-[#21262d] text-slate-400">unread</span>
+          </div>
+          <div class="font-bold text-sm text-white mt-1.5">Berpikir Komputasional</div>
+          <div class="text-xs text-slate-400 mt-0.5">4 Fondasi, Looping &amp; Shortest Path</div>
+        </button>
+
+        <button onclick="selectChapter(2)" id="chapBtn2" class="chap-nav-btn text-left p-4 rounded-xl border border-[#30363d] bg-[#161b22]/70 hover:bg-[#161b22] transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-xs font-bold text-[#58a6ff]">[02] BAB_02.PY</span>
+            <span id="chapBadge2" class="font-code text-[11px] px-2 py-0.5 rounded bg-[#21262d] text-slate-400">unread</span>
+          </div>
+          <div class="font-bold text-sm text-white mt-1.5">TIK &amp; Analisis Data</div>
+          <div class="text-xs text-slate-400 mt-0.5">Visualisasi, Normalisasi &amp; Cloud</div>
+        </button>
+
+        <button onclick="selectChapter(3)" id="chapBtn3" class="chap-nav-btn text-left p-4 rounded-xl border border-[#30363d] bg-[#161b22]/70 hover:bg-[#161b22] transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-xs font-bold text-[#58a6ff]">[03] BAB_03.PY</span>
+            <span id="chapBadge3" class="font-code text-[11px] px-2 py-0.5 rounded bg-[#21262d] text-slate-400">unread</span>
+          </div>
+          <div class="font-bold text-sm text-white mt-1.5">Sistem Komputer</div>
+          <div class="text-xs text-slate-400 mt-0.5">Hardware, Software &amp; Bottleneck</div>
+        </button>
+
+        <button onclick="selectChapter(4)" id="chapBtn4" class="chap-nav-btn text-left p-4 rounded-xl border border-[#30363d] bg-[#161b22]/70 hover:bg-[#161b22] transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-xs font-bold text-[#58a6ff]">[04] BAB_04.PY</span>
+            <span id="chapBadge4" class="font-code text-[11px] px-2 py-0.5 rounded bg-[#21262d] text-slate-400">unread</span>
+          </div>
+          <div class="font-bold text-sm text-white mt-1.5">Jaringan Komputer &amp; Internet</div>
+          <div class="text-xs text-slate-400 mt-0.5">Router, QoS, VPN &amp; Keamanan Wi-Fi</div>
+        </button>
+
+        <button onclick="selectChapter(5)" id="chapBtn5" class="chap-nav-btn text-left p-4 rounded-xl border border-[#30363d] bg-[#161b22]/70 hover:bg-[#161b22] transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-xs font-bold text-[#58a6ff]">[05] BAB_05.PY</span>
+            <span id="chapBadge5" class="font-code text-[11px] px-2 py-0.5 rounded bg-[#21262d] text-slate-400">unread</span>
+          </div>
+          <div class="font-bold text-sm text-white mt-1.5">Algoritma Pemrograman</div>
+          <div class="text-xs text-slate-400 mt-0.5">Pseudocode, If-Else &amp; Komputasi Sains</div>
+        </button>
+
+        <button onclick="selectChapter(6)" id="chapBtn6" class="chap-nav-btn text-left p-4 rounded-xl border border-[#30363d] bg-[#161b22]/70 hover:bg-[#161b22] transition cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span class="font-code text-xs font-bold text-[#58a6ff]">[06] BAB_06.PY</span>
+            <span id="chapBadge6" class="font-code text-[11px] px-2 py-0.5 rounded bg-[#21262d] text-slate-400">unread</span>
+          </div>
+          <div class="font-bold text-sm text-white mt-1.5">Dampak Sosial Informatika</div>
+          <div class="text-xs text-slate-400 mt-0.5">Privasi Data, Anti-Hoaks &amp; 20-20-20</div>
+        </button>
+      </div>
+
+      <!-- ==================== BAB 01 ==================== -->
+      <article id="chapterContent1" class="ide-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-[#30363d] pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-code text-xs px-2.5 py-1 rounded bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40 font-bold">[01] COMPUTATIONAL_THINKING</span>
+            <h2 class="text-2xl font-extrabold text-white mt-2">Berpikir Komputasional (Computational Thinking)</h2>
+          </div>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed">
+          <strong>Pengertian:</strong> Berpikir komputasional adalah metode pemecahan masalah secara sistematis, logis, dan terukur dengan merumuskan persoalan serta solusinya sehingga dapat dijalankan secara efektif oleh manusia maupun mesin komputasi, terutama pada data diskrit bervolume besar.
+        </p>
+
+        <div class="space-y-3">
+          <h3 class="font-code text-base font-bold text-[#ffd43b]">1.1 Empat Fondasi Utama (Urutan Proses Penyelesaian Masalah)</h3>
+          <p class="text-sm text-slate-300">Dalam menyelesaikan kasus kompleks seperti mengurai kemacetan lalu lintas sekolah atau merancang aplikasi peminjaman alat olahraga OSIS, empat fondasi dijalankan secara berurutan:</p>
+          <div class="grid md:grid-cols-2 gap-3.5">
+            <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-4 space-y-1.5">
+              <div class="font-code text-xs font-bold text-[#58a6ff]">01. Dekomposisi (Decomposition)</div>
+              <p class="text-sm text-slate-300">Memecah masalah besar menjadi sub-masalah atau modul kecil yang mudah dikelola. <em>Contoh:</em> Aplikasi peminjaman alat OSIS dipecah menjadi modul pendataan barang, peminjaman, pengembalian, dan laporan stok.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-4 space-y-1.5">
+              <div class="font-code text-xs font-bold text-[#c084fc]">02. Pengenalan Pola (Pattern Recognition)</div>
+              <p class="text-sm text-slate-300">Mengamati kesamaan, tren, atau keteraturan dalam data. <em>Contoh:</em> Mengenali jam-jam sibuk kedatangan kendaraan di gerbang sekolah atau jadwal puncak peminjaman bola saat pelajaran olahraga.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-4 space-y-1.5">
+              <div class="font-code text-xs font-bold text-[#ffd43b]">03. Abstraksi (Abstraction)</div>
+              <p class="text-sm text-slate-300">Menyaring informasi penting dan mengabaikan detail yang tidak relevan. <em>Contoh:</em> Pada data absensi harian siswa, sistem hanya mengambil NIS, tanggal, dan status kehadiran, sementara warna seragam atau merek sepatu diabaikan.</p>
+            </div>
+            <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-4 space-y-1.5">
+              <div class="font-code text-xs font-bold text-[#3fb950]">04. Perancangan Algoritma (Algorithm Design)</div>
+              <p class="text-sm text-slate-300">Menyusun langkah-langkah instruksi yang logis dan berurutan untuk menyelesaikan masalah, seperti fitur rekomendasi buku otomatis berdasarkan riwayat bacaan siswa.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-code text-base font-bold text-[#ffd43b]">1.2 Karakteristik Algoritma, Perulangan (Looping), dan Pencarian Jalur</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong>Karakteristik Algoritma Baik:</strong> Memiliki masukan (<em>input</em>), keluaran (<em>output</em>) yang jelas, instruksi yang pasti (tidak ambigu), keterbatasan langkah (<em>finiteness</em> / berhenti setelah sejumlah langkah), dan efisiensi tinggi dibandingkan alur linier yang kaku.</li>
+            <li><strong>Struktur Perulangan (Looping):</strong> Mengeksekusi blok instruksi secara berulang selama kondisi terpenuhi tanpa menulis kode berulang kali (contoh: pemanggilan nomor antrean bank dari loket 1 hingga nasabah habis).</li>
+            <li><strong>Pencarian Jalur Terpendek (Shortest Path):</strong> Metode optimasi graf untuk menemukan rute dengan bobot (jarak/waktu/biaya) paling minimum bagi kurir pengiriman paket agar hemat bahan bakar dan waktu tempuh.</li>
+          </ul>
+        </div>
+
+        <!-- Ornamen Code Program Python Interaktif Bab 01 -->
+        <div class="ide-code-window rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between bg-[#161b22] px-4 py-2.5 border-b border-[#30363d]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+              <span class="font-code text-xs text-slate-400 ml-2">simulasi_antrean_dan_rute.py</span>
+            </div>
+            <button onclick="runPyDemo(1)" class="px-3 py-1 rounded-lg bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold hover:bg-emerald-400 transition cursor-pointer">
+              ▶ Jalankan Simulasi Python
+            </button>
+          </div>
+          <pre class="p-4 font-code text-xs sm:text-sm overflow-x-auto leading-relaxed text-slate-200"><code><span class="py-cmt"># Simulasi Struktur Perulangan (Looping) Antrean Bank &amp; Shortest Path Kurir</span>
+<span class="py-var">nomor_antrean</span> = <span class="py-num">1</span>
+<span class="py-var">total_nasabah</span> = <span class="py-num">3</span>
+
+<span class="py-kw">while</span> <span class="py-var">nomor_antrean</span> &lt;= <span class="py-var">total_nasabah</span>:
+    <span class="py-fn">print</span>(<span class="py-str">f"[LOKET] Memanggil Nomor Antrean: {nomor_antrean}"</span>)
+    <span class="py-var">nomor_antrean</span> += <span class="py-num">1</span>
+
+<span class="py-cmt"># Optimasi Rute Kurir (Shortest Path)</span>
+<span class="py-var">rute_kandidat</span> = {<span class="py-str">"Rute_A (Tol)"</span>: <span class="py-num">12.5</span>, <span class="py-str">"Rute_B (Kota)"</span>: <span class="py-num">8.2</span>, <span class="py-str">"Rute_C (Pinggir)"</span>: <span class="py-num">15.0</span>}
+<span class="py-var">rute_terpendek</span> = <span class="py-fn">min</span>(<span class="py-var">rute_kandidat</span>, key=<span class="py-var">rute_kandidat</span>.get)
+<span class="py-fn">print</span>(<span class="py-str">f"[GPS] Rute optimal: {rute_terpendek} ({rute_kandidat[rute_terpendek]} km)"</span>)</code></pre>
+          <div id="pyOut1" class="hidden border-t border-[#30363d] bg-[#05070a] px-4 py-3 font-code text-xs text-[#3fb950] space-y-1"></div>
+        </div>
+
+        <!-- Tabel Analisis Bab 01 -->
+        <div class="overflow-x-auto rounded-xl border border-[#30363d]">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#21262d] text-[#ffd43b] font-code text-xs">
+              <tr>
+                <th class="px-4 py-3 w-1/4">Aspek Analisis</th>
+                <th class="px-4 py-3 w-3/4">Penerapan dalam Kehidupan Sehari-hari</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#30363d] bg-[#0d1117] text-slate-300">
+              <tr><td class="px-4 py-3 font-bold text-[#3fb950]">Manfaat Praktis</td><td class="px-4 py-3">Meningkatkan efisiensi waktu (optimasi rute kurir/navigasi GPS), meminimalkan kesalahan manusia dalam pencatatan massal (absensi digital), dan mempermudah pembangunan sistem perangkat lunak melalui pembagian modul kerja.</td></tr>
+              <tr><td class="px-4 py-3 font-bold text-[#58a6ff]">Dampak Positif</td><td class="px-4 py-3">Membentuk pola pikir terstruktur, objektif berbasis data, dan tidak mudah panik saat menghadapi masalah kompleks karena terbiasa memecah persoalan menjadi bagian kecil.</td></tr>
+              <tr><td class="px-4 py-3 font-bold text-rose-400">Risiko / Dampak Negatif</td><td class="px-4 py-3">Jika tahap abstraksi keliru (membuang variabel penting), solusi algoritma dapat menghasilkan keputusan yang bias atau tidak akurat pada kondisi lapangan yang dinamis.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(1)" id="readBtn1" class="px-5 py-2.5 rounded-xl bg-[#3776ab] text-white font-code text-xs sm:text-sm font-bold hover:bg-sky-600 transition cursor-pointer">
+            ✓ Tandai Bab 01 Selesai (+5 Poin)
+          </button>
+          <button onclick="selectChapter(2)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-200 border border-[#30363d] font-code text-xs sm:text-sm font-semibold hover:bg-[#30363d] transition cursor-pointer">
+            Lanjut ke Bab 02 →
+          </button>
+        </div>
+      </article>
+
+      <!-- ==================== BAB 02 ==================== -->
+      <article id="chapterContent2" class="ide-card rounded-2xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-[#30363d] pb-4">
+          <span class="font-code text-xs px-2.5 py-1 rounded bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40 font-bold">[02] ICT_AND_DATA_ANALYSIS</span>
+          <h2 class="text-2xl font-extrabold text-white mt-2">Teknologi Informasi dan Komunikasi (TIK) &amp; Analisis Data</h2>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed">
+          <strong>Pengertian:</strong> TIK dan Analisis Data mencakup pemanfaatan aplikasi perkantoran tingkat lanjut, platform kolaborasi daring, serta siklus pengolahan data mentah menjadi informasi bermakna untuk mendukung pengambilan keputusan.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2.5">
+            <h3 class="font-code text-sm font-bold text-[#ffd43b]">2.1 Pengolahan, Penyajian, dan Basis Data</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Representasi &amp; Visualisasi Data:</strong> Mengubah kumpulan data survei (misalnya minat ekstrakurikuler dari 200 responden) ke dalam tabel atau diagram bertujuan mempermudah pembaca memahami perbandingan dan proporsi data secara cepat.</li>
+              <li><strong>Analisis Pola dan Tren Data:</strong> Mengamati grafik garis penjualan harian kantin selama dua bulan bertujuan memprediksi kebutuhan stok barang di masa mendatang serta mengidentifikasi transaksi tertinggi/terendah.</li>
+              <li><strong>Pemodelan &amp; Pengelompokan Data:</strong> Pengelompokan waktu kedatangan angkot berdasarkan rentang jam operasional merupakan penerapan pengenalan pola untuk memprediksi jadwal berikutnya.</li>
+              <li><strong>Normalisasi Basis Data:</strong> Memecah tabel basis data yang terlalu panjang dan memiliki data berulang (<em>redundansi</em>) menjadi beberapa tabel yang saling berelasi agar struktur data efisien dan konsisten.</li>
+              <li><strong>Penyaringan Data (Filtering):</strong> Perintah pencarian bersyarat untuk menampilkan rekaman dengan kriteria tertentu, misalnya status tugas <code class="font-code text-[#ffd43b]">BELUM_KUMPUL</code>.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2.5">
+            <h3 class="font-code text-sm font-bold text-[#58a6ff]">2.2 Fitur Lanjut Aplikasi Perkantoran &amp; Kolaborasi Digital</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Fitur Lanjut Aplikasi Presentasi:</strong> Pada komputer berspesifikasi sedang, fitur <strong>Hyperlink</strong> atau <strong>Action Button</strong> antar-slide jauh lebih ringan dan interaktif dibandingkan animasi 3D berat karena tidak membebani memori grafis.</li>
+              <li><strong>Aplikasi Kolaborasi Digital:</strong> Kerja tim proyek multimedia jarak jauh membutuhkan platform berbasis awan (<em>cloud workspace</em>) yang mendukung penyuntingan waktu nyata (<em>real-time</em>), penyimpanan terpusat, dan pembagian hak akses.</li>
+              <li><strong>Evaluasi Platform Pembelajaran Digital:</strong> Jika tingkat keaktifan siswa rendah di platform daring, manajemen sekolah menganalisis aspek antarmuka pengguna (<em>User Experience / UX</em>), aksesibilitas jaringan/perangkat siswa, dan interaktivitas konten.</li>
+              <li><strong>Arah Perkembangan Teknologi Komunikasi:</strong> Dari surat fisik, telegraf, telepon, hingga internet menunjukkan tren utama menuju transmisi waktu nyata (<em>real-time</em>), jangkauan global tanpa batas jarak, dan konvergensi multimedia.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ornamen Code Program Python Interaktif Bab 02 -->
+        <div class="ide-code-window rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between bg-[#161b22] px-4 py-2.5 border-b border-[#30363d]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+              <span class="font-code text-xs text-slate-400 ml-2">filtering_dan_tren_data.py</span>
+            </div>
+            <button onclick="runPyDemo(2)" class="px-3 py-1 rounded-lg bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold hover:bg-emerald-400 transition cursor-pointer">
+              ▶ Jalankan Simulasi Python
+            </button>
+          </div>
+          <pre class="p-4 font-code text-xs sm:text-sm overflow-x-auto leading-relaxed text-slate-200"><code><span class="py-cmt"># Simulasi Filtering Basis Data Tugas &amp; Analisis Tren Penjualan Kantin</span>
+<span class="py-var">data_tugas</span> = [
+    {<span class="py-str">"nama"</span>: <span class="py-str">"Alya"</span>, <span class="py-str">"status"</span>: <span class="py-str">"SUDAH_KUMPUL"</span>},
+    {<span class="py-str">"nama"</span>: <span class="py-str">"Bima"</span>, <span class="py-str">"status"</span>: <span class="py-str">"BELUM_KUMPUL"</span>},
+    {<span class="py-str">"nama"</span>: <span class="py-str">"Citra"</span>, <span class="py-str">"status"</span>: <span class="py-str">"BELUM_KUMPUL"</span>}
+]
+<span class="py-var">belum_kumpul</span> = [<span class="py-var">s</span>[<span class="py-str">"nama"</span>] <span class="py-kw">for</span> <span class="py-var">s</span> <span class="py-kw">in</span> <span class="py-var">data_tugas</span> <span class="py-kw">if</span> <span class="py-var">s</span>[<span class="py-str">"status"</span>] == <span class="py-str">"BELUM_KUMPUL"</span>]
+<span class="py-fn">print</span>(<span class="py-str">f"[FILTER] Siswa belum mengumpulkan tugas: {belum_kumpul}"</span>)
+
+<span class="py-var">penjualan_harian</span> = [<span class="py-num">45</span>, <span class="py-num">52</span>, <span class="py-num">60</span>, <span class="py-num">74</span>, <span class="py-num">88</span>]
+<span class="py-fn">print</span>(<span class="py-str">f"[TREN] Rata-rata terjual: {sum(penjualan_harian)/len(penjualan_harian)} cup/hari (Tren NAIK)"</span>)</code></pre>
+          <div id="pyOut2" class="hidden border-t border-[#30363d] bg-[#05070a] px-4 py-3 font-code text-xs text-[#3fb950] space-y-1"></div>
+        </div>
+
+        <!-- Tabel Analisis Bab 02 -->
+        <div class="overflow-x-auto rounded-xl border border-[#30363d]">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#21262d] text-[#ffd43b] font-code text-xs">
+              <tr>
+                <th class="px-4 py-3 w-1/4">Aspek Analisis</th>
+                <th class="px-4 py-3 w-3/4">Penerapan dalam Kehidupan Sehari-hari</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#30363d] bg-[#0d1117] text-slate-300">
+              <tr><td class="px-4 py-3 font-bold text-[#3fb950]">Manfaat Praktis</td><td class="px-4 py-3">Mempercepat kerja kelompok lintas lokasi melalui dokumen awan, membantu pelaku usaha kecil (seperti kantin sekolah) mengatur stok berdasarkan tren grafik penjualan, dan mempermudah guru memantau ketuntasan tugas siswa.</td></tr>
+              <tr><td class="px-4 py-3 font-bold text-[#58a6ff]">Dampak Positif</td><td class="px-4 py-3">Transparansi informasi meningkat, pengambilan keputusan berbasis bukti (<em>data-driven</em>), serta efisiensi biaya operasional karena berkurangnya penggunaan kertas fisik.</td></tr>
+              <tr><td class="px-4 py-3 font-bold text-rose-400">Risiko / Dampak Negatif</td><td class="px-4 py-3">Ketergantungan tinggi pada koneksi internet stabil; kesalahan dalam penyaringan atau visualisasi grafik dapat menyesatkan pembaca dalam menarik kesimpulan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(2)" id="readBtn2" class="px-5 py-2.5 rounded-xl bg-[#3776ab] text-white font-code text-xs sm:text-sm font-bold hover:bg-sky-600 transition cursor-pointer">
+            ✓ Tandai Bab 02 Selesai (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(1)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-300 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">← Bab 01</button>
+            <button onclick="selectChapter(3)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-200 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">Bab 03 →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== BAB 03 ==================== -->
+      <article id="chapterContent3" class="ide-card rounded-2xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-[#30363d] pb-4">
+          <span class="font-code text-xs px-2.5 py-1 rounded bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40 font-bold">[03] COMPUTER_SYSTEMS</span>
+          <h2 class="text-2xl font-extrabold text-white mt-2">Sistem Komputer (Hardware, Software, &amp; Kinerja)</h2>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed">
+          <strong>Pengertian:</strong> Sistem komputer adalah kesatuan elemen perangkat keras (<em>hardware</em>), perangkat lunak (<em>software</em>), dan pengguna (<em>brainware</em>) yang saling berinteraksi melalui sistem operasi untuk menerima masukan, memproses data, menyimpan, dan menghasilkan keluaran.
+        </p>
+
+        <div class="space-y-3">
+          <h3 class="font-code text-base font-bold text-[#ffd43b]">3.1 Arsitektur Komponen Perangkat Keras (Hardware)</h3>
+          <div class="overflow-x-auto rounded-xl border border-[#30363d]">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-[#21262d] text-[#58a6ff] font-code text-xs">
+                <tr>
+                  <th class="px-4 py-3">Komponen / Perangkat</th>
+                  <th class="px-4 py-3">Kategori</th>
+                  <th class="px-4 py-3">Fungsi Utama dalam Sistem Komputer</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#30363d] bg-[#0d1117] text-slate-300">
+                <tr><td class="px-4 py-2.5 font-bold text-white">CPU (Processor)</td><td class="px-4 py-2.5 text-[#ffd43b] font-code text-xs">Pemroses Utama</td><td class="px-4 py-2.5">Otak komputer yang mengeksekusi instruksi program, melakukan operasi aritmatika dan logika, serta mengendalikan kerja seluruh komponen lain.</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-white">RAM (Random Access Memory)</td><td class="px-4 py-2.5 text-[#c084fc] font-code text-xs">Memori Utama (Sementara)</td><td class="px-4 py-2.5">Menyimpan data dan instruksi program yang sedang aktif dijalankan saat proses <em>booting</em> dan komputasi berlangsung. Bersifat <em>volatile</em> (data hilang saat daya mati).</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-white">SSD / Hard Disk Drive</td><td class="px-4 py-2.5 text-[#3fb950] font-code text-xs">Memori Sekunder (Permanen)</td><td class="px-4 py-2.5">Menyimpan sistem operasi, aplikasi, dan berkas pengguna secara permanen (<em>non-volatile</em>) meskipun aliran listrik diputus.</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-white">Mouse Wireless</td><td class="px-4 py-2.5 text-sky-400 font-code text-xs">Perangkat Input (Pointer)</td><td class="px-4 py-2.5">Menggerakkan kursor/penunjuk pada layar untuk memilih sel, menu, atau objek grafis (misalnya saat input data penjualan pada spreadsheet).</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-white">Webcam &amp; Microphone</td><td class="px-4 py-2.5 text-sky-400 font-code text-xs">Perangkat Input</td><td class="px-4 py-2.5">Webcam menangkap citra visual/video secara langsung; Microphone mengubah gelombang suara menjadi sinyal audio digital.</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-white">Monitor &amp; Printer</td><td class="px-4 py-2.5 text-orange-400 font-code text-xs">Perangkat Output</td><td class="px-4 py-2.5">Monitor menampilkan keluaran visual sementara di layar; Printer mencetak dokumen/gambar digital menjadi salinan fisik (<em>hardcopy</em>).</td></tr>
+                <tr><td class="px-4 py-2.5 font-bold text-white">Headphone &amp; Speakers</td><td class="px-4 py-2.5 text-orange-400 font-code text-xs">Perangkat Output</td><td class="px-4 py-2.5">Mengubah sinyal audio digital menjadi gelombang suara; Headphone untuk pendengaran personal, Speakers untuk ruang terbuka.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2">
+            <h3 class="font-code text-sm font-bold text-[#ffd43b]">3.2 Fungsi dan Kebermanfaatan Perangkat Lunak (Software)</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Sistem Operasi (Operating System):</strong> Mengelola seluruh sumber daya perangkat keras, manajemen memori, serta menjadi jembatan komunikasi antara aplikasi dan perangkat keras (Windows, Linux, macOS).</li>
+              <li><strong>Aplikasi Perkantoran (Office Suite):</strong> Membantu penyusunan dokumen teks, pengolahan angka/tabel, dan pembuatan bahan presentasi secara produktif.</li>
+              <li><strong>Peramban Web (Browser):</strong> Mengakses, menerjemahkan, dan menampilkan halaman informasi maupun aplikasi berbasis web dari internet.</li>
+              <li><strong>Bahasa Pemrograman:</strong> Sarana bagi pengembang untuk menulis instruksi kode sumber dalam membangun aplikasi, situs web, maupun sistem otomasi.</li>
+              <li><strong>Perangkat Lunak Antivirus:</strong> Mendeteksi, mencegah, dan menghapus program berbahaya (<em>malware, virus, ransomware</em>) untuk menjaga integritas data.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2.5">
+            <h3 class="font-code text-sm font-bold text-rose-400">3.3 Analisis Hambatan &amp; Penurunan Kinerja Sistem</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Analisis Bottleneck (Hambatan Kinerja):</strong> Saat komputer studio desain melambat ketika melakukan <em>rendering</em> animasi 3D, langkah awal yang tepat adalah membuka <em>monitoring tool</em> (Task Manager / Resource Monitor) untuk mengidentifikasi komponen (CPU, RAM, GPU, atau Disk) yang bebannya mencapai 100%.</li>
+              <li><strong>Penyebab Melambat &amp; Restart Mendadak:</strong> Komputer laboratorium yang melambat dan sering mati/restart sendiri saat rendering video umumnya disebabkan oleh dua faktor utama: <strong>suhu berlebih (overheating)</strong> akibat sirkulasi pendingin buruk dan <strong>kapasitas RAM penuh</strong> sehingga sistem tidak mampu menampung beban pemrosesan.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ornamen Code Program Python Interaktif Bab 03 -->
+        <div class="ide-code-window rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between bg-[#161b22] px-4 py-2.5 border-b border-[#30363d]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+              <span class="font-code text-xs text-slate-400 ml-2">system_resource_monitor.py</span>
+            </div>
+            <button onclick="runPyDemo(3)" class="px-3 py-1 rounded-lg bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold hover:bg-emerald-400 transition cursor-pointer">
+              ▶ Jalankan Simulasi Python
+            </button>
+          </div>
+          <pre class="p-4 font-code text-xs sm:text-sm overflow-x-auto leading-relaxed text-slate-200"><code><span class="py-cmt"># Simulasi Diagnosis Bottleneck &amp; Overheating saat Rendering Video 3D</span>
+<span class="py-var">telemetry</span> = {<span class="py-str">"CPU_TEMP_C"</span>: <span class="py-num">94</span>, <span class="py-str">"RAM_USAGE_PCT"</span>: <span class="py-num">98</span>, <span class="py-str">"DISK_USAGE_PCT"</span>: <span class="py-num">42</span>}
+
+<span class="py-kw">if</span> <span class="py-var">telemetry</span>[<span class="py-str">"CPU_TEMP_C"</span>] &gt;= <span class="py-num">90</span> <span class="py-kw">or</span> <span class="py-var">telemetry</span>[<span class="py-str">"RAM_USAGE_PCT"</span>] &gt;= <span class="py-num">95</span>:
+    <span class="py-fn">print</span>(<span class="py-str">"[ALERT] Bottleneck terdeteksi! CPU Overheating (94°C) &amp; RAM Penuh (98%)."</span>)
+    <span class="py-fn">print</span>(<span class="py-str">"[ACTION] Bersihkan kipas pendingin &amp; tingkatkan kapasitas RAM."</span>)</code></pre>
+          <div id="pyOut3" class="hidden border-t border-[#30363d] bg-[#05070a] px-4 py-3 font-code text-xs text-[#3fb950] space-y-1"></div>
+        </div>
+
+        <div class="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(3)" id="readBtn3" class="px-5 py-2.5 rounded-xl bg-[#3776ab] text-white font-code text-xs sm:text-sm font-bold hover:bg-sky-600 transition cursor-pointer">
+            ✓ Tandai Bab 03 Selesai (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(2)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-300 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">← Bab 02</button>
+            <button onclick="selectChapter(4)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-200 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">Bab 04 →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== BAB 04 ==================== -->
+      <article id="chapterContent4" class="ide-card rounded-2xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-[#30363d] pb-4">
+          <span class="font-code text-xs px-2.5 py-1 rounded bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40 font-bold">[04] COMPUTER_NETWORKS</span>
+          <h2 class="text-2xl font-extrabold text-white mt-2">Jaringan Komputer dan Internet (JKI)</h2>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed">
+          <strong>Pengertian:</strong> Jaringan komputer dan internet adalah sistem interkoneksi dua atau lebih perangkat komputasi melalui media kabel maupun nirkabel (Wi-Fi/seluler) menggunakan protokol komunikasi standar untuk bertukar data dan berbagi sumber daya.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2.5">
+            <h3 class="font-code text-sm font-bold text-[#ffd43b]">4.1 Perangkat Jaringan &amp; Manajemen Trafik (Bandwidth)</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Perangkat Keras &amp; Lunak Jaringan:</strong> Perangkat keras meliputi <strong>Modem Router</strong> (perangkat berantena untuk menghubungkan jaringan lokal ke internet serta membagikan alamat IP otomatis via server <strong>DHCP</strong>), Switch, dan Access Point. Perangkat lunak meliputi sistem operasi jaringan, firewall, dan pemantau trafik.</li>
+              <li><strong>Manajemen Bandwidth &amp; Quality of Service (QoS):</strong> Ketika jaringan Wi-Fi sekolah melambat saat jam istirahat atau ujian berbasis komputer (CBT) akibat streaming video siswa, solusi teknis paling efektif adalah menerapkan <strong>QoS</strong> untuk memprioritaskan trafik aplikasi ujian/akademik serta membatasi jatah bandwidth untuk hiburan.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2.5">
+            <h3 class="font-code text-sm font-bold text-[#58a6ff]">4.2 Keamanan Koneksi dan Evaluasi Jaringan Sekolah</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Keamanan Wi-Fi Publik:</strong> Menggunakan Wi-Fi terbuka di kafe berisiko tinggi terhadap penyadapan data (<em>packet sniffing</em>). Langkah pencegahan paling aman saat terpaksa menggunakan Wi-Fi publik adalah mengaktifkan <strong>VPN (Virtual Private Network)</strong> untuk mengenkripsi seluruh lalu lintas data.</li>
+              <li><strong>Evaluasi Keamanan Jaringan Sekolah:</strong> Jika akun guru diretas dan Wi-Fi lambat akibat sandi lama bocor, protokol usang (WEP/WPA lama), serta penggunaan VPN bebas oleh siswa, sekolah wajib: (1) memperbarui enkripsi ke <strong>WPA2/WPA3-Enterprise</strong>, (2) rotasi sandi berkala, (3) memisahkan jaringan <strong>VLAN</strong> guru dan siswa, serta (4) memblokir lalu lintas VPN tidak resmi di firewall.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ornamen Code Program Python Interaktif Bab 04 -->
+        <div class="ide-code-window rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between bg-[#161b22] px-4 py-2.5 border-b border-[#30363d]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+              <span class="font-code text-xs text-slate-400 ml-2">qos_firewall_sekolah.py</span>
+            </div>
+            <button onclick="runPyDemo(4)" class="px-3 py-1 rounded-lg bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold hover:bg-emerald-400 transition cursor-pointer">
+              ▶ Jalankan Simulasi Python
+            </button>
+          </div>
+          <pre class="p-4 font-code text-xs sm:text-sm overflow-x-auto leading-relaxed text-slate-200"><code><span class="py-cmt"># Simulasi Aturan Firewall &amp; Prioritas QoS saat Ujian CBT Sekolah</span>
+<span class="py-var">paket_jaringan</span> = [
+    {<span class="py-str">"vlan"</span>: <span class="py-str">"VLAN_CBT"</span>, <span class="py-str">"layanan"</span>: <span class="py-str">"Server_Ujian"</span>, <span class="py-str">"vpn_ilegal"</span>: <span class="py-bool">False</span>},
+    {<span class="py-str">"vlan"</span>: <span class="py-str">"VLAN_SISWA"</span>, <span class="py-str">"layanan"</span>: <span class="py-str">"Streaming_4K"</span>, <span class="py-str">"vpn_ilegal"</span>: <span class="py-bool">True</span>}
+]
+<span class="py-kw">for</span> <span class="py-var">pkt</span> <span class="py-kw">in</span> <span class="py-var">paket_jaringan</span>:
+    <span class="py-kw">if</span> <span class="py-var">pkt</span>[<span class="py-str">"vpn_ilegal"</span>]:
+        <span class="py-fn">print</span>(<span class="py-str">f"[FIREWALL BLOCK] {pkt['vlan']} -&gt; {pkt['layanan']} diblokir!"</span>)
+    <span class="py-kw">elif</span> <span class="py-var">pkt</span>[<span class="py-str">"vlan"</span>] == <span class="py-str">"VLAN_CBT"</span>:
+        <span class="py-fn">print</span>(<span class="py-str">f"[QoS HIGH PRIORITY] {pkt['layanan']} mendapat alokasi bandwidth penuh."</span>)</code></pre>
+          <div id="pyOut4" class="hidden border-t border-[#30363d] bg-[#05070a] px-4 py-3 font-code text-xs text-[#3fb950] space-y-1"></div>
+        </div>
+
+        <div class="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(4)" id="readBtn4" class="px-5 py-2.5 rounded-xl bg-[#3776ab] text-white font-code text-xs sm:text-sm font-bold hover:bg-sky-600 transition cursor-pointer">
+            ✓ Tandai Bab 04 Selesai (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(3)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-300 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">← Bab 03</button>
+            <button onclick="selectChapter(5)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-200 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">Bab 05 →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== BAB 05 ==================== -->
+      <article id="chapterContent5" class="ide-card rounded-2xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-[#30363d] pb-4">
+          <span class="font-code text-xs px-2.5 py-1 rounded bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40 font-bold">[05] PROGRAMMING_ALGORITHMS</span>
+          <h2 class="text-2xl font-extrabold text-white mt-2">Algoritma Pemrograman (AP) &amp; Pemodelan Komputasi</h2>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed">
+          <strong>Pengertian:</strong> Algoritma pemrograman adalah penerjemahan logika penyelesaian masalah ke dalam notasi terstruktur (seperti <em>pseudocode</em> atau bahasa pemrograman Python) dengan memanfaatkan variabel, operator relasional/logika, dan struktur kendali percabangan.
+        </p>
+
+        <div class="space-y-3">
+          <h3 class="font-code text-base font-bold text-[#ffd43b]">5.1 Interpretasi Pseudocode dan Logika Percabangan (If-Else)</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong>Menginterpretasikan Pseudocode:</strong> Kegiatan membaca, menelusuri alur variabel baris demi baris, dan memahami tujuan logika dari kode semu (misalnya alur verifikasi <em>username</em> dan <em>password</em> pada proses login aplikasi sekolah).</li>
+            <li><strong>Logika Percabangan (If-Else):</strong> Struktur kontrol yang membuat program memilih tindakan berbeda berdasarkan evaluasi kondisi bernilai <code class="font-code text-[#ffd43b]">TRUE</code> atau <code class="font-code text-rose-400">FALSE</code>.</li>
+          </ul>
+        </div>
+
+        <!-- Ornamen Code Program Python Interaktif Bab 05 (Kasus Kelulusan Rafi) -->
+        <div class="ide-code-window rounded-xl overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#161b22] px-4 py-2.5 border-b border-[#30363d]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+              <span class="font-code text-xs text-slate-400 ml-2">evaluasi_kelulusan_rafi.py</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="font-code text-xs text-slate-300">Hadir Rafi (%):
+                <input id="rafiHadirInput" type="number" value="75" min="0" max="100" class="w-16 ml-1 px-2 py-0.5 rounded bg-[#0d1117] border border-[#30363d] text-[#ffd43b] font-bold">
+              </label>
+              <button onclick="runPyDemo(5)" class="px-3 py-1 rounded-lg bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold hover:bg-emerald-400 transition cursor-pointer">
+                ▶ Uji Kode Python
+              </button>
+            </div>
+          </div>
+          <pre class="p-4 font-code text-xs sm:text-sm overflow-x-auto leading-relaxed text-slate-200"><code><span class="py-cmt"># Studi Kasus: Evaluasi Logika Kelulusan Siswa (Rafi)</span>
+<span class="py-var">nama</span> = <span class="py-str">"Rafi"</span>
+<span class="py-var">nilai_akhir</span> = <span class="py-num">78</span>
+<span class="py-var">persentase_hadir</span> = <span class="py-num">75</span>  <span class="py-cmt"># Coba ubah menjadi 80 pada kotak di atas!</span>
+
+<span class="py-kw">if</span> <span class="py-var">nilai_akhir</span> &gt;= <span class="py-num">75</span> <span class="py-kw">and</span> <span class="py-var">persentase_hadir</span> &gt;= <span class="py-num">80</span>:
+    <span class="py-var">keterangan</span> = <span class="py-str">"LULUS"</span>
+<span class="py-kw">elif</span> <span class="py-var">nilai_akhir</span> &gt;= <span class="py-num">75</span> <span class="py-kw">and</span> <span class="py-var">persentase_hadir</span> &lt; <span class="py-num">80</span>:
+    <span class="py-var">keterangan</span> = <span class="py-str">"PERBAIKAN_KEHADIRAN"</span>
+<span class="py-kw">else</span>:
+    <span class="py-var">keterangan</span> = <span class="py-str">"REMIDIAL"</span>
+
+<span class="py-fn">print</span>(<span class="py-str">f"Siswa: {nama} | Nilai: {nilai_akhir} | Hadir: {persentase_hadir}% =&gt; {keterangan}"</span>)</code></pre>
+          <div id="pyOut5" class="hidden border-t border-[#30363d] bg-[#05070a] px-4 py-3 font-code text-xs text-[#3fb950] space-y-1"></div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-code text-base font-bold text-[#58a6ff]">5.2 Evaluasi Akar Masalah Sistem dan Pemodelan Komputasi Sains</h3>
+          <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <li><strong>Evaluasi Akar Masalah Sistem:</strong> Ketika 1.200 siswa mengalami gagal login pada sistem ujian berbasis komputer, tindakan analisis data yang tepat adalah memeriksa <strong>log aktivitas server (server error log)</strong> dan metrik beban akses bersamaan (<em>concurrent users</em>) untuk menemukan titik kegagalan utama (misalnya batas koneksi basis data penuh).</li>
+            <li><strong>Pemodelan Komputasi dalam Sains:</strong> Penerapan simulasi komputer mempercepat kemajuan pesat pada bidang sains, khususnya <strong>Biologi</strong> (pemodelan struktur protein, analisis urutan DNA/bioinformatika, dan penyebaran wabah) serta <strong>Kimia</strong> (simulasi reaksi molekul dan perancangan senyawa obat baru tanpa uji laboratorium berisiko tinggi).</li>
+          </ul>
+        </div>
+
+        <div class="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(5)" id="readBtn5" class="px-5 py-2.5 rounded-xl bg-[#3776ab] text-white font-code text-xs sm:text-sm font-bold hover:bg-sky-600 transition cursor-pointer">
+            ✓ Tandai Bab 05 Selesai (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(4)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-300 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">← Bab 04</button>
+            <button onclick="selectChapter(6)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-200 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">Bab 06 →</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== BAB 06 ==================== -->
+      <article id="chapterContent6" class="ide-card rounded-2xl p-6 sm:p-8 space-y-6 hidden">
+        <div class="border-b border-[#30363d] pb-4">
+          <span class="font-code text-xs px-2.5 py-1 rounded bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40 font-bold">[06] SOCIAL_IMPACT_OF_INFORMATICS</span>
+          <h2 class="text-2xl font-extrabold text-white mt-2">Dampak Sosial Informatika (DSI) &amp; Literasi Digital</h2>
+        </div>
+
+        <p class="text-slate-300 leading-relaxed">
+          <strong>Pengertian:</strong> Dampak Sosial Informatika mempelajari interaksi timbal balik antara perkembangan teknologi digital dengan kehidupan manusia, mencakup etika bermedia, perlindungan data pribadi, literasi informasi, serta kesehatan penggunaan perangkat.
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2.5">
+            <h3 class="font-code text-sm font-bold text-[#ffd43b]">6.1 Keamanan Data Pribadi &amp; Kebijakan Kata Sandi</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Prinsip Keamanan Informasi Pribadi:</strong> Siswa dilarang mengunggah data sensitif (NIK, nomor telepon pribadi, alamat rumah, kartu pelajar, atau tangkapan layar kredensial akun) di media sosial publik untuk mencegah pencurian identitas, penipuan daring, dan <em>doxing</em>.</li>
+              <li><strong>Kebijakan Penggantian Kata Sandi Setiap 90 Hari:</strong> Kewajiban memperbarui sandi aplikasi sekolah secara berkala bertujuan untuk: (1) membatasi jangka waktu akses apabila sandi lama pernah bocor tanpa disadari, dan (2) mencegah peretas menggunakan kredensial lama untuk membobol sistem secara berkelanjutan.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-[#0d1117] border border-[#30363d] p-5 space-y-2.5">
+            <h3 class="font-code text-sm font-bold text-[#3fb950]">6.2 Literasi Digital, Media Sosial &amp; Ergonomi Sehat</h3>
+            <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
+              <li><strong>Verifikasi Informasi (Anti-Hoaks):</strong> Saat menerima pesan berantai mengenai penghapusan data nilai rapor secara mendadak, jangan mengeklik tautan mencurigakan atau meneruskan pesan; verifikasi kebenarannya melalui kanal resmi sekolah.</li>
+              <li><strong>Evaluasi Dampak Internet &amp; Media Sosial:</strong> Bermanfaat untuk sumber belajar terbuka dan diskusi akademik, namun tanpa kendali memicu kecanduan layar dan prokrastinasi. Strateginya: batasi durasi layar harian, ikuti akun edukatif, dan matikan notifikasi hiburan saat jam belajar.</li>
+              <li><strong>Penggunaan Komputer Sehat &amp; Bijak:</strong> Terapkan aturan <strong>20-20-20</strong> (setiap 20 menit menatap layar, alihkan pandangan ke objek sejauh 20 kaki selama 20 detik), jaga posisi duduk ergonomis (punggung tegak, layar sejajar mata), pencahayaan cukup, dan istirahat teratur.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ornamen Code Program Python Interaktif Bab 06 -->
+        <div class="ide-code-window rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between bg-[#161b22] px-4 py-2.5 border-b border-[#30363d]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+              <span class="font-code text-xs text-slate-400 ml-2">digital_hygiene_audit.py</span>
+            </div>
+            <button onclick="runPyDemo(6)" class="px-3 py-1 rounded-lg bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold hover:bg-emerald-400 transition cursor-pointer">
+              ▶ Jalankan Simulasi Python
+            </button>
+          </div>
+          <pre class="p-4 font-code text-xs sm:text-sm overflow-x-auto leading-relaxed text-slate-200"><code><span class="py-cmt"># Audit Kebijakan Rotasi Password (90 Hari) &amp; Pengingat Ergonomi 20-20-20</span>
+<span class="py-var">umur_password_hari</span> = <span class="py-num">95</span>
+<span class="py-var">durasi_layar_menit</span> = <span class="py-num">20</span>
+
+<span class="py-kw">if</span> <span class="py-var">umur_password_hari</span> &gt; <span class="py-num">90</span>:
+    <span class="py-fn">print</span>(<span class="py-str">"[SECURITY] Sandi sudah &gt; 90 hari! Wajib ganti sandi sekarang."</span>)
+<span class="py-kw">if</span> <span class="py-var">durasi_layar_menit</span> &gt;= <span class="py-num">20</span>:
+    <span class="py-fn">print</span>(<span class="py-str">"[HEALTH 20-20-20] Istirahatkan mata: lihat objek 20 kaki selama 20 detik!"</span>)</code></pre>
+          <div id="pyOut6" class="hidden border-t border-[#30363d] bg-[#05070a] px-4 py-3 font-code text-xs text-[#3fb950] space-y-1"></div>
+        </div>
+
+        <div class="pt-4 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3">
+          <button onclick="markChapterRead(6)" id="readBtn6" class="px-5 py-2.5 rounded-xl bg-[#3776ab] text-white font-code text-xs sm:text-sm font-bold hover:bg-sky-600 transition cursor-pointer">
+            ✓ Tandai Bab 06 Selesai (+5 Poin)
+          </button>
+          <div class="flex gap-2">
+            <button onclick="selectChapter(5)" class="px-4 py-2.5 rounded-xl bg-[#21262d] text-slate-300 border border-[#30363d] font-code text-xs font-semibold hover:bg-[#30363d] cursor-pointer">← Bab 05</button>
+            <button onclick="switchMainTab('latihan')" class="px-5 py-2.5 rounded-xl bg-[#3fb950] text-[#0d1117] font-code text-xs sm:text-sm font-bold hover:bg-emerald-400 transition cursor-pointer">
+              Mulai Evaluasi 45 Soal ✍️
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: EVALUASI 45 SOAL INTERAKTIF ==================== -->
+    <section id="sectionLatihan" class="hidden space-y-6">
+      <!-- Banner Evaluasi -->
+      <div class="ide-card rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4 border-l-[#3fb950]">
+        <div>
+          <span class="font-code text-xs font-bold uppercase tracking-wider text-[#3fb950]">
+            &gt;_ TEST_SUITE: 45_BUTIR_SOAL_PSAS_GANJIL
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">
+            Penuhi 100 Poin Pembelajaran untuk Notifikasi "Kamu Berhasil!" 🐍
+          </h2>
+          <p class="text-sm text-slate-300 mt-1">
+            Terdiri atas <strong>15 Pilihan Ganda</strong> (15 poin), <strong>15 Pilihan Ganda Kompleks</strong> (30 poin), <strong>10 Benar–Salah</strong> (10 poin), dan <strong>5 Esai</strong> (15 poin). Gabungkan dengan 30 poin membaca materi untuk meraih <strong>100 Poin Penuh</strong>!
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="filterQuizPart('all')" id="filterAll" class="quiz-filter-btn px-3 py-1.5 rounded-lg font-code text-xs font-bold bg-[#3776ab] text-white cursor-pointer">Semua (45)</button>
+          <button onclick="filterQuizPart('pg')" id="filterPg" class="quiz-filter-btn px-3 py-1.5 rounded-lg font-code text-xs font-semibold bg-[#21262d] text-slate-300 border border-[#30363d] hover:bg-[#30363d] cursor-pointer">PG (15)</button>
+          <button onclick="filterQuizPart('pgk')" id="filterPgk" class="quiz-filter-btn px-3 py-1.5 rounded-lg font-code text-xs font-semibold bg-[#21262d] text-slate-300 border border-[#30363d] hover:bg-[#30363d] cursor-pointer">PG Kompleks (15)</button>
+          <button onclick="filterQuizPart('bs')" id="filterBs" class="quiz-filter-btn px-3 py-1.5 rounded-lg font-code text-xs font-semibold bg-[#21262d] text-slate-300 border border-[#30363d] hover:bg-[#30363d] cursor-pointer">Benar–Salah (10)</button>
+          <button onclick="filterQuizPart('esai')" id="filterEsai" class="quiz-filter-btn px-3 py-1.5 rounded-lg font-code text-xs font-semibold bg-[#21262d] text-slate-300 border border-[#30363d] hover:bg-[#30363d] cursor-pointer">Esai (5)</button>
+        </div>
+      </div>
+
+      <!-- Kontainer Render 45 Soal -->
+      <div id="quizContainer" class="space-y-8"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer IDE -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-8 border-t border-[#30363d] text-center font-code text-xs text-slate-500">
+    <p class="text-slate-300 font-semibold">informatika_fase_e.py • Vibe Coding Lab — SMAN 1 Sukatani</p>
+    <p class="mt-1">Kurikulum Merdeka • Kisi-Kisi Asesmen Sumatif Akhir Semester (PSAS) Ganjil TA 2026/2027</p>
+  </footer>
+
+  <script>
+    // ==================== SIMULASI PYTHON INTERAKTIF TIAP BAB ====================
+    function runPyDemo(chap) {
+      const outEl = document.getElementById(`pyOut${chap}`);
+      outEl.classList.remove('hidden');
+
+      if (chap === 1) {
+        outEl.innerHTML = `
+          <div class="text-slate-400">$ python3 simulasi_antrean_dan_rute.py</div>
+          <div>[LOKET] Memanggil Nomor Antrean: 1</div>
+          <div>[LOKET] Memanggil Nomor Antrean: 2</div>
+          <div>[LOKET] Memanggil Nomor Antrean: 3</div>
+          <div class="text-[#ffd43b]">[GPS] Rute optimal: Rute_B (Kota) (8.2 km)</div>
+        `;
+      } else if (chap === 2) {
+        outEl.innerHTML = `
+          <div class="text-slate-400">$ python3 filtering_dan_tren_data.py</div>
+          <div>[FILTER] Siswa belum mengumpulkan tugas: ['Bima', 'Citra']</div>
+          <div class="text-[#ffd43b]">[TREN] Rata-rata terjual: 63.8 cup/hari (Tren NAIK)</div>
+        `;
+      } else if (chap === 3) {
+        outEl.innerHTML = `
+          <div class="text-slate-400">$ python3 system_resource_monitor.py</div>
+          <div class="text-rose-400">[ALERT] Bottleneck terdeteksi! CPU Overheating (94°C) &amp; RAM Penuh (98%).</div>
+          <div>[ACTION] Bersihkan kipas pendingin &amp; tingkatkan kapasitas RAM.</div>
+        `;
+      } else if (chap === 4) {
+        outEl.innerHTML = `
+          <div class="text-slate-400">$ python3 qos_firewall_sekolah.py</div>
+          <div>[QoS HIGH PRIORITY] Server_Ujian mendapat alokasi bandwidth penuh.</div>
+          <div class="text-rose-400">[FIREWALL BLOCK] VLAN_SISWA -&gt; Streaming_4K diblokir!</div>
+        `;
+      } else if (chap === 5) {
+        const hadirVal = parseInt(document.getElementById('rafiHadirInput').value, 10) || 0;
+        let ket = "REMIDIAL";
+        let colorClass = "text-rose-400";
+        if (78 >= 75 && hadirVal >= 80) {
+          ket = "LULUS";
+          colorClass = "text-[#3fb950]";
+        } else if (78 >= 75 && hadirVal < 80) {
+          ket = "PERBAIKAN_KEHADIRAN";
+          colorClass = "text-[#ffd43b]";
+        }
+        outEl.innerHTML = `
+          <div class="text-slate-400">$ python3 evaluasi_kelulusan_rafi.py</div>
+          <div class="${colorClass}">Siswa: Rafi | Nilai: 78 | Hadir: ${hadirVal}% =&gt; ${ket}</div>
+        `;
+      } else if (chap === 6) {
+        outEl.innerHTML = `
+          <div class="text-slate-400">$ python3 digital_hygiene_audit.py</div>
+          <div class="text-[#ffd43b]">[SECURITY] Sandi sudah &gt; 90 hari! Wajib ganti sandi sekarang.</div>
+          <div>[HEALTH 20-20-20] Istirahatkan mata: lihat objek 20 kaki selama 20 detik!</div>
+        `;
+      }
+    }
+
+    // ==================== DATA 45 SOAL EVALUASI LENGKAP ====================
+    // Total Poin = 30 (6 Bab x 5) + 15 (15 PG x 1) + 30 (15 PGK x 2) + 10 (10 BS x 1) + 15 (5 Esai x 3) = 100 Poin Penuh
+    const quizData = {
+      // BAGIAN A: 15 SOAL PILIHAN GANDA BIASA (1 Poin / Soal = 15 Poin)
+      pg: [
+        {
+          id: 1,
+          question: `Petugas perpustakaan SMAN 1 Sukatani merancang sistem pencatatan peminjaman buku digital agar proses pencarian kode buku, pencatatan tanggal pinjam, dan perhitungan denda keterlambatan berjalan cepat dan sistematis. Pendekatan penyelesaian masalah yang diterapkan petugas tersebut merupakan pengertian dari ....`,
+          options: [
+            "Pemrograman berorientasi objek",
+            "Berpikir komputasional",
+            "Normalisasi basis data",
+            "Administrasi jaringan komputer",
+            "Visualisasi data interaktif"
+          ],
+          correct: 1,
+          explanation: "Berpikir komputasional adalah metode pemecahan masalah secara sistematis, logis, dan terukur agar dapat dijalankan secara efektif oleh manusia maupun komputer."
+        },
+        {
+          id: 2,
+          question: `Untuk mengurai kemacetan lalu lintas di depan gerbang sekolah setiap pagi, tim OSIS melakukan langkah berikut: (1) Memilah masalah menjadi arus kendaraan siswa, pengantar, dan angkutan umum; (2) Mencatat jam puncak kepadatan; (3) Mengabaikan warna kendaraan yang melintas; (4) Menyusun jadwal buka-tutup jalur gerbang. Urutan empat fondasi berpikir komputasional tersebut secara berturut-turut adalah ....`,
+          options: [
+            "Abstraksi – Dekomposisi – Pengenalan Pola – Algoritma",
+            "Dekomposisi – Pengenalan Pola – Abstraksi – Algoritma",
+            "Pengenalan Pola – Abstraksi – Dekomposisi – Algoritma",
+            "Algoritma – Dekomposisi – Pengenalan Pola – Abstraksi",
+            "Dekomposisi – Abstraksi – Pengenalan Pola – Algoritma"
+          ],
+          correct: 1,
+          explanation: "(1) Memilah masalah = Dekomposisi, (2) Mencatat jam puncak = Pengenalan Pola, (3) Mengabaikan warna kendaraan = Abstraksi, (4) Menyusun jadwal buka-tutup = Algoritma."
+        },
+        {
+          id: 3,
+          question: `Pada mesin pencetak nomor antrean di bank, program akan terus mencetak nomor urut berikutnya selama tombol masih ditekan oleh nasabah. Fungsi utama struktur perulangan (<em>looping</em>) dalam algoritma tersebut adalah ....`,
+          options: [
+            "Menghapus seluruh data nasabah yang sudah dilayani",
+            "Mengeksekusi blok instruksi secara berulang selama kondisi terpenuhi",
+            "Mengubah tipe data angka menjadi teks secara permanen",
+            "Menghentikan sistem operasi secara otomatis saat jam tutup",
+            "Membagi satu masalah besar menjadi beberapa sub-program"
+          ],
+          correct: 1,
+          explanation: "Struktur perulangan (looping) mengeksekusi blok perintah berulang kali selama kondisi logika bernilai TRUE tanpa menulis ulang baris kode."
+        },
+        {
+          id: 4,
+          question: `Seorang kurir pengiriman paket harus mengantarkan 15 paket ke berbagai alamat perumahan dengan mempertimbangkan jarak tempuh dan kepadatan jalan agar waktu pengiriman paling efisien. Pendekatan algoritmik yang paling sesuai untuk menyelesaikan kasus tersebut adalah ....`,
+          options: [
+            "Algoritma pengurutan gelembung (Bubble Sort)",
+            "Algoritma pencarian jalur terpendek (Shortest Path)",
+            "Algoritma kompresi data tanpa hilang (Lossless Compression)",
+            "Algoritma enkripsi kunci simetris",
+            "Algoritma pencarian biner (Binary Search)"
+          ],
+          correct: 1,
+          explanation: "Algoritma pencarian jalur terpendek (Shortest Path) mengoptimalkan graf rute untuk mendapatkan jarak atau waktu minimum."
+        },
+        {
+          id: 5,
+          question: `Pengelola kantin sekolah mencatat data penjualan harian minuman dingin selama dua bulan dan menampilkannya dalam grafik garis. Tujuan utama dilakukannya analisis pola data pada grafik garis tersebut adalah ....`,
+          options: [
+            "Mengetahui tren naik-turun penjualan untuk memprediksi kebutuhan stok barang",
+            "Mengubah harga jual seluruh makanan tanpa menghitung modal",
+            "Menghapus catatan transaksi pada hari libur sekolah",
+            "Menentukan warna seragam penjaga kantin",
+            "Membatasi jumlah siswa yang berbelanja saat istirahat"
+          ],
+          correct: 0,
+          explanation: "Analisis pola dan tren pada grafik garis digunakan untuk membaca fluktuasi transaksi serta memprediksi kebutuhan stok barang di masa depan."
+        },
+        {
+          id: 6,
+          question: `Sebuah tabel peminjaman buku perpustakaan memiliki kolom yang terlalu panjang dan banyak data anggota maupun judul buku yang ditulis berulang-ulang pada setiap baris transaksi. Istilah proses pemisahan tabel besar tersebut menjadi beberapa tabel berelasi untuk memperbaiki struktur data adalah ....`,
+          options: [
+            "Enkripsi basis data",
+            "Normalisasi basis data",
+            "Visualisasi grafik",
+            "Simulasi komputasi",
+            "Virtualisasi server"
+          ],
+          correct: 1,
+          explanation: "Normalisasi basis data memecah tabel besar yang mengandung redundansi menjadi beberapa tabel berelasi agar lebih efisien dan konsisten."
+        },
+        {
+          id: 7,
+          question: `Seorang guru membuka basis data pengumpulan tugas Informatika dan menjalankan perintah pencarian untuk menampilkan daftar siswa yang memiliki status <code class="font-code text-[#ffd43b]">BELUM_MENGUMPULKAN</code> saja. Jenis perintah pencarian data tersebut dikenal dengan istilah ....`,
+          options: [
+            "Sorting (Pengurutan)",
+            "Filtering (Penyaringan)",
+            "Formatting (Pemformatan)",
+            "Merging (Penggabungan)",
+            "Backup (Pencadangan)"
+          ],
+          correct: 1,
+          explanation: "Filtering (penyaringan) menampilkan hanya rekaman data yang memenuhi syarat atau kriteria tertentu."
+        },
+        {
+          id: 8,
+          question: `Siswa diminta membuat presentasi interaktif tentang perubahan iklim menggunakan komputer laboratorium berspesifikasi sedang. Fitur penghubung antar-slide yang ringan, responsif, dan tidak membebani kinerja grafis komputer adalah ....`,
+          options: [
+            "Transisi morph 3D beresolusi 4K pada setiap objek",
+            "Hyperlink dan Action Button navigasi antar-slide",
+            "Penyematan video latar belakang otomatis di seluruh slide",
+            "Animasi partikel berlapis pada setiap paragraf teks",
+            "Konversi seluruh slide menjadi berkas video mentah"
+          ],
+          correct: 1,
+          explanation: "Hyperlink dan Action Button memberikan navigasi interaktif antar-slide secara ringan tanpa membebani GPU/RAM."
+        },
+        {
+          id: 9,
+          question: `Komputer di studio desain sekolah mengalami kelambatan ekstrem saat melakukan proses <em>rendering</em> animasi 3D. Langkah awal analisis yang tepat menggunakan <em>monitoring tool</em> (seperti Task Manager) adalah ....`,
+          options: [
+            "Langsung memformat ulang seluruh partisi hard disk",
+            "Memeriksa persentase penggunaan CPU, RAM, GPU, dan Disk untuk menemukan komponen yang mengalami beban penuh (bottleneck)",
+            "Mengganti monitor dengan ukuran layar yang lebih besar",
+            "Mencabut kabel jaringan LAN dari komputer",
+            "Menghapus seluruh berkas proyek animasi yang sedang dikerjakan"
+          ],
+          correct: 1,
+          explanation: "Monitoring tool digunakan untuk mengidentifikasi komponen perangkat keras mana yang mencapai beban 100% (bottleneck)."
+        },
+        {
+          id: 10,
+          question: `Perbedaan mendasar antara memori utama (RAM) dan memori sekunder (SSD/HDD) pada sistem komputer adalah ....`,
+          options: [
+            "RAM menyimpan data secara permanen, sedangkan SSD menghapus data saat listrik padam",
+            "RAM bersifat sementara (volatile) untuk proses aktif, sedangkan memori sekunder bersifat permanen (non-volatile)",
+            "RAM hanya berfungsi untuk mencetak dokumen, sedangkan SSD untuk menampilkan gambar",
+            "Memori sekunder memiliki kecepatan akses jauh lebih tinggi daripada register CPU",
+            "RAM tidak membutuhkan aliran listrik untuk mempertahankan data"
+          ],
+          correct: 1,
+          explanation: "RAM bersifat volatile (menyimpan data sementara selama komputer menyala), sedangkan SSD/HDD bersifat non-volatile (permanen)."
+        },
+        {
+          id: 11,
+          question: `Di ruang guru terdapat sebuah perangkat jaringan berantena dua yang berfungsi menghubungkan jaringan lokal sekolah ke penyedia layanan internet sekaligus membagikan alamat IP secara otomatis (DHCP) kepada laptop guru. Nama perangkat jaringan tersebut adalah ....`,
+          options: [
+            "Modem router",
+            "Repeater pasif",
+            "Printer jaringan",
+            "Projector nirkabel",
+            "Scanner dokumen"
+          ],
+          correct: 0,
+          explanation: "Modem router menghubungkan jaringan lokal (LAN/WLAN) ke internet ISP dan menyediakan layanan DHCP server."
+        },
+        {
+          id: 12,
+          question: `Saat ujian <em>Computer-Based Test</em> (CBT) berlangsung, jaringan internet sekolah melambat karena sebagian perangkat di luar ruang ujian melakukan pengunduhan berkas besar dan streaming. Solusi pengelolaan jaringan yang paling tepat agar ujian berjalan stabil adalah ....`,
+          options: [
+            "Membatasi bandwidth untuk akses non-ujian dan mengalokasikan prioritas penuh (QoS) untuk server CBT",
+            "Membuka akses pengunduhan tanpa batas bagi seluruh pengguna",
+            "Mengganti seluruh soal ujian menjadi format video",
+            "Mematikan server lokal ujian dan memindahkannya ke jaringan publik",
+            "Menonaktifkan protokol TCP/IP pada komputer peserta ujian"
+          ],
+          correct: 0,
+          explanation: "Manajemen bandwidth dan Quality of Service (QoS) memprioritaskan trafik ujian CBT sekaligus membatasi trafik hiburan."
+        },
+        {
+          id: 13,
+          question: `Seorang siswa mengamati potongan <em>pseudocode</em> proses login aplikasi sekolah untuk memahami alur pengecekan username, verifikasi kata sandi, dan pesan galat yang muncul jika sandi salah. Kegiatan yang dilakukan siswa tersebut bermakna ....`,
+          options: [
+            "Mengompilasi kode mesin menjadi bahasa rakitan",
+            "Menginterpretasikan pseudocode dengan menelusuri alur logika setiap baris",
+            "Melakukan instalasi ulang sistem operasi server",
+            "Menghapus basis data pengguna yang tidak aktif",
+            "Mendesain antarmuka grafis menggunakan aplikasi vektor"
+          ],
+          correct: 1,
+          explanation: "Menginterpretasikan pseudocode berarti membaca dan menelusuri alur logika variabel baris demi baris sebelum diimplementasikan."
+        },
+        {
+          id: 14,
+          question: `Pada pelaksanaan ujian berbasis komputer yang diikuti 1.200 siswa secara bersamaan, ratusan siswa tiba-tiba gagal login ke server ujian. Tindakan analisis data yang paling tepat untuk menemukan akar masalah sistem adalah ....`,
+          options: [
+            "Mengganti gambar latar belakang layar login siswa",
+            "Memeriksa server error log dan grafik beban koneksi bersamaan (concurrent users)",
+            "Meminta seluruh siswa mengganti nama akun mereka",
+            "Menghapus soal ujian yang memiliki gambar",
+            "Mematikan pendingin ruangan di laboratorium komputer"
+          ],
+          correct: 1,
+          explanation: "Memeriksa server error log dan metrik concurrent users mengungkap bottleneck koneksi atau batas sesi server."
+        },
+        {
+          id: 15,
+          question: `Beredar pesan berantai di grup percakapan siswa yang mengabarkan bahwa seluruh data nilai rapor semester ganjil akan dihapus sistem pada malam hari jika siswa tidak mengeklik tautan tertentu. Langkah literasi digital yang paling tepat dilakukan siswa adalah ....`,
+          options: [
+            "Segera mengeklik tautan dan memasukkan NIS serta kata sandi",
+            "Meneruskan pesan tersebut ke seluruh grup kelas agar teman waspada",
+            "Tidak mengeklik tautan mencurigakan dan memverifikasi kebenaran informasi melalui kanal resmi sekolah",
+            "Menghapus seluruh aplikasi belajar dari ponsel",
+            "Mengunggah tangkapan layar pesan tersebut ke media sosial publik"
+          ],
+          correct: 2,
+          explanation: "Prinsip literasi digital anti-hoaks & anti-phishing: jangan mengeklik tautan mencurigakan dan verifikasi langsung ke kanal resmi sekolah."
+        }
+      ],
+
+      // BAGIAN B: 15 SOAL PILIHAN GANDA KOMPLEKS (2 Poin / Soal = 30 Poin)
+      pgk: [
+        {
+          id: 16,
+          question: `Komputer di laboratorium informatika melambat drastis dan sering melakukan <em>restart</em> mendadak saat siswa melakukan proses <em>rendering</em> video berdurasi panjang. Dua penyebab utama penurunan kinerja komputer pada kasus tersebut adalah .... <em>(Pilih DUA jawaban benar)</em>`,
+          options: [
+            "Suhu prosesor terlalu tinggi (overheating) akibat sirkulasi pendingin terhambat",
+            "Layar monitor menggunakan resolusi warna standar",
+            "Kapasitas memori utama (RAM) penuh sehingga tidak mampu menampung beban pemrosesan",
+            "Kabel mouse terpasang pada port USB bagian depan",
+            "Meja komputer terbuat dari bahan kayu berlapis"
+          ],
+          correct: [0, 2],
+          explanation: "Overheating pada CPU dan kapasitas RAM yang penuh saat beban rendering berat merupakan dua penyebab utama komputer melambat dan restart mendadak."
+        },
+        {
+          id: 17,
+          question: `Administrator sistem informasi sekolah mewajibkan seluruh siswa dan guru mengganti kata sandi (<em>password</em>) aplikasi sekolah setiap 90 hari sekali. Dua alasan utama pentingnya kebijakan keamanan tersebut adalah .... <em>(Pilih DUA jawaban benar)</em>`,
+          options: [
+            "Membatasi jangka waktu akses apabila kata sandi lama pernah bocor tanpa disadari",
+            "Memperbesar kapasitas penyimpanan hard disk pada server sekolah",
+            "Mencegah pihak tidak berwenang menggunakan kredensial lama untuk masuk ke sistem secara berkelanjutan",
+            "Mempercepat kecepatan koneksi internet Wi-Fi di ruang kelas",
+            "Menghapus riwayat nilai ujian siswa pada semester sebelumnya"
+          ],
+          correct: [0, 2],
+          explanation: "Rotasi password setiap 90 hari membatasi jendela kerentanan bila sandi lama bocor dan mencegah penyalahgunaan kredensial lama secara berkelanjutan."
+        },
+        {
+          id: 18,
+          question: `Dalam merancang algoritma yang efisien untuk aplikasi layanan publik, karakteristik wajib yang harus dipenuhi oleh sebuah algoritma adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Instruksi ditulis secara logis, terurut, dan tidak menimbulkan makna ganda (tidak ambigu)",
+            "Memiliki batas berhenti yang jelas setelah sejumlah langkah dijalankan (finiteness)",
+            "Dapat berjalan terus tanpa henti (infinite loop) agar program tidak pernah selesai",
+            "Memiliki masukan (input) dan menghasilkan keluaran (output) yang terukur",
+            "Harus ditulis menggunakan ribuan baris kode agar terlihat rumit"
+          ],
+          correct: [0, 1, 3],
+          explanation: "Algoritma yang baik memiliki input, output jelas, instruksi tidak ambigu, serta memiliki titik berhenti (finiteness)."
+        },
+        {
+          id: 19,
+          question: `Pada sistem absensi digital harian siswa di sekolah, data mentah yang terekam meliputi: NIS, Nama Lengkap, Kelas, Status Kehadiran, Warna Tas, Merek Sepatu, dan Hobi. Penerapan fondasi <strong>abstraksi</strong> yang tepat untuk menyusun laporan rekapitulasi kehadiran bulanan adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Mempertahankan atribut NIS, Nama Lengkap, Kelas, dan Status Kehadiran sebagai data utama",
+            "Mengabaikan atribut Warna Tas, Merek Sepatu, dan Hobi karena tidak relevan dengan tujuan laporan",
+            "Menghapus atribut Tanggal dan Status Kehadiran agar tabel menjadi kosong",
+            "Menyaring fokus informasi hanya pada variabel yang memengaruhi perhitungan persentase kehadiran",
+            "Menampilkan foto sepatu setiap siswa pada kolom utama rekapitulasi"
+          ],
+          correct: [0, 1, 3],
+          explanation: "Abstraksi menyaring informasi penting (NIS, nama, kelas, status kehadiran) dan membuang detail yang tidak relevan (warna tas, merek sepatu, hobi)."
+        },
+        {
+          id: 20,
+          question: `Tim proyek multimedia yang beranggotakan siswa dari lokasi rumah berjauhan membutuhkan platform kolaborasi digital berbasis awan (<em>cloud workspace</em>). Fitur-fitur utama yang membuat aplikasi kolaborasi awan unggul untuk kerja tim jarak jauh adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Mendukung penyuntingan dokumen secara bersamaan dalam waktu nyata (real-time co-editing)",
+            "Menyediakan penyimpanan berkas terpusat sehingga seluruh anggota mengakses versi terbaru",
+            "Memungkinkan pengaturan pembagian hak akses (viewer, commenter, editor)",
+            "Hanya dapat dibuka pada satu komputer tanpa koneksi jaringan internet",
+            "Mengharuskan pengiriman berkas berulang kali melalui flashdisk fisik"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Platform kolaborasi berbasis awan mendukung penyuntingan real-time, penyimpanan terpusat, dan manajemen hak akses pengguna."
+        },
+        {
+          id: 21,
+          question: `Perkembangan teknologi komunikasi dari masa surat fisik, telegraf, telepon kabel, hingga internet modern menunjukkan arah transformasi yang signifikan. Ciri utama arah perkembangan teknologi komunikasi tersebut adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Transmisi informasi berlangsung secara waktu nyata (real-time) dengan latensi sangat rendah",
+            "Jangkauan komunikasi bersifat global menembus batas geografis antarnegara",
+            "Terjadinya konvergensi multimedia (teks, suara, gambar, dan video dalam satu jaringan)",
+            "Membatasi pertukaran informasi hanya dalam format pesan teks satu arah",
+            "Meningkatkan ketergantungan pada pengiriman kurir fisik lintas benua"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Evolusi teknologi komunikasi mengarah pada kecepatan real-time, jangkauan global tanpa batas jarak, dan integrasi multimedia."
+        },
+        {
+          id: 22,
+          question: `Perhatikan daftar perangkat keras komputer berikut! Manakah pasangan perangkat keras yang termasuk ke dalam kategori <strong>perangkat masukan (input device)</strong>? <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Mouse Wireless untuk menggerakkan kursor dan memilih sel pada spreadsheet",
+            "Webcam untuk menangkap citra visual dan video secara langsung",
+            "Microphone untuk mengubah gelombang suara menjadi sinyal audio digital",
+            "Printer untuk mencetak dokumen digital menjadi salinan fisik (hardcopy)",
+            "Speakers untuk mengubah sinyal audio digital menjadi gelombang suara di ruangan"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Mouse wireless, webcam, dan microphone adalah perangkat input, sedangkan printer dan speakers adalah perangkat output."
+        },
+        {
+          id: 23,
+          question: `Perhatikan pasangan perangkat keras dan fungsinya berikut! Manakah pernyataan yang benar mengenai <strong>perangkat keluaran (output device)</strong>? <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Monitor menampilkan keluaran antarmuka grafis, teks, dan video secara visual di layar",
+            "Printer mencetak dokumen atau gambar digital ke media kertas (hardcopy)",
+            "Headphone menghasilkan keluaran suara digital untuk pendengaran personal",
+            "Keyboard berfungsi menampilkan hasil perhitungan aritmatika CPU",
+            "Scanner berfungsi memancarkan gelombang suara ke seluruh ruang kelas"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Monitor, printer, dan headphone merupakan perangkat keluaran (output), sedangkan keyboard dan scanner adalah perangkat masukan."
+        },
+        {
+          id: 24,
+          question: `Dalam ekosistem perangkat lunak komputer, setiap jenis aplikasi memiliki peran spesifik. Pilihlah pernyataan yang tepat mengenai fungsi perangkat lunak berikut! <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Sistem Operasi mengelola sumber daya hardware dan menjadi jembatan antara aplikasi dan perangkat keras",
+            "Perangkat Lunak Antivirus mendeteksi, mencegah, dan menghapus malware maupun ransomware",
+            "Bahasa Pemrograman digunakan pengembang untuk menulis instruksi kode sumber aplikasi",
+            "Peramban Web (Browser) berfungsi mendinginkan suhu prosesor saat komputer bekerja berat",
+            "Aplikasi Perkantoran (Office Suite) berfungsi menggantikan fungsi fisik RAM pada motherboard"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Sistem operasi mengelola hardware, antivirus melindungi sistem dari malware, dan bahasa pemrograman digunakan membuat perangkat lunak."
+        },
+        {
+          id: 25,
+          question: `Kelompok perangkat keras dan perangkat lunak jaringan komputer berikut ini yang dikategorikan dengan benar adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Switch, Router, dan Access Point merupakan perangkat keras jaringan komputer",
+            "Firewall dan Sistem Operasi Jaringan merupakan perangkat lunak jaringan komputer",
+            "Kabel UTP dan Fiber Optik merupakan media transmisi fisik jaringan",
+            "Protokol HTTP dan DNS merupakan perangkat keras pemancar sinyal Wi-Fi",
+            "Kartu jaringan (NIC) merupakan aplikasi peramban web"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Switch, router, access point, dan kabel UTP/fiber optik adalah hardware/media jaringan; firewall dan OS jaringan adalah software jaringan."
+        },
+        {
+          id: 26,
+          question: `Sebuah sekolah mengalami insiden peretasan akun guru dan kelambatan jaringan Wi-Fi karena sandi lama bocor, protokol keamanan masih memakai WEP/WPA usang, serta siswa memakai VPN bebas untuk menembus filter. Langkah evaluasi dan peningkatan keamanan jaringan yang tepat bagi sekolah adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Memperbarui protokol enkripsi nirkabel ke standar WPA2/WPA3-Enterprise",
+            "Memisahkan segmen jaringan menggunakan VLAN khusus guru/staf dan VLAN siswa",
+            "Memblokir lalu lintas port VPN tidak resmi pada aturan firewall sekolah",
+            "Membagikan kata sandi Wi-Fi ruang guru di papan pengumuman terbuka",
+            "Menonaktifkan seluruh sistem autentikasi agar semua perangkat bebas terhubung"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Migrasi ke WPA2/WPA3, segmentasi VLAN guru-siswa, dan pemblokiran VPN tidak resmi di firewall adalah solusi keamanan jaringan sekolah yang komprehensif."
+        },
+        {
+          id: 27,
+          question: `Perkembangan pemodelan komputasi informatika telah membawa terobosan besar dalam riset ilmu pengetahuan alam. Penerapan pemodelan komputasi pada bidang <strong>Biologi dan Kimia</strong> meliputi .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Simulasi struktur tiga dimensi protein dan analisis urutan genetik DNA (bioinformatika)",
+            "Pemodelan penyebaran wabah penyakit menular secara matematis",
+            "Simulasi reaksi antar-molekul dan perancangan senyawa obat baru secara virtual",
+            "Pembuatan laporan keuangan kas harian koperasi sekolah",
+            "Pengaturan tata letak slide presentasi seni rupa"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Bioinformatika DNA/protein, simulasi epidemi, dan simulasi reaksi molekul obat adalah penerapan komputasi sains di bidang Biologi dan Kimia."
+        },
+        {
+          id: 28,
+          question: `Perhatikan potongan kode Python berikut untuk menentukan diskon belanja koperasi siswa:<br>
+          <code class="font-code text-xs text-[#ffd43b] block my-1.5 bg-[#090c10] p-2 rounded border border-[#30363d]">if total_belanja &gt;= 50000 and member == True: diskon = 10</code>
+          Berdasarkan logika percabangan tersebut, pernyataan yang benar adalah .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Operator 'and' mengharuskan kedua syarat bernilai TRUE agar diskon 10 diberikan",
+            "Jika total_belanja = 60000 dan member = False, maka syarat tidak terpenuhi",
+            "Jika total_belanja = 50000 dan member = True, maka siswa mendapat diskon 10",
+            "Jika total_belanja = 30000 dan member = True, siswa tetap mendapat diskon 10",
+            "Operator '>=' berarti nilai harus lebih kecil dari 50000"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Operator logika AND bernilai TRUE hanya jika kedua kondisi terpenuhi (total_belanja >= 50000 dan member == True)."
+        },
+        {
+          id: 29,
+          question: `Untuk melindungi privasi dan keamanan identitas digital di internet, informasi pribadi sensitif yang <strong>dilarang</strong> diunggah secara sembarangan ke kolom komentar media sosial publik meliputi .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Nomor Induk Kependudukan (NIK) dan foto kartu pelajar",
+            "Nomor telepon pribadi dan alamat rumah lengkap",
+            "Tangkapan layar yang menampilkan username dan kata sandi akun",
+            "Ringkasan materi pelajaran umum untuk diskusi kelompok belajar",
+            "Kutipan motivasi belajar dari buku perpustakaan"
+          ],
+          correct: [0, 1, 2],
+          explanation: "NIK, kartu pelajar, nomor ponsel pribadi, alamat rumah, dan kredensial akun adalah data sensitif yang rawan disalahgunakan untuk pencurian identitas dan doxing."
+        },
+        {
+          id: 30,
+          question: `Penggunaan komputer dan gawai dalam waktu lama tanpa memperhatikan aspek kesehatan dapat memicu kelelahan mata (<em>computer vision syndrome</em>) dan gangguan postur. Kebiasaan ergonomis dan sehat yang dianjurkan bagi pelajar meliputi .... <em>(Pilih lebih dari satu jawaban benar)</em>`,
+          options: [
+            "Menerapkan aturan 20-20-20 (setiap 20 menit melihat objek sejauh 20 kaki selama 20 detik)",
+            "Menjaga posisi duduk tegak dengan layar monitor sejajar pandangan mata",
+            "Mengatur pencahayaan ruangan yang cukup dan jadwal istirahat berkala",
+            "Menatap layar dalam ruangan gelap gulita selama 6 jam tanpa jeda",
+            "Membungkukkan punggung dengan jarak mata 10 cm dari layar laptop"
+          ],
+          correct: [0, 1, 2],
+          explanation: "Aturan 20-20-20, postur duduk tegak sejajar layar, serta pencahayaan cukup adalah prinsip ergonomi dan kesehatan penggunaan komputer."
+        }
+      ],
+
+      // BAGIAN C: 10 SOAL BENAR - SALAH (1 Poin / Soal = 10 Poin)
+      bs: [
+        {
+          id: 31,
+          statement: `Pada aturan logika aplikasi cek kelulusan kelas X (<code class="font-code text-xs text-[#ffd43b]">IF nilai_akhir &gt;= 75 AND persentase_hadir &gt;= 80 THEN "LULUS"</code>), kondisi pertama tersebut bernilai <strong>TRUE</strong> untuk siswa bernama Rafi yang memperoleh <code class="font-code text-xs text-[#58a6ff]">nilai_akhir = 78</code> dan <code class="font-code text-xs text-[#58a6ff]">persentase_hadir = 75</code>.`,
+          correct: false,
+          explanation: "Salah — Meskipun nilai_akhir = 78 >= 75 (TRUE), syarat persentase_hadir = 75 >= 80 bernilai FALSE, sehingga gabungan AND menghasilkan FALSE."
+        },
+        {
+          id: 32,
+          statement: `Berdasarkan aturan percabangan <code class="font-code text-xs text-[#ffd43b]">ELSE IF (nilai_akhir &gt;= 75 AND persentase_hadir &lt; 80) THEN keterangan = "PERBAIKAN_KEHADIRAN"</code>, keluaran program untuk Rafi (nilai 78, hadir 75%) adalah <strong>"PERBAIKAN_KEHADIRAN"</strong>.`,
+          correct: true,
+          explanation: "Benar — Karena nilai 78 >= 75 (TRUE) dan kehadiran 75 < 80 (TRUE), program mengeksekusi cabang ELSE IF dan menampilkan PERBAIKAN_KEHADIRAN."
+        },
+        {
+          id: 33,
+          statement: `Apabila persentase kehadiran Rafi ditingkatkan menjadi <strong>80%</strong> dengan nilai akhir tetap <strong>78</strong>, maka program akan menampilkan keterangan <strong>"LULUS"</strong>.`,
+          correct: true,
+          explanation: "Benar — Kedua syarat pada blok IF pertama (78 >= 75 dan 80 >= 80) sama-sama bernilai TRUE sehingga statusnya menjadi LULUS."
+        },
+        {
+          id: 34,
+          statement: `Dalam empat fondasi berpikir komputasional, tahap <strong>Dekomposisi</strong> dilakukan dengan cara membuang detail informasi yang tidak relevan dan hanya mengambil data inti.`,
+          correct: false,
+          explanation: "Salah — Menyaring informasi penting dan mengabaikan detail tidak relevan adalah definisi Abstraksi, sedangkan Dekomposisi adalah memecah masalah besar menjadi sub-masalah kecil."
+        },
+        {
+          id: 35,
+          statement: `Mengubah data survei minat ekstrakurikuler dari 200 responden ke dalam bentuk diagram batang atau tabel rekapitulasi bertujuan mempermudah pembaca memahami perbandingan dan proporsi data secara cepat.`,
+          correct: true,
+          explanation: "Benar — Representasi dan visualisasi data memudahkan pembaca membandingkan proporsi data secara cepat."
+        },
+        {
+          id: 36,
+          statement: `Komponen penyimpanan komputer berupa <strong>RAM (Random Access Memory)</strong> bersifat <em>non-volatile</em> sehingga seluruh data di dalamnya tetap tersimpan secara permanen meskipun aliran listrik komputer dimatikan.`,
+          correct: false,
+          explanation: "Salah — RAM bersifat volatile (sementara; data hilang saat daya mati). Penyimpanan permanen (non-volatile) dilakukan oleh memori sekunder seperti SSD atau Hard Disk Drive."
+        },
+        {
+          id: 37,
+          statement: `Saat terpaksa mengakses layanan email atau perbankan melalui jaringan Wi-Fi publik terbuka di kafe, langkah pencegahan paling aman untuk menghindari penyadapan data (<em>packet sniffing</em>) adalah mengaktifkan <strong>VPN (Virtual Private Network)</strong>.`,
+          correct: true,
+          explanation: "Benar — VPN mengenkripsi lalu lintas data sehingga terlindungi dari penyadapan pada jaringan publik."
+        },
+        {
+          id: 38,
+          statement: `Manajemen sekolah yang mendapati tingkat keaktifan login siswa rendah pada platform pembelajaran daring perlu mengevaluasi aspek kemudahan antarmuka pengguna (<em>User Experience</em>), aksesibilitas jaringan/perangkat siswa, serta interaktivitas konten belajar.`,
+          correct: true,
+          explanation: "Benar — Evaluasi UX, aksesibilitas perangkat/jaringan, dan interaktivitas konten adalah faktor kunci partisipasi siswa di platform daring."
+        },
+        {
+          id: 39,
+          statement: `Perangkat keras <strong>Microphone</strong> dan <strong>Webcam</strong> termasuk kategori perangkat keluaran (<em>output device</em>) karena menghasilkan suara dan tampilan gambar di layar monitor.`,
+          correct: false,
+          explanation: "Salah — Microphone dan Webcam adalah perangkat masukan (input device) yang menangkap sinyal suara dan citra visual dari luar ke dalam komputer."
+        },
+        {
+          id: 40,
+          statement: `Penerapan aturan <strong>20-20-20</strong> saat menggunakan komputer berarti setiap 20 menit menatap layar, pengguna dianjurkan mengalihkan pandangan ke objek sejauh 20 kaki selama 20 detik untuk mencegah kelelahan mata.`,
+          correct: true,
+          explanation: "Benar — Aturan 20-20-20 (20 menit, jarak 20 kaki, selama 20 detik) menjaga kesehatan otot mata dari ketegangan layar."
+        }
+      ],
+
+      // BAGIAN D: 5 SOAL ESAI / URAIAN (3 Poin / Soal = 15 Poin)
+      esai: [
+        {
+          id: 41,
+          question: `<strong>(Evaluasi Dampak Media Sosial terhadap Belajar)</strong><br>Fenomena penggunaan media sosial di kalangan pelajar menunjukkan dua sisi yang bertolak belakang: di satu sisi menurunkan produktivitas belajar akibat kecanduan konten hiburan singkat, namun di sisi lain menjadi sarana edukasi dan diskusi akademik yang efektif. Evaluasilah dampak positif dan negatif media sosial tersebut, lalu rumuskan <strong>tiga strategi pemanfaatan media sosial yang bijak</strong> bagi pelajar!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>Dampak Positif:</strong> Memperluas akses sumber belajar terbuka, mempermudah diskusi kelompok akademik, dan membangun jejaring kolaborasi kreatif.</li>
+              <li><strong>Dampak Negatif:</strong> Menimbulkan kecanduan konten hiburan singkat, memecah konsentrasi belajar, serta memicu penundaan tugas (prokrastinasi).</li>
+              <li><strong>Tiga Strategi Bijak:</strong> (1) Membatasi jadwal dan durasi layar harian; (2) Mematikan notifikasi hiburan saat jam belajar berlangsung; (3) Melakukan kurasi akun dengan mengikuti kanal edukatif dan literasi digital.</li>
+            </ul>`
+        },
+        {
+          id: 42,
+          question: `<strong>(Evaluasi dan Peningkatan Keamanan Jaringan Sekolah)</strong><br>Sebuah sekolah mengalami insiden peretasan akun email guru disertai kelambatan koneksi Wi-Fi secara drastis. Hasil pemeriksaan menunjukkan tiga kelemahan: kata sandi Wi-Fi tidak pernah diganti selama tiga tahun, router masih menggunakan protokol keamanan lama (WEP/WPA usang), dan banyak siswa menggunakan aplikasi VPN gratis untuk menembus pembatasan akses. Evaluasilah risiko dari ketiga kelemahan tersebut dan rumuskan <strong>rekomendasi peningkatan keamanan jaringan</strong> yang realistis bagi sekolah!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>Evaluasi Risiko:</strong> Sandi yang tidak diganti 3 tahun mudah tersebar/dibobol; protokol WEP/WPA lama rentan diretas; VPN gratis membebani bandwidth sekaligus menembus filter keamanan sekolah.</li>
+              <li><strong>Rekomendasi Solusi:</strong> (1) Migrasi enkripsi Wi-Fi ke standar <strong>WPA2/WPA3-Enterprise</strong>; (2) Menerapkan rotasi/penggantian kata sandi berkala; (3) Memisahkan jaringan menggunakan segmentasi <strong>VLAN khusus guru/staf dan VLAN siswa</strong>; (4) Memblokir port/trafik VPN tidak resmi pada firewall sekolah.</li>
+            </ul>`
+        },
+        {
+          id: 43,
+          question: `<strong>(Fungsi Perangkat Keras Komputer)</strong><br>Uraikan fungsi utama serta kategori (<strong>input</strong> atau <strong>output</strong>) dari enam perangkat keras komputer berikut secara lengkap: <strong>(a) Webcam, (b) Microphone, (c) Printer, (d) Headphone, (e) Monitor, dan (f) Speakers</strong>!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>(a) Webcam [Input]:</strong> Menangkap citra visual atau video secara langsung untuk dimasukkan ke dalam komputer.</li>
+              <li><strong>(b) Microphone [Input]:</strong> Mengubah gelombang suara menjadi sinyal audio digital.</li>
+              <li><strong>(c) Printer [Output]:</strong> Mencetak dokumen atau gambar digital menjadi salinan fisik (<em>hardcopy</em>).</li>
+              <li><strong>(d) Headphone [Output]:</strong> Mengubah sinyal audio digital menjadi gelombang suara untuk pendengaran personal.</li>
+              <li><strong>(e) Monitor [Output]:</strong> Menampilkan antarmuka sistem operasi, teks, dan gambar secara visual di layar.</li>
+              <li><strong>(f) Speakers [Output]:</strong> Mengubah sinyal audio digital menjadi gelombang suara untuk ruang terbuka.</li>
+            </ul>`
+        },
+        {
+          id: 44,
+          question: `<strong>(Fungsi dan Manfaat Perangkat Lunak)</strong><br>Uraikan fungsi serta kebermanfaatan dalam kegiatan belajar maupun pekerjaan sehari-hari dari lima jenis perangkat lunak berikut: <strong>(a) Aplikasi Perkantoran, (b) Peramban Web (Browser), (c) Sistem Operasi, (d) Bahasa Pemrograman, dan (e) Perangkat Lunak Antivirus</strong>!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>(a) Aplikasi Perkantoran (Office Suite):</strong> Menyusun dokumen teks, mengolah angka/tabel, dan membuat bahan presentasi secara produktif.</li>
+              <li><strong>(b) Peramban Web (Browser):</strong> Mengakses, menerjemahkan, dan menampilkan halaman informasi maupun aplikasi berbasis web dari internet.</li>
+              <li><strong>(c) Sistem Operasi:</strong> Mengelola seluruh sumber daya hardware, manajemen memori, serta menjadi penghubung antara aplikasi dan perangkat keras.</li>
+              <li><strong>(d) Bahasa Pemrograman:</strong> Sarana pengembang menulis instruksi kode sumber untuk membangun aplikasi, situs web, dan sistem otomasi.</li>
+              <li><strong>(e) Perangkat Lunak Antivirus:</strong> Mendeteksi, mencegah, dan menghapus program berbahaya (<em>malware, virus, ransomware</em>) demi keamanan data.</li>
+            </ul>`
+        },
+        {
+          id: 45,
+          question: `<strong>(Penggunaan Komputer yang Sehat dan Bijak)</strong><br>Jelaskan mengapa penggunaan komputer secara sehat dan bijak sangat penting bagi pelajar, kemudian berikan <strong>empat contoh kebiasaan sehat (ergonomi dan manajemen waktu layar)</strong> serta produktif saat menggunakan komputer!`,
+          rubric: `
+            <ul class="space-y-1.5 list-disc pl-5 text-sm">
+              <li><strong>Pentingnya Penggunaan Sehat &amp; Bijak:</strong> Mencegah gangguan penglihatan (kelelahan mata), kelainan postur tulang belakang, serta kelelahan mental sekaligus menjaga produktivitas belajar jangka panjang.</li>
+              <li><strong>Empat Contoh Kebiasaan Sehat:</strong> (1) Menerapkan aturan <strong>20-20-20</strong> (setiap 20 menit melihat objek 20 kaki selama 20 detik); (2) Menjaga posisi duduk tegak ergonomis dengan layar sejajar pandangan mata; (3) Mengatur pencahayaan ruangan yang cukup dan tidak menyilaukan; (4) Mengatur jadwal istirahat fisik berkala setiap 1–2 jam penggunaan.</li>
+            </ul>`
+        }
+      ]
+    };
+
+    // ==================== STATE MANAJEMEN POIN (100 POIN PENUH) ====================
+    let state = {
+      points: 0,
+      readChapters: {},
+      earnedItems: {},
+      celebrated100: false,
+      bsSelections: {}
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('vibeCodingInformatikaX_v1');
+        if (saved) {
+          state = Object.assign(state, JSON.parse(saved));
+        }
+      } catch (e) {
+        console.warn("Gagal memuat state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('vibeCodingInformatikaX_v1', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function addPoints(key, amount, label) {
+      if (state.earnedItems[key]) {
+        showToast("Poin item ini sudah diklaim sebelumnya.", "✓");
+        return false;
+      }
+      state.earnedItems[key] = true;
+      state.points = Math.min(100, state.points + amount);
+      saveState();
+      updatePointsUI();
+      showToast(`${label} (+${amount} Poin)`, `+${amount} XP`);
+
+      if (state.points >= 100 && !state.celebrated100) {
+        state.celebrated100 = true;
+        saveState();
+        setTimeout(() => {
+          openSuccessModal();
+          triggerPyCelebration(9000);
+        }, 450);
+      }
+      return true;
+    }
+
+    function updatePointsUI() {
+      document.getElementById('totalPointsDisplay').textContent = state.points;
+      const pct = Math.min(100, state.points);
+      document.getElementById('pointsProgressBar').style.width = pct + '%';
+
+      // Perbarui badge & tombol Bab 01-06
+      for (let i = 1; i <= 6; i++) {
+        const badge = document.getElementById(`chapBadge${i}`);
+        const btn = document.getElementById(`readBtn${i}`);
+        if (state.readChapters[i]) {
+          if (badge) {
+            badge.textContent = "done ✓";
+            badge.className = "font-code text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-[#3fb950] font-bold";
+          }
+          if (btn) {
+            btn.textContent = `✓ Bab 0${i} Selesai Dibaca (+5 Poin Diklaim)`;
+            btn.className = "px-5 py-2.5 rounded-xl bg-[#3fb950]/20 text-[#3fb950] border border-[#3fb950]/40 font-code text-xs sm:text-sm font-bold cursor-default";
+          }
+        }
+      }
+    }
+
+    function showToast(msg, badgeText) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = badgeText;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    function openSuccessModal() {
+      const modal = document.getElementById('successModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSuccessModal() {
+      const modal = document.getElementById('successModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== EVALUASI RAPOR & RESET ====================
+    function openEvaluationModal() {
+      closeSuccessModal();
+      let chapCount = 0;
+      for (let i = 1; i <= 6; i++) if (state.readChapters[i]) chapCount++;
+
+      let pgCount = 0;
+      quizData.pg.forEach(q => { if (state.earnedItems[`q_${q.id}`]) pgCount++; });
+
+      let pgkCount = 0;
+      quizData.pgk.forEach(q => { if (state.earnedItems[`q_${q.id}`]) pgkCount++; });
+
+      let bsCount = 0;
+      quizData.bs.forEach(q => { if (state.earnedItems[`q_${q.id}`]) bsCount++; });
+
+      let esaiCount = 0;
+      quizData.esai.forEach(q => { if (state.earnedItems[`q_${q.id}`]) esaiCount++; });
+
+      document.getElementById('statMateri').textContent = `${chapCount * 5} / 30 Poin`;
+      document.getElementById('statMateriSub').textContent = `${chapCount} dari 6 bab selesai`;
+
+      document.getElementById('statPG').textContent = `${pgCount * 1} / 15 Poin`;
+      document.getElementById('statPGSub').textContent = `${pgCount} dari 15 soal benar`;
+
+      document.getElementById('statPGK').textContent = `${pgkCount * 2} / 30 Poin`;
+      document.getElementById('statPGKSub').textContent = `${pgkCount} dari 15 soal benar`;
+
+      document.getElementById('statBS').textContent = `${bsCount * 1} / 10 Poin`;
+      document.getElementById('statBSSub').textContent = `${bsCount} dari 10 pernyataan`;
+
+      document.getElementById('statEsai').textContent = `${esaiCount * 3} / 15 Poin`;
+      document.getElementById('statEsaiSub').textContent = `${esaiCount} dari 5 uraian diulas`;
+
+      document.getElementById('statTotal').textContent = `${state.points} / 100 Poin`;
+
+      const adviceEl = document.getElementById('evalAdvice');
+      const statusEl = document.getElementById('statStatus');
+      if (state.points >= 100) {
+        statusEl.textContent = "KAMU BERHASIL! ★";
+        adviceEl.innerHTML = `<strong class="text-[#3fb950]">Luar biasa! Kamu telah mencapai 100/100 Poin Penuh.</strong> Kamu dapat mengulas kembali simulasi Python pada Bab 01–06 atau menekan <em>reset_all_progress()</em> untuk menguji ulang pemahamanmu tanpa melihat pembahasan.`;
+      } else {
+        statusEl.textContent = `Kurang ${100 - state.points} poin lagi`;
+        let missing = [];
+        if (chapCount < 6) missing.push(`membaca ${6 - chapCount} bab materi yang tersisa`);
+        if (pgCount < 15) missing.push(`${15 - pgCount} soal Pilihan Ganda`);
+        if (pgkCount < 15) missing.push(`${15 - pgkCount} soal PG Kompleks`);
+        if (bsCount < 10) missing.push(`${10 - bsCount} soal Benar–Salah`);
+        if (esaiCount < 5) missing.push(`${5 - esaiCount} soal Esai`);
+        adviceEl.innerHTML = `Untuk mencapai <strong>100 Poin Penuh</strong>, silakan selesaikan: <span class="text-[#ffd43b]">${missing.join(', ')}</span>.`;
+      }
+
+      const modal = document.getElementById('evalModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEvaluationModal() {
+      const modal = document.getElementById('evalModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function goToReviewMateri() {
+      closeEvaluationModal();
+      switchMainTab('materi');
+      selectChapter(1);
+    }
+
+    function confirmResetProgress() {
+      state = {
+        points: 0,
+        readChapters: {},
+        earnedItems: {},
+        celebrated100: false,
+        bsSelections: {}
+      };
+      saveState();
+
+      for (let i = 1; i <= 6; i++) {
+        const badge = document.getElementById(`chapBadge${i}`);
+        const btn = document.getElementById(`readBtn${i}`);
+        if (badge) {
+          badge.textContent = "unread";
+          badge.className = "font-code text-[11px] px-2 py-0.5 rounded bg-[#21262d] text-slate-400";
+        }
+        if (btn) {
+          btn.textContent = `✓ Tandai Bab 0${i} Selesai (+5 Poin)`;
+          btn.className = "px-5 py-2.5 rounded-xl bg-[#3776ab] text-white font-code text-xs sm:text-sm font-bold hover:bg-sky-600 transition cursor-pointer";
+        }
+        const outEl = document.getElementById(`pyOut${i}`);
+        if (outEl) outEl.classList.add('hidden');
+      }
+
+      renderQuiz();
+      updatePointsUI();
+      closeEvaluationModal();
+      closeSuccessModal();
+      showToast("Seluruh poin & jawaban telah direset ke 0.", "↺");
+    }
+
+    // ==================== NAVIGASI TAB & BAB ====================
+    function switchMainTab(tab) {
+      const secMateri = document.getElementById('sectionMateri');
+      const secLatihan = document.getElementById('sectionLatihan');
+      const btnMateri = document.getElementById('tabMateriBtn');
+      const btnLatihan = document.getElementById('tabLatihanBtn');
+
+      if (tab === 'materi') {
+        secMateri.classList.remove('hidden');
+        secLatihan.classList.add('hidden');
+        btnMateri.className = "px-4 py-1.5 rounded-lg font-code text-xs sm:text-sm font-bold bg-[#3776ab] text-white shadow transition cursor-pointer whitespace-nowrap";
+        btnLatihan.className = "px-4 py-1.5 rounded-lg font-code text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-[#21262d] transition cursor-pointer whitespace-nowrap";
+      } else {
+        secMateri.classList.add('hidden');
+        secLatihan.classList.remove('hidden');
+        btnLatihan.className = "px-4 py-1.5 rounded-lg font-code text-xs sm:text-sm font-bold bg-[#3776ab] text-white shadow transition cursor-pointer whitespace-nowrap";
+        btnMateri.className = "px-4 py-1.5 rounded-lg font-code text-xs sm:text-sm font-semibold text-slate-400 hover:text-white hover:bg-[#21262d] transition cursor-pointer whitespace-nowrap";
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChapter(num) {
+      for (let i = 1; i <= 6; i++) {
+        const content = document.getElementById(`chapterContent${i}`);
+        const navBtn = document.getElementById(`chapBtn${i}`);
+        if (i === num) {
+          content.classList.remove('hidden');
+          navBtn.className = "chap-nav-btn text-left p-4 rounded-xl border-2 border-[#3776ab] bg-[#161b22] shadow transition cursor-pointer";
+        } else {
+          content.classList.add('hidden');
+          navBtn.className = "chap-nav-btn text-left p-4 rounded-xl border border-[#30363d] bg-[#161b22]/70 hover:bg-[#161b22] transition cursor-pointer";
+        }
+      }
+    }
+
+    function markChapterRead(num) {
+      state.readChapters[num] = true;
+      addPoints(`chap_${num}`, 5, `Bab 0${num} selesai dibaca!`);
+    }
+
+    // ==================== RENDER & LOGIKA 45 SOAL ====================
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      let html = '';
+
+      // Bagian A: 15 Soal Pilihan Ganda
+      html += `
+        <div class="quiz-part space-y-4" data-part="pg">
+          <div class="flex items-center gap-3 border-b border-[#30363d] pb-2.5">
+            <span class="px-3 py-1 rounded-lg bg-[#3776ab] text-white font-code text-xs font-bold">BAGIAN A</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Soal Pilihan Ganda Biasa (Nomor 1–15 • @1 Poin)</h3>
+          </div>
+          ${quizData.pg.map(q => `
+            <div class="ide-card rounded-2xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#3776ab]/25 text-[#58a6ff] border border-[#3776ab]/40 font-code font-bold text-xs mr-2">${q.id}</span>
+                  ${q.question}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 font-code text-xs font-bold px-2.5 py-1 rounded-lg ${state.earnedItems['q_' + q.id] ? 'bg-emerald-500/20 text-[#3fb950] border border-emerald-500/30' : 'bg-[#21262d] text-slate-400'}">
+                  ${state.earnedItems['q_' + q.id] ? '+1 Poin ✓' : '1 Poin'}
+                </span>
+              </div>
+              <div class="space-y-2">
+                ${q.options.map((opt, idx) => `
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-[#30363d] bg-[#0d1117]/80 hover:border-[#3776ab] hover:bg-[#161b22] cursor-pointer transition">
+                    <input type="radio" name="pg_${q.id}" value="${idx}" class="w-4 h-4 accent-[#3776ab] cursor-pointer">
+                    <span class="text-sm text-slate-200"><strong class="font-code text-[#ffd43b] mr-1.5">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div class="pt-1">
+                <button onclick="checkPG(${q.id})" class="px-4 py-2 rounded-xl bg-[#3776ab] text-white font-code text-xs font-bold hover:bg-sky-600 transition cursor-pointer">
+                  ▶ Periksa Jawaban
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-xl p-4 text-sm"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Bagian B: 15 Soal Pilihan Ganda Kompleks
+      html += `
+        <div class="quiz-part space-y-4" data-part="pgk">
+          <div class="flex items-center gap-3 border-b border-[#30363d] pb-2.5">
+            <span class="px-3 py-1 rounded-lg bg-purple-600 text-white font-code text-xs font-bold">BAGIAN B</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Soal Pilihan Ganda Kompleks (Nomor 16–30 • @2 Poin)</h3>
+          </div>
+          ${quizData.pgk.map(q => `
+            <div class="ide-card rounded-2xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-purple-500/20 text-[#c084fc] border border-purple-500/40 font-code font-bold text-xs mr-2">${q.id}</span>
+                  ${q.question}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 font-code text-xs font-bold px-2.5 py-1 rounded-lg ${state.earnedItems['q_' + q.id] ? 'bg-emerald-500/20 text-[#3fb950] border border-emerald-500/30' : 'bg-[#21262d] text-slate-400'}">
+                  ${state.earnedItems['q_' + q.id] ? '+2 Poin ✓' : '2 Poin'}
+                </span>
+              </div>
+              <div class="space-y-2">
+                ${q.options.map((opt, idx) => `
+                  <label class="flex items-center gap-3 p-3 rounded-xl border border-[#30363d] bg-[#0d1117]/80 hover:border-purple-500 hover:bg-[#161b22] cursor-pointer transition">
+                    <input type="checkbox" name="pgk_${q.id}" value="${idx}" class="w-4 h-4 rounded accent-purple-500 cursor-pointer">
+                    <span class="text-sm text-slate-200"><strong class="font-code text-[#c084fc] mr-1.5">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+              <div class="pt-1">
+                <button onclick="checkPGK(${q.id})" class="px-4 py-2 rounded-xl bg-purple-600 text-white font-code text-xs font-bold hover:bg-purple-500 transition cursor-pointer">
+                  ▶ Periksa Pilihan Kompleks
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-xl p-4 text-sm"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Bagian C: 10 Soal Benar - Salah
+      html += `
+        <div class="quiz-part space-y-4" data-part="bs">
+          <div class="flex items-center gap-3 border-b border-[#30363d] pb-2.5">
+            <span class="px-3 py-1 rounded-lg bg-[#ffd43b] text-[#0d1117] font-code text-xs font-bold">BAGIAN C</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Soal Benar – Salah (Nomor 31–40 • @1 Poin)</h3>
+          </div>
+          ${quizData.bs.map(q => `
+            <div class="ide-card rounded-2xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#ffd43b]/20 text-[#ffd43b] border border-[#ffd43b]/40 font-code font-bold text-xs mr-2">${q.id}</span>
+                  ${q.statement}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 font-code text-xs font-bold px-2.5 py-1 rounded-lg ${state.earnedItems['q_' + q.id] ? 'bg-emerald-500/20 text-[#3fb950] border border-emerald-500/30' : 'bg-[#21262d] text-slate-400'}">
+                  ${state.earnedItems['q_' + q.id] ? '+1 Poin ✓' : '1 Poin'}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="selectBS(${q.id}, true)" id="btn_bs_${q.id}_true" class="px-4 py-2 rounded-xl border border-[#30363d] bg-[#0d1117] text-slate-300 font-code text-xs font-bold hover:border-[#3fb950] transition cursor-pointer">
+                  TRUE (Benar)
+                </button>
+                <button type="button" onclick="selectBS(${q.id}, false)" id="btn_bs_${q.id}_false" class="px-4 py-2 rounded-xl border border-[#30363d] bg-[#0d1117] text-slate-300 font-code text-xs font-bold hover:border-rose-400 transition cursor-pointer">
+                  FALSE (Salah)
+                </button>
+                <button type="button" onclick="checkBS(${q.id})" class="ml-auto px-4 py-2 rounded-xl bg-[#3776ab] text-white font-code text-xs font-bold hover:bg-sky-600 transition cursor-pointer">
+                  ▶ Evaluasi Boolean
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-xl p-4 text-sm"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Bagian D: 5 Soal Esai / Uraian
+      html += `
+        <div class="quiz-part space-y-4" data-part="esai">
+          <div class="flex items-center gap-3 border-b border-[#30363d] pb-2.5">
+            <span class="px-3 py-1 rounded-lg bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold">BAGIAN D</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Soal Esai / Uraian (Nomor 41–45 • @3 Poin)</h3>
+          </div>
+          ${quizData.esai.map(q => `
+            <div class="ide-card rounded-2xl p-5 sm:p-6 space-y-4" id="card_q_${q.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-500/20 text-[#3fb950] border border-emerald-500/40 font-code font-bold text-xs mr-2">${q.id}</span>
+                  ${q.question}
+                </div>
+                <span id="badge_q_${q.id}" class="shrink-0 font-code text-xs font-bold px-2.5 py-1 rounded-lg ${state.earnedItems['q_' + q.id] ? 'bg-emerald-500/20 text-[#3fb950] border border-emerald-500/30' : 'bg-[#21262d] text-slate-400'}">
+                  ${state.earnedItems['q_' + q.id] ? '+3 Poin ✓' : '3 Poin'}
+                </span>
+              </div>
+              <div>
+                <textarea id="essay_input_${q.id}" rows="3" placeholder="# Tuliskan analisis dan jawaban uraianmu di sini sebelum memeriksa rubrik kunci jawaban..." class="w-full rounded-xl border border-[#30363d] bg-[#090c10] p-3.5 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#3776ab]"></textarea>
+              </div>
+              <div>
+                <button type="button" onclick="checkEssay(${q.id})" class="px-4 py-2 rounded-xl bg-[#3fb950] text-[#0d1117] font-code text-xs font-bold hover:bg-emerald-400 transition cursor-pointer">
+                  ▶ Lihat Rubrik Pembahasan &amp; Klaim +3 Poin
+                </button>
+              </div>
+              <div id="feedback_q_${q.id}" class="hidden rounded-xl p-4 bg-[#090c10] border border-[#30363d] text-slate-300 space-y-2">
+                <div class="font-code font-bold text-[#ffd43b] text-xs"># KUNCI JAWABAN &amp; RUBRIK PENILAIAN:</div>
+                ${q.rubric}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function filterQuizPart(part) {
+      document.querySelectorAll('.quiz-filter-btn').forEach(btn => {
+        btn.className = "quiz-filter-btn px-3 py-1.5 rounded-lg font-code text-xs font-semibold bg-[#21262d] text-slate-300 border border-[#30363d] hover:bg-[#30363d] cursor-pointer";
+      });
+      const activeMap = { all: 'filterAll', pg: 'filterPg', pgk: 'filterPgk', bs: 'filterBs', esai: 'filterEsai' };
+      const activeBtn = document.getElementById(activeMap[part]);
+      if (activeBtn) {
+        activeBtn.className = "quiz-filter-btn px-3 py-1.5 rounded-lg font-code text-xs font-bold bg-[#3776ab] text-white cursor-pointer";
+      }
+
+      document.querySelectorAll('.quiz-part').forEach(el => {
+        if (part === 'all' || el.dataset.part === part) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function markQuestionBadgeEarned(id, pts) {
+      const badge = document.getElementById(`badge_q_${id}`);
+      if (badge) {
+        badge.textContent = `+${pts} Poin ✓`;
+        badge.className = "shrink-0 font-code text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-[#3fb950] border border-emerald-500/30";
+      }
+    }
+
+    function checkPG(id) {
+      const q = quizData.pg.find(item => item.id === id);
+      const selected = document.querySelector(`input[name="pg_${id}"]:checked`);
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (!selected) {
+        showToast("Pilih salah satu jawaban terlebih dahulu!", "!");
+        return;
+      }
+
+      const val = parseInt(selected.value, 10);
+      fb.classList.remove('hidden');
+
+      if (val === q.correct) {
+        fb.className = "rounded-xl p-4 text-sm bg-emerald-500/10 border border-emerald-500/30 text-emerald-200";
+        fb.innerHTML = `<strong class="text-[#3fb950]">[PASS] Jawaban Tepat!</strong> ${q.explanation}`;
+        if (addPoints(`q_${id}`, 1, `Soal PG No. ${id} benar!`)) {
+          markQuestionBadgeEarned(id, 1);
+        }
+      } else {
+        fb.className = "rounded-xl p-4 text-sm bg-rose-500/10 border border-rose-500/30 text-rose-200";
+        fb.innerHTML = `<strong class="text-rose-400">[FAIL] Belum Tepat.</strong> Jawaban yang benar adalah <strong>${String.fromCharCode(65 + q.correct)}</strong>. ${q.explanation}`;
+      }
+    }
+
+    function checkPGK(id) {
+      const q = quizData.pgk.find(item => item.id === id);
+      const checked = Array.from(document.querySelectorAll(`input[name="pgk_${id}"]:checked`)).map(el => parseInt(el.value, 10)).sort((a,b) => a - b);
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (checked.length === 0) {
+        showToast("Pilih minimal satu jawaban!", "!");
+        return;
+      }
+
+      const isCorrect = checked.length === q.correct.length && checked.every((v, i) => v === q.correct[i]);
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        fb.className = "rounded-xl p-4 text-sm bg-emerald-500/10 border border-emerald-500/30 text-emerald-200";
+        fb.innerHTML = `<strong class="text-[#3fb950]">[PASS] Semua Pilihan Benar!</strong> ${q.explanation}`;
+        if (addPoints(`q_${id}`, 2, `Soal Kompleks No. ${id} benar!`)) {
+          markQuestionBadgeEarned(id, 2);
+        }
+      } else {
+        const correctLetters = q.correct.map(i => String.fromCharCode(65 + i)).join(', ');
+        fb.className = "rounded-xl p-4 text-sm bg-rose-500/10 border border-rose-500/30 text-rose-200";
+        fb.innerHTML = `<strong class="text-rose-400">[FAIL] Belum Tepat.</strong> Kombinasi jawaban benar adalah <strong>${correctLetters}</strong>. ${q.explanation}`;
+      }
+    }
+
+    function selectBS(id, val) {
+      state.bsSelections[id] = val;
+      const btnTrue = document.getElementById(`btn_bs_${id}_true`);
+      const btnFalse = document.getElementById(`btn_bs_${id}_false`);
+
+      if (val === true) {
+        btnTrue.className = "px-4 py-2 rounded-xl border border-[#3fb950] bg-[#3fb950]/20 text-[#3fb950] font-code text-xs font-bold transition cursor-pointer";
+        btnFalse.className = "px-4 py-2 rounded-xl border border-[#30363d] bg-[#0d1117] text-slate-400 font-code text-xs font-bold hover:border-rose-400 transition cursor-pointer";
+      } else {
+        btnFalse.className = "px-4 py-2 rounded-xl border border-rose-400 bg-rose-500/20 text-rose-300 font-code text-xs font-bold transition cursor-pointer";
+        btnTrue.className = "px-4 py-2 rounded-xl border border-[#30363d] bg-[#0d1117] text-slate-400 font-code text-xs font-bold hover:border-[#3fb950] transition cursor-pointer";
+      }
+    }
+
+    function checkBS(id) {
+      const q = quizData.bs.find(item => item.id === id);
+      const selected = state.bsSelections[id];
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (typeof selected !== 'boolean') {
+        showToast("Pilih TRUE (Benar) atau FALSE (Salah) terlebih dahulu!", "!");
+        return;
+      }
+
+      fb.classList.remove('hidden');
+      if (selected === q.correct) {
+        fb.className = "rounded-xl p-4 text-sm bg-emerald-500/10 border border-emerald-500/30 text-emerald-200";
+        fb.innerHTML = `<strong class="text-[#3fb950]">[TRUE] Analisis Tepat!</strong> ${q.explanation}`;
+        if (addPoints(`q_${id}`, 1, `Soal Benar–Salah No. ${id} benar!`)) {
+          markQuestionBadgeEarned(id, 1);
+        }
+      } else {
+        fb.className = "rounded-xl p-4 text-sm bg-rose-500/10 border border-rose-500/30 text-rose-200";
+        fb.innerHTML = `<strong class="text-rose-400">[FALSE] Kurang Tepat.</strong> ${q.explanation}`;
+      }
+    }
+
+    function checkEssay(id) {
+      const input = document.getElementById(`essay_input_${id}`);
+      const fb = document.getElementById(`feedback_q_${id}`);
+
+      if (!input.value.trim()) {
+        showToast("Tuliskan jawaban singkatmu terlebih dahulu sebelum membuka rubrik!", "✍️");
+        input.focus();
+        return;
+      }
+
+      fb.classList.remove('hidden');
+      if (addPoints(`q_${id}`, 3, `Pembahasan Esai No. ${id} selesai!`)) {
+        markQuestionBadgeEarned(id, 3);
+      }
+    }
+
+    // ==================== EFEK PARTIKEL SINTAKS PYTHON SAAT 100 POIN ====================
+    const canvas = document.getElementById('celebrationCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+    let burstEndTime = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const pyTokens = ["def", "True", "100%", "py", "if", "return", "★", "✓", "0x1", "for"];
+    const pyColors = ["#3776ab", "#ffd43b", "#3fb950", "#58a6ff", "#c084fc"];
+
+    function createParticle() {
+      return {
+        x: Math.random() * canvas.width,
+        y: -25 - Math.random() * 100,
+        speedY: 1.5 + Math.random() * 2.5,
+        speedX: (Math.random() - 0.5) * 1.6,
+        text: pyTokens[Math.floor(Math.random() * pyTokens.length)],
+        color: pyColors[Math.floor(Math.random() * pyColors.length)],
+        size: 12 + Math.floor(Math.random() * 6),
+        angle: (Math.random() - 0.5) * 0.4,
+        opacity: 0.95
+      };
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const now = Date.now();
+      const spawning = now < burstEndTime;
+
+      if (spawning && particles.length < 70 && Math.random() < 0.45) {
+        particles.push(createParticle());
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if (!spawning && p.y > canvas.height * 0.75) p.opacity -= 0.015;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.font = `bold ${p.size}px 'Fira Code', monospace`;
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, 0, 0);
+        ctx.restore();
+
+        if (p.y > canvas.height + 30 || p.opacity <= 0) {
+          if (spawning) particles[i] = createParticle();
+          else particles.splice(i, 1);
+        }
+      }
+
+      if (particles.length > 0 || spawning) {
+        animId = requestAnimationFrame(animateParticles);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        animId = null;
+      }
+    }
+
+    function triggerPyCelebration(durationMs = 8000) {
+      burstEndTime = Date.now() + durationMs;
+      for (let i = 0; i < 35; i++) particles.push(createParticle());
+      if (!animId) animateParticles();
+    }
+
+    // ==================== INISIALISASI ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderQuiz();
+      updatePointsUI();
+    });
+  </script>
+</body>
+</html>
