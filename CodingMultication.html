@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn 'Bout C∅D€ | Cyber Coding Academy</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fira Code & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#030b08',
+              panel: '#071713',
+              card: '#0b221c',
+              teal: '#0d3b38',
+              accent: '#14b8a6',
+              cyan: '#38bdf8',
+              emerald: '#10b981'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #030b08;
+      --teal-deep: #0d3b38;
+      --accent-teal: #14b8a6;
+      --accent-cyan: #38bdf8;
+    }
+
+    body {
+      background-color: #030b08;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(13, 59, 56, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #030b08 0%, #051410 50%, #041013 100%);
+      color: #e2f1ec;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    .scanlines::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.18) 50%),
+                  linear-gradient(90deg, rgba(16, 185, 129, 0.02), rgba(20, 184, 166, 0.01), rgba(56, 189, 248, 0.02));
+      z-index: 9999;
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+    }
+
+    /* Hacked Glitch Title Animation */
+    .glitch-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch-text {
+      position: relative;
+      font-family: 'Fira Code', monospace;
+      font-weight: 800;
+      background: linear-gradient(90deg, #10b981 0%, #14b8a6 45%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(20, 184, 166, 0.35);
+      letter-spacing: -0.02em;
+    }
+
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #030b08;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glitch-text::before {
+      left: 2px;
+      text-shadow: -2px 0 #38bdf8;
+      background: linear-gradient(90deg, #38bdf8, #14b8a6);
+      -webkit-background-clip: text;
+      clip-path: inset(0 0 0 0);
+      animation: glitch-anim-1 3.2s infinite linear alternate-reverse;
+    }
+
+    .glitch-text::after {
+      left: -2px;
+      text-shadow: 2px 0 #10b981;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      -webkit-background-clip: text;
+      clip-path: inset(0 0 0 0);
+      animation: glitch-anim-2 2.7s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0%, 88% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+      90% { clip-path: inset(15% 0 65% 0); transform: translate(-3px, 1px); }
+      92% { clip-path: inset(60% 0 10% 0); transform: translate(3px, -1px); }
+      94% { clip-path: inset(30% 0 45% 0); transform: translate(-2px, 2px); }
+      96% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+      100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+    }
+
+    @keyframes glitch-anim-2 {
+      0%, 85% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+      87% { clip-path: inset(40% 0 35% 0); transform: translate(3px, -1px); }
+      91% { clip-path: inset(10% 0 70% 0); transform: translate(-3px, 2px); }
+      95% { clip-path: inset(70% 0 15% 0); transform: translate(2px, 1px); }
+      100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #04100d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #134e4a;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #14b8a6;
+    }
+
+    /* Glass & Cyber Border Utilities */
+    .cyber-panel {
+      background: rgba(7, 23, 19, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(20, 184, 166, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(56, 189, 248, 0.1);
+    }
+
+    .cyber-btn-primary {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      transition: all 0.25s ease;
+      box-shadow: 0 0 18px rgba(20, 184, 166, 0.3);
+    }
+    .cyber-btn-primary:hover {
+      background: linear-gradient(135deg, #14b8a6 0%, #38bdf8 100%);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .code-editor-area {
+      font-family: 'Fira Code', monospace;
+      tab-size: 4;
+      line-height: 1.6;
+      resize: none;
+    }
+    .code-editor-area:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.5);
+    }
+
+    .nav-pill-active {
+      background: linear-gradient(90deg, rgba(13, 148, 136, 0.32) 0%, rgba(56, 189, 248, 0.22) 100%);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(20, 184, 166, 0.25);
+    }
+  </style>
+</head>
+<body class="scanlines antialiased selection:bg-teal-500/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Cyber Header -->
+  <header class="sticky top-0 z-40 border-b border-teal-800/60 bg-[#030c09]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      
+      <!-- Brand & Hacked Glitch Title -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-sky-500 p-[1.5px] shadow-lg shadow-teal-500/20">
+            <div class="w-full h-full bg-[#04110d] rounded-[10px] flex items-center justify-center font-mono font-bold text-cyan-300 text-lg">
+              &lt;/&gt;
+            </div>
+          </div>
+          <div>
+            <div class="glitch-wrapper">
+              <h1 id="main-glitch-title" class="glitch-text text-2xl sm:text-3xl tracking-tight" data-text="Learn 'Bout C∅D€">
+                Learn 'Bout C∅D€
+              </h1>
+            </div>
+            <p class="text-[11px] font-mono text-teal-400/80 tracking-wider uppercase flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              SYS.STATUS: ONLINE // INTERACTIVE CODE SANDBOX
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileNav()" class="md:hidden p-2.5 rounded-lg border border-teal-700/60 bg-teal-950/50 text-cyan-300 hover:bg-teal-900/60">
+          <i class="fa-solid fa-terminal"></i>
+        </button>
+      </div>
+
+      <!-- Status & XP Counter -->
+      <div class="hidden md:flex items-center gap-4">
+        <div class="px-3.5 py-1.5 rounded-full bg-teal-950/70 border border-teal-700/50 flex items-center gap-2 text-xs font-mono">
+          <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+          <span class="text-teal-200">XP Hacker:</span>
+          <span id="xp-counter" class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-sky-300">0 XP</span>
+        </div>
+        <button onclick="switchTab('fullstack')" class="cyber-btn-primary px-4 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-2">
+          <i class="fa-solid fa-rocket"></i>
+          <span>Proyek Web Fullstack</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar (Languages & Modules) -->
+    <nav id="main-nav" class="hidden md:block border-t border-teal-900/50 bg-[#040f0c]/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center gap-1.5" id="nav-tabs-container">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    
+    <!-- ==================== VIEW 1: BERANDA (HOME) ==================== -->
+    <section id="view-home" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="cyber-panel rounded-2xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-gradient-to-br from-teal-500/20 to-sky-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-950/90 border border-cyan-500/40 text-xs font-mono text-cyan-300">
+            <i class="fa-solid fa-terminal"></i>
+            <span>root@learn-bout-code:~# ./start_learning.sh</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Kuasai Bahasa Pemrograman dari <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400">Nol Hingga Membangun Web!</span>
+          </h2>
+          <p class="text-teal-100/80 text-base sm:text-lg leading-relaxed">
+            Selamat datang di <strong class="text-cyan-300 font-mono">Learn 'Bout C∅D€</strong> — laboratorium belajar coding interaktif. Pahami konsep inti 7 bahasa populer (<span class="text-emerald-300 font-mono">Python, HTML, CSS, JavaScript, C++, C, SQL</span>), tulis kodenya langsung di browser, jalankan secara instan, dan bangun aplikasi web mini pertamamu!
+          </p>
+          <div class="pt-3 flex flex-wrap gap-3">
+            <button onclick="switchTab('python')" class="cyber-btn-primary px-6 py-3 rounded-xl font-semibold text-white text-sm flex items-center gap-2.5">
+              <i class="fa-solid fa-play"></i>
+              <span>Mulai Belajar Python</span>
+            </button>
+            <button onclick="switchTab('fullstack')" class="px-6 py-3 rounded-xl font-semibold text-cyan-300 text-sm bg-teal-950/70 border border-teal-600/60 hover:border-cyan-400 hover:bg-teal-900/60 transition flex items-center gap-2.5">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Tutorial Web Simpel (HTML+CSS+JS+Python)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language Cards Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-microchip text-teal-400"></i>
+              <span>Pilih Modul Bahasa & Lab Interaktif</span>
+            </h3>
+            <p class="text-sm text-teal-300/75 mt-1">Klik salah satu modul untuk membaca materi pengenalan, mencoba editor kode live, dan menyelesaikan tantangan.</p>
+          </div>
+        </div>
+
+        <div id="home-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Feature Highlights -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="cyber-panel rounded-2xl p-6 space-y-2.5">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <h4 class="font-bold text-lg text-white">Materi Terstruktur</h4>
+          <p class="text-sm text-teal-100/75 leading-relaxed">Penjelasan ringkas, jelas, dan mudah dicerna tentang sejarah, fungsi utama, sintaks dasar, dan contoh kasus nyata tiap bahasa.</p>
+        </div>
+        <div class="cyber-panel rounded-2xl p-6 space-y-2.5">
+          <div class="w-11 h-11 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-300 text-xl">
+            <i class="fa-solid fa-terminal"></i>
+          </div>
+          <h4 class="font-bold text-lg text-white">Live Code Runner</h4>
+          <p class="text-sm text-teal-100/75 leading-relaxed">Ubah kode contoh atau tulis kode versimu sendiri langsung di halaman! Jalankan Python, C, C++, SQL, HTML, CSS, dan JS tanpa instalasi.</p>
+        </div>
+        <div class="cyber-panel rounded-2xl p-6 space-y-2.5">
+          <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <h4 class="font-bold text-lg text-white">Proyek Fullstack Mini</h4>
+          <p class="text-sm text-teal-100/75 leading-relaxed">Pelajari bagaimana HTML, CSS, JavaScript, dan Python saling terhubung untuk menciptakan aplikasi web yang interaktif.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LANGUAGE DETAIL & INTERACTIVE LAB ==================== -->
+    <section id="view-language" class="hidden space-y-6">
+      <!-- Language Header Banner -->
+      <div class="cyber-panel rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <div id="lang-icon-box" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500/30 to-sky-500/30 border border-cyan-400/40 flex items-center justify-center text-3xl text-cyan-300 shrink-0">
+            <i class="fa-brands fa-python"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h2 id="lang-title" class="text-2xl sm:text-3xl font-extrabold text-white">Python</h2>
+              <span id="lang-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-teal-900/80 border border-teal-500/40 text-cyan-300">High-Level / AI & Backend</span>
+            </div>
+            <p id="lang-tagline" class="text-sm sm:text-base text-teal-200/80 mt-1">Bahasa serbaguna dengan sintaks bersih dan mudah dibaca manusia.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start md:self-center">
+          <button onclick="switchTab('home')" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-teal-950/80 border border-teal-700/60 text-teal-200 hover:text-white hover:border-cyan-400 transition">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i>Semua Bahasa
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Main Workspace: Left = Materi Pengenalan, Right = Interactive Code Sandbox -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Column: Materi Pengenalan & Konsep Dasar (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="cyber-panel rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-teal-800/60 pb-3">
+              <h3 class="font-bold text-lg text-cyan-300 flex items-center gap-2">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Materi Pengenalan</span>
+              </h3>
+              <span class="text-xs font-mono text-teal-400">MODUL_01</span>
+            </div>
+
+            <div id="lang-intro-content" class="space-y-4 text-sm text-teal-100/90 leading-relaxed">
+              <!-- Dynamic Intro HTML -->
+            </div>
+
+            <!-- Syntax Cheat-Sheet Box -->
+            <div class="rounded-xl bg-[#040f0c] border border-teal-800/80 p-4 space-y-2">
+              <div class="text-xs font-mono text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-code"></i>
+                <span>Aturan Sintaks Penting</span>
+              </div>
+              <ul id="lang-syntax-list" class="space-y-2 text-xs sm:text-sm text-teal-200/85 list-disc list-inside">
+                <!-- Dynamic Syntax Tips -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Mini Interactive Quiz Card -->
+          <div class="cyber-panel rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-white flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-amber-400"></i>
+                <span>Tantangan Cepat (+50 XP)</span>
+              </h3>
+              <span id="quiz-status-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-700">BELUM SELESAI</span>
+            </div>
+            <p id="quiz-question" class="text-sm text-teal-100 font-medium"></p>
+            <div id="quiz-options" class="space-y-2">
+              <!-- Quiz options injected here -->
+            </div>
+            <div id="quiz-feedback" class="hidden text-xs p-3 rounded-xl font-medium"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Code Playground & Live Output (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="cyber-panel rounded-2xl overflow-hidden flex flex-col">
+            <!-- Editor Toolbar -->
+            <div class="bg-[#04110e] border-b border-teal-800/70 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                <span id="editor-filename" class="ml-2 text-xs font-mono text-cyan-300 font-semibold">main.py</span>
+              </div>
+
+              <!-- Preset Snippets & Actions -->
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="preset-selector" onchange="loadPresetSnippet()" class="bg-teal-950/90 border border-teal-700/70 text-teal-200 text-xs rounded-lg px-2.5 py-1.5 font-mono focus:outline-none focus:border-cyan-400">
+                  <option value="0">Contoh 1: Dasar</option>
+                  <option value="1">Contoh 2: Logika & Loop</option>
+                  <option value="2">Contoh 3: Studi Kasus</option>
+                </select>
+                <button onclick="resetEditorCode()" title="Reset Kode" class="px-2.5 py-1.5 rounded-lg bg-teal-950/80 border border-teal-700/70 text-teal-300 hover:text-white hover:border-teal-500 text-xs font-mono transition">
+                  <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+                <button onclick="runCurrentCode()" class="cyber-btn-primary px-4 py-1.5 rounded-lg text-white text-xs font-bold font-mono flex items-center gap-1.5">
+                  <i class="fa-solid fa-play"></i>
+                  <span>RUN CODE</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Code Textarea -->
+            <div class="relative bg-[#020907]">
+              <textarea id="code-editor" spellcheck="false" rows="13" class="code-editor-area w-full bg-transparent text-emerald-200 p-4 text-xs sm:text-sm font-mono focus:bg-[#030d0a] transition"></textarea>
+            </div>
+
+            <!-- Output Console / Live Preview Panel -->
+            <div class="border-t border-teal-800/80 bg-[#04100d]">
+              <div class="px-4 py-2 bg-[#061814] border-b border-teal-900/70 flex items-center justify-between">
+                <span class="text-xs font-mono text-cyan-300 flex items-center gap-2">
+                  <i class="fa-solid fa-terminal text-emerald-400"></i>
+                  <span id="output-header-label">TERMINAL OUTPUT</span>
+                </span>
+                <button onclick="clearOutput()" class="text-[11px] font-mono text-teal-400 hover:text-cyan-300">
+                  Clear
+                </button>
+              </div>
+
+              <!-- Text Terminal Output (Python, C, C++, JS Console) -->
+              <div id="terminal-output-box" class="p-4 font-mono text-xs sm:text-sm text-teal-100 min-h-[150px] max-h-[280px] overflow-y-auto whitespace-pre-wrap leading-relaxed">Klik tombol "RUN CODE" untuk menjalankan program...</div>
+
+              <!-- Visual Web Preview Iframe (HTML, CSS, JS) -->
+              <div id="web-preview-box" class="hidden bg-white min-h-[220px]">
+                <iframe id="live-preview-iframe" class="w-full h-[240px] border-0" sandbox="allow-scripts"></iframe>
+              </div>
+
+              <!-- SQL Table Output Box -->
+              <div id="sql-output-box" class="hidden p-4 overflow-x-auto min-h-[160px] max-h-[280px]">
+                <!-- Rendered SQL Result Table -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Tip Banner -->
+          <div class="rounded-xl bg-gradient-to-r from-teal-950/90 to-sky-950/70 border border-teal-700/50 p-4 flex items-start gap-3">
+            <i class="fa-solid fa-lightbulb text-cyan-400 mt-0.5"></i>
+            <p id="lang-pro-tip" class="text-xs sm:text-sm text-teal-100/85">
+              Tips: Coba ubah nilai variabel atau teks di dalam editor di atas, lalu tekan <strong class="text-cyan-300 font-mono">RUN CODE</strong> untuk melihat hasilnya secara langsung!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: TUTORIAL PROYEK WEB SIMPEL (HTML + CSS + JS + PYTHON) ==================== -->
+    <section id="view-fullstack" class="hidden space-y-6">
+      <!-- Header -->
+      <div class="cyber-panel rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-xs font-mono text-cyan-300">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>FULLSTACK BLUEPRINT // HTML + CSS + JS + PYTHON</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+              Tutorial Membuat Web Simpel: <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-sky-400">Cyber Password & Hash Generator</span>
+            </h2>
+            <p class="text-sm sm:text-base text-teal-100/80">
+              Pelajari bagaimana 4 teknologi utama bekerja sama membangun sebuah aplikasi web utuh: <strong>HTML</strong> membuat kerangka form, <strong>CSS</strong> mempercantik tampilan bertema teal-cyan, <strong>JavaScript</strong> menangani klik tombol & mengirim request, dan <strong>Python</strong> (Backend API) memproses logika pembuatan password kuat serta skor keamanannya!
+            </p>
+          </div>
+          <button onclick="switchTab('home')" class="self-start px-4 py-2 rounded-xl text-xs font-medium bg-teal-950/80 border border-teal-700/60 text-teal-200 hover:text-white hover:border-cyan-400 transition">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i>Kembali
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Step Architecture Explanation -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="cyber-panel rounded-xl p-4 border-l-4 border-l-orange-400">
+          <div class="text-xs font-mono text-orange-300 font-bold mb-1">LANGKAH 1 // STRUKTUR</div>
+          <h4 class="font-bold text-white text-base mb-1"><i class="fa-brands fa-html5 text-orange-400 mr-1.5"></i>HTML5</h4>
+          <p class="text-xs text-teal-100/75 leading-relaxed">Menyusun elemen input panjang karakter, checkbox simbol, tombol generate, dan kotak hasil di layar.</p>
+        </div>
+        <div class="cyber-panel rounded-xl p-4 border-l-4 border-l-sky-400">
+          <div class="text-xs font-mono text-sky-300 font-bold mb-1">LANGKAH 2 // GAYA VISUAL</div>
+          <h4 class="font-bold text-white text-base mb-1"><i class="fa-brands fa-css3-alt text-sky-400 mr-1.5"></i>CSS3</h4>
+          <p class="text-xs text-teal-100/75 leading-relaxed">Memberi warna latar gelap, gradasi tombol teal-biru muda, border bercahaya, dan tata letak rapi.</p>
+        </div>
+        <div class="cyber-panel rounded-xl p-4 border-l-4 border-l-yellow-400">
+          <div class="text-xs font-mono text-yellow-300 font-bold mb-1">LANGKAH 3 // INTERAKSI</div>
+          <h4 class="font-bold text-white text-base mb-1"><i class="fa-brands fa-js text-yellow-400 mr-1.5"></i>JavaScript</h4>
+          <p class="text-xs text-teal-100/75 leading-relaxed">Menangkap klik pengguna di browser, mengirim data ke endpoint Python, dan menampilkan respons tanpa reload.</p>
+        </div>
+        <div class="cyber-panel rounded-xl p-4 border-l-4 border-l-emerald-400">
+          <div class="text-xs font-mono text-emerald-300 font-bold mb-1">LANGKAH 4 // LOGIKA SERVER</div>
+          <h4 class="font-bold text-white text-base mb-1"><i class="fa-brands fa-python text-emerald-400 mr-1.5"></i>Python Backend</h4>
+          <p class="text-xs text-teal-100/75 leading-relaxed">Menerima parameter dari JS, meracik kombinasi karakter acak, menghitung kekuatan sandi, dan mengirim JSON.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Fullstack Code Studio -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: 4-Tab Code Editor (HTML, CSS, JS, Python) -->
+        <div class="lg:col-span-7 cyber-panel rounded-2xl overflow-hidden flex flex-col">
+          <div class="bg-[#04110e] border-b border-teal-800/70 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5" id="fs-tabs">
+              <button onclick="switchFsTab('html')" id="fs-tab-html" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-teal-600/40 text-white border border-cyan-400">index.html</button>
+              <button onclick="switchFsTab('css')" id="fs-tab-css" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-teal-950/70 text-teal-300 border border-teal-800 hover:border-teal-600">style.css</button>
+              <button onclick="switchFsTab('js')" id="fs-tab-js" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-teal-950/70 text-teal-300 border border-teal-800 hover:border-teal-600">app.js</button>
+              <button onclick="switchFsTab('py')" id="fs-tab-py" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-teal-950/70 text-teal-300 border border-teal-800 hover:border-teal-600">server.py</button>
+            </div>
+            <button onclick="runFullstackApp()" class="cyber-btn-primary px-4 py-1.5 rounded-lg text-xs font-mono font-bold text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-play"></i>
+              <span>DEPLOY & JALANKAN</span>
+            </button>
+          </div>
+
+          <div class="p-3 bg-[#051511] border-b border-teal-900/60 text-xs text-teal-200/90 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-cyan-400"></i>
+            <span id="fs-file-desc">File struktur utama HTML yang mendefinisikan tampilan antarmuka aplikasi.</span>
+          </div>
+
+          <textarea id="fs-code-editor" spellcheck="false" rows="16" oninput="saveCurrentFsCode()" class="code-editor-area w-full bg-[#020907] text-emerald-200 p-4 text-xs sm:text-sm font-mono"></textarea>
+        </div>
+
+        <!-- Right: Live App Preview + Simulated Python Server Log -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="cyber-panel rounded-2xl overflow-hidden">
+            <div class="bg-[#061814] border-b border-teal-800/70 px-4 py-2.5 flex items-center justify-between">
+              <span class="text-xs font-mono text-cyan-300 font-semibold flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                LIVE BROWSER PREVIEW
+              </span>
+              <span class="text-[11px] font-mono text-teal-400">localhost:5000</span>
+            </div>
+            <div class="bg-[#030b08] p-2">
+              <iframe id="fs-preview-iframe" class="w-full h-[300px] rounded-xl border border-teal-800/60 bg-[#04120e]" sandbox="allow-scripts"></iframe>
+            </div>
+          </div>
+
+          <!-- Simulated Python Backend Server Log -->
+          <div class="cyber-panel rounded-2xl overflow-hidden">
+            <div class="bg-[#061814] border-b border-teal-800/70 px-4 py-2 flex items-center justify-between">
+              <span class="text-xs font-mono text-emerald-400 font-semibold">
+                <i class="fa-brands fa-python mr-1.5"></i>PYTHON BACKEND SERVER LOG
+              </span>
+              <span class="text-[10px] font-mono text-teal-400">Flask / FastAPI Sim</span>
+            </div>
+            <div id="fs-server-log" class="p-3.5 bg-[#020806] font-mono text-xs text-teal-200/85 h-[135px] overflow-y-auto whitespace-pre-wrap leading-relaxed">[INFO] Menunggu request dari Frontend JS...
+[INFO] Klik tombol "Generate Password" di preview atas!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-teal-900/60 bg-[#020907]/90 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-teal-400/80">
+      <div class="flex items-center gap-2">
+        <span class="text-cyan-400 font-bold">Learn 'Bout C∅D€</span>
+        <span>// Interactive Multi-Language Learning Sandbox</span>
+      </div>
+      <div>
+        <span>Python • HTML • CSS • JS • C++ • C • SQL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ENGINE & CURRICULUM DATA ==================== -->
+  <script>
+    // ==================== 1. CURRICULUM & INTERACTIVE DATA ====================
+    const LANGUAGES = {
+      python: {
+        id: 'python',
+        name: 'Python',
+        icon: 'fa-brands fa-python',
+        colorClass: 'from-emerald-400 to-teal-400',
+        badge: 'High-Level • AI, Data & Backend',
+        filename: 'main.py',
+        tagline: 'Bahasa pemrograman paling ramah pemula dengan sintaks mirip bahasa Inggris, namun sangat kuat untuk AI dan Data Science.',
+        intro: `
+          <p><strong class="text-cyan-300">Python</strong> diciptakan oleh Guido van Rossum pada tahun 1991. Filosofinya menekankan keterbacaan kode (<em>readability</em>) dengan menggunakan indentasi (spasi) sebagai pembatas blok kode, bukan tanda kurung kurawal.</p>
+          <p><strong class="text-emerald-300">Kegunaan Utama:</strong> Kecerdasan Buatan (AI/Machine Learning), analisis data, pengembangan web backend (Django, Flask, FastAPI), dan otomatisasi skrip.</p>
+        `,
+        syntaxTips: [
+          'Gunakan <code>print()</code> untuk menampilkan teks atau nilai ke layar.',
+          'Variabel tidak memerlukan deklarasi tipe data (contoh: <code>umur = 20</code>).',
+          'Indentasi (4 spasi) wajib konsisten di dalam <code>if</code>, <code>for</code>, atau fungsi <code>def</code>.',
+          'Gunakan <code>f"Halo {nama}"</code> (f-string) untuk menyisipkan variabel ke dalam teks.'
+        ],
+        proTip: 'Coba ubah nilai variabel atau tambahkan perulangan for baru di editor Python, lalu klik RUN CODE!',
+        presets: [
+          `# 1. Dasar Variabel & Output Python\nnama = "CyberLearner"\ntahun_belajar = 2026\nskor = 95.5\n\nprint(f"Selamat datang, {nama}!")\nprint("Status: Terhubung ke server Learn 'Bout C0DE")\nprint("Skor awal:", skor * 1.02)`,
+          `# 2. Percabangan & Perulangan (Loop)\nangka_rahasia = [12, 45, 78, 23, 90]\n\nprint("Memindai paket data:")\nfor angka in angka_rahasia:\n    if angka >= 50:\n        print(f"  [AMAN] Paket {angka} terverifikasi")\n    else:\n        print(f"  [LOW]  Paket {angka} butuh enkripsi")`,
+          `# 3. Fungsi (Function) Menghitung Luas & Keliling\ndef analisis_lingkaran(radius):\n    pi = 3.14159\n    luas = pi * (radius ** 2)\n    return luas\n\nfor r in range(1, 5):\n    hasil = analisis_lingkaran(r)\n    print(f"Radius {r} -> Luas = {hasil}")`
+        ],
+        quiz: {
+          question: 'Manakah cara yang benar untuk mencetak teks "Hello Cyber" di Python?',
+          options: [
+            'echo "Hello Cyber"',
+            'print("Hello Cyber")',
+            'console.log("Hello Cyber");',
+            'printf("Hello Cyber");'
+          ],
+          correctIndex: 1,
+          explanation: 'Tepat! Python menggunakan fungsi bawaan print() tanpa titik koma wajib di akhir baris.'
+        }
+      },
+
+      html: {
+        id: 'html',
+        name: 'HTML',
+        icon: 'fa-brands fa-html5',
+        colorClass: 'from-orange-400 to-amber-300',
+        badge: 'Markup Language • Struktur Web',
+        filename: 'index.html',
+        tagline: 'Kerangka tulang punggung setiap halaman website di internet.',
+        intro: `
+          <p><strong class="text-cyan-300">HTML (HyperText Markup Language)</strong> bukanlah bahasa pemrograman logika, melainkan <em>bahasa markup</em> yang digunakan untuk menyusun struktur dan konten sebuah halaman web.</p>
+          <p><strong class="text-emerald-300">Kegunaan Utama:</strong> Menentukan judul, paragraf, gambar, tautan (link), tabel, formulir input, serta elemen semantik halaman web.</p>
+        `,
+        syntaxTips: [
+          'HTML tersusun dari pasangan tag pembuka dan penutup, contoh: <code>&lt;h1&gt;Judul&lt;/h1&gt;</code>.',
+          'Tag <code>&lt;p&gt;</code> untuk paragraf, <code>&lt;a href="..."&gt;</code> untuk tautan, dan <code>&lt;button&gt;</code> untuk tombol.',
+          'Gunakan <code>&lt;div&gt;</code> atau <code>&lt;section&gt;</code> untuk mengelompokkan elemen layout.'
+        ],
+        proTip: 'Edit teks di dalam tag <h1> atau tambahkan tombol <button> baru, lalu tekan RUN CODE untuk melihat tampilan langsung!',
+        presets: [
+          `<div style="font-family: sans-serif; padding: 20px; background: #06211b; color: #e2f1ec; min-height: 100vh;">\n  <h1 style="color: #38bdf8;">Halo dari HTML5!</h1>\n  <p>Ini adalah struktur halaman web pertamaku di <b>Learn 'Bout C0DE</b>.</p>\n  <button style="background: #14b8a6; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer;">\n    Klik Saya!\n  </button>\n</div>`,
+          `<div style="font-family: sans-serif; padding: 20px; background: #071915; color: #fff;">\n  <h2 style="color: #10b981;">Formulir Akses Terminal</h2>\n  <form onsubmit="event.preventDefault(); alert('Data terkirim!');">\n    <label>Username Hacker:</label><br>\n    <input type="text" placeholder="Masukkan codename..." style="padding: 8px; margin: 6px 0 12px; border-radius: 6px; border: 1px solid #14b8a6; background: #030b08; color: #38bdf8;"><br>\n    <button type="submit" style="background: linear-gradient(90deg, #0d9488, #0284c7); color: white; border: none; padding: 8px 16px; border-radius: 6px;">Login Sistem</button>\n  </form>\n</div>`,
+          `<div style="font-family: sans-serif; padding: 20px; background: #041310; color: #ccfbf1;">\n  <h3 style="color: #38bdf8;">Daftar Modul Bahasa</h3>\n  <ul>\n    <li>Python - Backend & AI</li>\n    <li>HTML & CSS - Tampilan Web</li>\n    <li>SQL - Manajemen Database</li>\n  </ul>\n</div>`
+        ],
+        quiz: {
+          question: 'Tag HTML manakah yang digunakan untuk membuat judul utama berukuran paling besar?',
+          options: [
+            '<head>',
+            '<h6>',
+            '<h1>',
+            '<title>'
+          ],
+          correctIndex: 2,
+          explanation: 'Benar! <h1> adalah heading tingkat pertama (terbesar) di dalam body HTML.'
+        }
+      },
+
+      css: {
+        id: 'css',
+        name: 'CSS',
+        icon: 'fa-brands fa-css3-alt',
+        colorClass: 'from-sky-400 to-cyan-300',
+        badge: 'Style Sheet • Desain & Layout',
+        filename: 'style.css',
+        tagline: 'Seniman visual yang mengubah kerangka HTML polos menjadi antarmuka modern dan responsif.',
+        intro: `
+          <p><strong class="text-cyan-300">CSS (Cascading Style Sheets)</strong> bertugas mengatur tata letak (layout), warna, jenis huruf (tipografi), jarak (margin/padding), hingga animasi pada elemen HTML.</p>
+          <p><strong class="text-emerald-300">Kegunaan Utama:</strong> Membuat desain responsif (mobile & desktop), efek gradasi warna, Flexbox/Grid layout, dan tema gelap/terang.</p>
+        `,
+        syntaxTips: [
+          'Struktur CSS terdiri dari <strong>Selector</strong> dan blok <strong>Deklarasi</strong>: <code>h1 { color: cyan; }</code>.',
+          'Gunakan titik (<code>.nama-class</code>) untuk memilih class, dan pagar (<code>#nama-id</code>) untuk ID.',
+          'Gunakan <code>display: flex;</code> atau <code>display: grid;</code> untuk menyusun tata letak modern.'
+        ],
+        proTip: 'Ubah kode warna hex atau nilai border-radius di dalam tag <style>, lalu tekan RUN CODE!',
+        presets: [
+          `<style>\n  body {\n    background: linear-gradient(135deg, #041511, #0a2e2a);\n    font-family: sans-serif;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    height: 100vh;\n    margin: 0;\n  }\n  .cyber-card {\n    background: rgba(13, 59, 56, 0.6);\n    border: 2px solid #38bdf8;\n    border-radius: 16px;\n    padding: 24px;\n    color: white;\n    text-align: center;\n    box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);\n  }\n  .badge {\n    background: linear-gradient(90deg, #10b981, #38bdf8);\n    color: #030b08;\n    font-weight: bold;\n    padding: 4px 12px;\n    border-radius: 99px;\n    font-size: 12px;\n  }\n</style>\n\n<div class="cyber-card">\n  <span class="badge">CSS3 GLOW EFFECT</span>\n  <h2>Kartu Profil Cyber</h2>\n  <p>Didukung oleh Gradasi Teal & Biru Muda</p>\n</div>`,
+          `<style>\n  body { background: #030b08; color: #e2f1ec; font-family: monospace; padding: 20px; }\n  .grid-box {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 12px;\n  }\n  .item {\n    background: #0d3b38;\n    border: 1px solid #14b8a6;\n    padding: 18px;\n    border-radius: 10px;\n    text-align: center;\n    transition: transform 0.2s;\n  }\n  .item:hover { transform: scale(1.05); border-color: #38bdf8; }\n</style>\n\n<h3>CSS Grid Layout (Arahkan kursor ke kotak):</h3>\n<div class="grid-box">\n  <div class="item">NODE 01</div>\n  <div class="item">NODE 02</div>\n  <div class="item">NODE 03</div>\n</div>`,
+          `<style>\n  body { background: #051612; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }\n  .btn-neon {\n    padding: 14px 28px;\n    font-size: 16px;\n    font-weight: bold;\n    color: #38bdf8;\n    background: transparent;\n    border: 2px solid #38bdf8;\n    border-radius: 12px;\n    cursor: pointer;\n    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);\n  }\n  .btn-neon:hover { background: #38bdf8; color: #030b08; }\n</style>\n\n<button class="btn-neon">HOVER TOMBOL NEON</button>`
+        ],
+        quiz: {
+          question: 'Properti CSS manakah yang digunakan untuk mengubah warna teks?',
+          options: [
+            'text-color',
+            'font-color',
+            'color',
+            'background-color'
+          ],
+          correctIndex: 2,
+          explanation: 'Tepat! Properti "color" mengatur warna teks, sedangkan "background-color" mengatur warna latar belakang.'
+        }
+      },
+
+      javascript: {
+        id: 'javascript',
+        name: 'JavaScript',
+        icon: 'fa-brands fa-js',
+        colorClass: 'from-yellow-300 to-amber-400',
+        badge: 'Web Programming • Interaktivitas',
+        filename: 'script.js',
+        tagline: 'Otak di balik interaksi dinamis pada setiap website modern dan aplikasi fullstack.',
+        intro: `
+          <p><strong class="text-cyan-300">JavaScript (JS)</strong> adalah satu-satunya bahasa pemrograman yang berjalan secara native di dalam semua web browser. Dengan hadirnya Node.js, JS juga digunakan untuk membangun server backend.</p>
+          <p><strong class="text-emerald-300">Kegunaan Utama:</strong> Memanipulasi elemen HTML secara real-time, memvalidasi form, mengambil data dari API (<code>fetch</code>), dan membangun aplikasi web interaktif.</p>
+        `,
+        syntaxTips: [
+          'Gunakan <code>const</code> untuk nilai tetap dan <code>let</code> untuk variabel yang nilainya bisa berubah.',
+          'Gunakan <code>console.log()</code> untuk mencetak hasil debugging ke konsol.',
+          'Arrow function modern ditulis dengan sintaks <code>const sapa = (nama) => "Halo " + nama;</code>.'
+        ],
+        proTip: 'Jalankan kode JS untuk melihat output console.log() secara langsung di terminal bawah!',
+        presets: [
+          `// 1. Variabel Modern & Template Literal\nconst platform = "Learn 'Bout C0DE";\nlet level = 1;\n\nconsole.log(\`Selamat datang di \${platform}!\`);\nlevel += 1;\nconsole.log("Level saat ini naik menjadi:", level);`,
+          `// 2. Array & Method .map() / .filter()\nconst nilaiUjian = [65, 88, 92, 74, 98];\n\nconst lulus = nilaiUjian.filter(n => n >= 80);\nconsole.log("Semua nilai:", nilaiUjian.join(", "));\nconsole.log("Nilai cumlaude (>=80):", lulus.join(", "));`,
+          `// 3. Objek & Fungsi Enkripsi Sederhana\nconst user = {\n  username: "neo_coder",\n  role: "Cyber Student"\n};\n\nfunction buatToken(nama) {\n  return "TOKEN_" + nama.toUpperCase() + "_" + Math.floor(Math.random() * 999);\n}\n\nconsole.log("User:", user.username);\nconsole.log("Generated Token:", buatToken(user.username));`
+        ],
+        quiz: {
+          question: 'Kata kunci manakah di JavaScript modern untuk mendeklarasikan variabel yang nilainya tidak dapat diubah ulang?',
+          options: [
+            'var',
+            'let',
+            'const',
+            'static'
+          ],
+          correctIndex: 2,
+          explanation: 'Benar! const (constant) mencegah reassignment pada variabel.'
+        }
+      },
+
+      cpp: {
+        id: 'cpp',
+        name: 'C++',
+        icon: 'fa-solid fa-code',
+        colorClass: 'from-blue-400 to-cyan-300',
+        badge: 'Compiled • Performa Tinggi & Game',
+        filename: 'main.cpp',
+        tagline: 'Bahasa super cepat dengan kontrol memori tingkat rendah dan dukungan Pemrograman Berorientasi Objek (OOP).',
+        intro: `
+          <p><strong class="text-cyan-300">C++</strong> dikembangkan oleh Bjarne Stroustrup sebagai perluasan dari bahasa C dengan menambahkan fitur <em>Object-Oriented Programming (OOP)</em> seperti Class dan Object.</p>
+          <p><strong class="text-emerald-300">Kegunaan Utama:</strong> Pembuatan Game Engine (Unreal Engine), sistem operasi, perangkat lunak grafis berat, robotika, dan sistem transaksi frekuensi tinggi.</p>
+        `,
+        syntaxTips: [
+          'Wajib menyertakan header <code>#include &lt;iostream&gt;</code> untuk input/output.',
+          'Eksekusi program selalu dimulai dari fungsi <code>int main() { ... }</code>.',
+          'Gunakan <code>std::cout &lt;&lt; "Teks" &lt;&lt; std::endl;</code> untuk mencetak output.',
+          'Setiap pernyataan diakhiri dengan tanda titik koma (<code>;</code>).'
+        ],
+        proTip: 'Simulator C++ bawaan kami mendukung cout, variabel int/double/string, if/else, dan loop for!',
+        presets: [
+          `#include <iostream>\nusing namespace std;\n\nint main() {\n    string bahasa = "C++";\n    int kecepatan = 100;\n    \n    cout << "Halo dari bahasa " << bahasa << "!" << endl;\n    cout << "Skor performa: " << kecepatan << "%" << endl;\n    return 0;\n}`,
+          `#include <iostream>\nusing namespace std;\n\nint main() {\n    int batas = 5;\n    cout << "Menghitung faktorial/deret:" << endl;\n    \n    for (int i = 1; i <= batas; i++) {\n        cout << "Iterasi ke-" << i << " -> Kuadrat = " << (i * i) << endl;\n    }\n    return 0;\n}`,
+          `#include <iostream>\nusing namespace std;\n\nint main() {\n    int energi = 75;\n    \n    if (energi >= 80) {\n        cout << "Status Sistem: OPTIMAL" << endl;\n    } else {\n        cout << "Status Sistem: MODE HEMAT DAYA (" << energi << "%)" << endl;\n    }\n    return 0;\n}`
+        ],
+        quiz: {
+          question: 'Objek aliran output standar di C++ untuk menampilkan teks ke layar adalah...',
+          options: [
+            'System.out.println',
+            'cout',
+            'cin',
+            'print'
+          ],
+          correctIndex: 1,
+          explanation: 'Tepat! cout (character output) digunakan bersama operator << untuk menampilkan output.'
+        }
+      },
+
+      c: {
+        id: 'c',
+        name: 'C',
+        icon: 'fa-solid fa-microchip',
+        colorClass: 'from-teal-300 to-emerald-400',
+        badge: 'System Level • Fondasi Komputasi',
+        filename: 'program.c',
+        tagline: 'Ibu dari banyak bahasa modern; ringan, dekat dengan perangkat keras, dan sangat efisien.',
+        intro: `
+          <p><strong class="text-cyan-300">Bahasa C</strong> diciptakan oleh Dennis Ritchie pada tahun 1972 di Bell Labs. Banyak bahasa populer seperti C++, Python, Java, dan PHP terinspirasi dari sintaks bahasa C.</p>
+          <p><strong class="text-emerald-300">Kegunaan Utama:</strong> Kernel sistem operasi (Linux, Windows), mikrokontroler / IoT (Arduino, ESP32), firmware embedded, dan compiler.</p>
+        `,
+        syntaxTips: [
+          'Sertakan library standar <code>#include &lt;stdio.h&gt;</code> untuk fungsi <code>printf()</code>.',
+          'Gunakan format specifier di <code>printf</code>: <code>%d</code> untuk integer, <code>%f</code> untuk float, <code>%s</code> untuk string.',
+          'Semua variabel harus dideklarasikan tipe datanya secara eksplisit (misal: <code>int x = 10;</code>).'
+        ],
+        proTip: 'Coba ubah nilai integer atau format %d di dalam fungsi printf(), lalu jalankan kodenya!',
+        presets: [
+          `#include <stdio.h>\n\nint main() {\n    int tahun = 1972;\n    float versi = 1.0;\n    \n    printf("Bahasa C diciptakan pada tahun %d\\n", tahun);\n    printf("Arsitektur tingkat rendah siap dijalankan!\\n");\n    return 0;\n}`,
+          `#include <stdio.h>\n\nint main() {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total = total + i;\n        printf("Menambahkan %d -> Total sementara: %d\\n", i, total);\n    }\n    printf("Hasil akhir penjumlahan: %d\\n", total);\n    return 0;\n}`,
+          `#include <stdio.h>\n\nint main() {\n    int suhu = 38;\n    if (suhu > 35) {\n        printf("PERINGATAN: Suhu CPU tinggi (%d C)!\\n", suhu);\n    } else {\n        printf("Suhu CPU normal (%d C).\\n", suhu);\n    }\n    return 0;\n}`
+        ],
+        quiz: {
+          question: 'Format specifier manakah yang digunakan di fungsi printf() bahasa C untuk mencetak bilangan bulat (int)?',
+          options: [
+            '%s',
+            '%c',
+            '%d',
+            '%b'
+          ],
+          correctIndex: 2,
+          explanation: 'Benar! %d (decimal integer) digunakan untuk menampilkan tipe data int pada printf().'
+        }
+      },
+
+      sql: {
+        id: 'sql',
+        name: 'SQL',
+        icon: 'fa-solid fa-database',
+        colorClass: 'from-cyan-400 to-sky-400',
+        badge: 'Query Language • Database Relasional',
+        filename: 'query.sql',
+        tagline: 'Bahasa standar untuk berkomunikasi, mencari, dan mengelola data di dalam sistem database.',
+        intro: `
+          <p><strong class="text-cyan-300">SQL (Structured Query Language)</strong> digunakan untuk berinteraksi dengan sistem manajemen basis data relasional (RDBMS) seperti PostgreSQL, MySQL, SQLite, dan SQL Server.</p>
+          <p><strong class="text-emerald-300">Kegunaan Utama:</strong> Mengambil data spesifik (<code>SELECT</code>), menambah rekaman baru (<code>INSERT</code>), memperbarui data (<code>UPDATE</code>), dan menghapus data (<code>DELETE</code>).</p>
+        `,
+        syntaxTips: [
+          '<code>SELECT * FROM nama_tabel;</code> mengambil seluruh kolom dan baris dari tabel.',
+          'Gunakan klausa <code>WHERE</code> untuk menyaring data berdasarkan kondisi tertentu.',
+          'Gunakan <code>ORDER BY kolom DESC</code> untuk mengurutkan hasil dari terbesar ke terkecil.'
+        ],
+        proTip: 'Database sandbox ini sudah berisi tabel "students" dan "courses". Coba jalankan query SELECT atau INSERT!',
+        presets: [
+          `-- 1. Menampilkan semua data siswa dari tabel students\nSELECT * FROM students;`,
+          `-- 2. Menyaring siswa dengan XP di atas 500 & urutkan tertinggi\nSELECT id, username, bahasa_favorit, xp \nFROM students \nWHERE xp > 500 \nORDER BY xp DESC;`,
+          `-- 3. Menambah data siswa baru lalu tampilkan hasilnya\nINSERT INTO students (id, username, bahasa_favorit, xp) VALUES (6, 'cyber_nova', 'Python', 890);\nSELECT * FROM students;`
+        ],
+        quiz: {
+          question: 'Perintah SQL manakah yang digunakan untuk mengambil data dari sebuah tabel database?',
+          options: [
+            'GET',
+            'FETCH',
+            'SELECT',
+            'EXTRACT'
+          ],
+          correctIndex: 2,
+          explanation: 'Tepat! SELECT adalah perintah utama dalam SQL untuk mengambil (query) data dari tabel.'
+        }
+      }
+    };
+
+    // ==================== 2. STATE MANAGEMENT ====================
+    let currentTab = 'home';
+    let currentLangKey = 'python';
+    let userXP = 0;
+    const completedQuizzes = new Set();
+
+    // In-memory SQL Database for Interactive SQL Sandbox
+    let sqlDatabase = {
+      students: [
+        { id: 1, username: 'andi_dev', bahasa_favorit: 'Python', xp: 920 },
+        { id: 2, username: 'siti_cyber', bahasa_favorit: 'JavaScript', xp: 850 },
+        { id: 3, username: 'budi_kernel', bahasa_favorit: 'C++', xp: 480 },
+        { id: 4, username: 'rina_data', bahasa_favorit: 'SQL', xp: 760 },
+        { id: 5, username: 'dimas_web', bahasa_favorit: 'HTML', xp: 340 }
+      ],
+      courses: [
+        { kode: 'PY101', judul: 'Python Dasar & Otomatisasi', level: 'Pemula' },
+        { kode: 'WEB201', judul: 'HTML, CSS & JS Modern', level: 'Menengah' },
+        { kode: 'SYS301', judul: 'Algoritma C & C++', level: 'Lanjut' }
+      ]
+    };
+
+    // ==================== 3. TOAST NOTIFICATION SYSTEM ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderColor = type === 'success' ? 'border-emerald-400 text-emerald-200' :
+                          type === 'error' ? 'border-rose-400 text-rose-200' :
+                          'border-cyan-400 text-cyan-200';
+      const icon = type === 'success' ? 'fa-circle-check text-emerald-400' :
+                   type === 'error' ? 'fa-triangle-exclamation text-rose-400' :
+                   'fa-terminal text-cyan-400';
+
+      toast.className = `pointer-events-auto bg-[#051814]/95 border ${borderColor} px-4 py-3 rounded-xl shadow-2xl text-xs font-mono flex items-center gap-2.5 backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function addXP(points) {
+      userXP += points;
+      document.getElementById('xp-counter').textContent = `${userXP} XP`;
+    }
+
+    // ==================== 4. NAVIGATION & RENDERING ====================
+    function renderNavigation() {
+      const navContainer = document.getElementById('nav-tabs-container');
+      const navItems = [
+        { key: 'home', label: 'Beranda', icon: 'fa-solid fa-house' },
+        { key: 'python', label: 'Python', icon: 'fa-brands fa-python' },
+        { key: 'html', label: 'HTML', icon: 'fa-brands fa-html5' },
+        { key: 'css', label: 'CSS', icon: 'fa-brands fa-css3-alt' },
+        { key: 'javascript', label: 'JavaScript', icon: 'fa-brands fa-js' },
+        { key: 'cpp', label: 'C++', icon: 'fa-solid fa-code' },
+        { key: 'c', label: 'C', icon: 'fa-solid fa-microchip' },
+        { key: 'sql', label: 'SQL', icon: 'fa-solid fa-database' },
+        { key: 'fullstack', label: 'Proyek Web Simpel', icon: 'fa-solid fa-rocket' }
+      ];
+
+      navContainer.innerHTML = navItems.map(item => {
+        const isActive = currentTab === item.key;
+        return `
+          <button onclick="switchTab('${item.key}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-mono font-medium border transition flex items-center gap-2 ${
+              isActive
+                ? 'nav-pill-active'
+                : 'border-transparent text-teal-200/80 hover:text-white hover:bg-teal-900/40'
+            }">
+            <i class="${item.icon} ${isActive ? 'text-cyan-300' : 'text-teal-400'}"></i>
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHomeCards() {
+      const grid = document.getElementById('home-cards-grid');
+      const langKeys = Object.keys(LANGUAGES);
+
+      let cardsHtml = langKeys.map(key => {
+        const lang = LANGUAGES[key];
+        return `
+          <div onclick="switchTab('${key}')" class="cyber-panel rounded-2xl p-5 cursor-pointer group hover:border-cyan-400/70 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-teal-950/90 border border-teal-700/70 group-hover:border-cyan-400 flex items-center justify-center text-2xl text-cyan-300 transition">
+                  <i class="${lang.icon}"></i>
+                </div>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-teal-950/80 text-teal-300 border border-teal-800">
+                  Interactive
+                </span>
+              </div>
+              <h4 class="text-xl font-bold text-white group-hover:text-cyan-300 transition">${lang.name}</h4>
+              <p class="text-xs font-mono text-teal-400 mt-0.5 mb-2.5">${lang.badge}</p>
+              <p class="text-xs text-teal-100/75 leading-relaxed line-clamp-3">${lang.tagline}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-teal-800/50 flex items-center justify-between text-xs font-mono text-cyan-300">
+              <span>Buka Lab & Materi</span>
+              <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 8th Card: Proyek Fullstack Mini
+      cardsHtml += `
+        <div onclick="switchTab('fullstack')" class="rounded-2xl p-5 cursor-pointer group bg-gradient-to-br from-teal-900/70 via-[#082622] to-sky-950/80 border border-cyan-400/50 hover:border-cyan-300 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between shadow-lg shadow-cyan-500/10">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center text-xl text-slate-950 font-bold">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">
+                Fullstack Lab
+              </span>
+            </div>
+            <h4 class="text-xl font-bold text-white group-hover:text-cyan-200 transition">Proyek Web Simpel</h4>
+            <p class="text-xs font-mono text-emerald-300 mt-0.5 mb-2.5">HTML + CSS + JS + Python</p>
+            <p class="text-xs text-teal-100/85 leading-relaxed">Tutorial step-by-step merakit aplikasi web lengkap dari tampilan hingga simulasi server Python.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-cyan-500/30 flex items-center justify-between text-xs font-mono text-emerald-300 font-semibold">
+            <span>Mulai Tutorial</span>
+            <i class="fa-solid fa-rocket group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = cardsHtml;
+    }
+
+    function toggleMobileNav() {
+      const nav = document.getElementById('main-nav');
+      nav.classList.toggle('hidden');
+    }
+
+    function switchTab(tabKey) {
+      currentTab = tabKey;
+      renderNavigation();
+
+      // Hide mobile nav after selection on small screens
+      if (window.innerWidth < 768) {
+        document.getElementById('main-nav').classList.add('hidden');
+      }
+
+      const viewHome = document.getElementById('view-home');
+      const viewLang = document.getElementById('view-language');
+      const viewFs = document.getElementById('view-fullstack');
+
+      viewHome.classList.add('hidden');
+      viewLang.classList.add('hidden');
+      viewFs.classList.add('hidden');
+
+      if (tabKey === 'home') {
+        viewHome.classList.remove('hidden');
+      } else if (tabKey === 'fullstack') {
+        viewFs.classList.remove('hidden');
+        initFullstackStudio();
+      } else if (LANGUAGES[tabKey]) {
+        viewLang.classList.remove('hidden');
+        loadLanguageModule(tabKey);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 5. LANGUAGE MODULE LOADER ====================
+    function loadLanguageModule(langKey) {
+      currentLangKey = langKey;
+      const lang = LANGUAGES[langKey];
+
+      // Header info
+      document.getElementById('lang-icon-box').innerHTML = `<i class="${lang.icon}"></i>`;
+      document.getElementById('lang-title').textContent = lang.name;
+      document.getElementById('lang-badge').textContent = lang.badge;
+      document.getElementById('lang-tagline').textContent = lang.tagline;
+      document.getElementById('editor-filename').textContent = lang.filename;
+      document.getElementById('lang-pro-tip').innerHTML = `<strong class="text-cyan-300">Tips Interaktif:</strong> ${lang.proTip}`;
+
+      // Intro & Syntax
+      document.getElementById('lang-intro-content').innerHTML = lang.intro;
+      document.getElementById('lang-syntax-list').innerHTML = lang.syntaxTips.map(t => `<li>${t}</li>`).join('');
+
+      // Editor Preset
+      document.getElementById('preset-selector').value = '0';
+      document.getElementById('code-editor').value = lang.presets[0];
+
+      // Configure Output Panel Type
+      const termBox = document.getElementById('terminal-output-box');
+      const webBox = document.getElementById('web-preview-box');
+      const sqlBox = document.getElementById('sql-output-box');
+      const outLabel = document.getElementById('output-header-label');
+
+      termBox.classList.add('hidden');
+      webBox.classList.add('hidden');
+      sqlBox.classList.add('hidden');
+
+      if (langKey === 'html' || langKey === 'css') {
+        webBox.classList.remove('hidden');
+        outLabel.textContent = 'LIVE BROWSER RENDER';
+        runCurrentCode();
+      } else if (langKey === 'sql') {
+        sqlBox.classList.remove('hidden');
+        outLabel.textContent = 'SQL DATABASE RESULT TABLE';
+        runCurrentCode();
+      } else {
+        termBox.classList.remove('hidden');
+        outLabel.textContent = `${lang.name.toUpperCase()} CONSOLE OUTPUT`;
+        termBox.textContent = `Siap menjalankan kode ${lang.name}. Klik tombol "RUN CODE" di atas!`;
+      }
+
+      // Render Mini Quiz
+      renderLanguageQuiz(langKey);
+    }
+
+    function loadPresetSnippet() {
+      const idx = parseInt(document.getElementById('preset-selector').value, 10);
+      const lang = LANGUAGES[currentLangKey];
+      document.getElementById('code-editor').value = lang.presets[idx] || lang.presets[0];
+      showToast(`Memuat contoh kode #${idx + 1}`, 'info');
+    }
+
+    function resetEditorCode() {
+      loadPresetSnippet();
+      showToast('Kode dikembalikan ke template awal.', 'info');
+    }
+
+    function clearOutput() {
+      document.getElementById('terminal-output-box').textContent = '';
+      document.getElementById('sql-output-box').innerHTML = '';
+    }
+
+    function renderLanguageQuiz(langKey) {
+      const quiz = LANGUAGES[langKey].quiz;
+      const isDone = completedQuizzes.has(langKey);
+      const statusBadge = document.getElementById('quiz-status-badge');
+      const feedback = document.getElementById('quiz-feedback');
+
+      statusBadge.textContent = isDone ? 'TERSELESAIKAN ✓' : 'BELUM SELESAI';
+      statusBadge.className = isDone
+        ? 'text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-500'
+        : 'text-[11px] font-mono px-2 py-0.5 rounded bg-teal-950 text-teal-300 border border-teal-700';
+
+      document.getElementById('quiz-question').textContent = quiz.question;
+      feedback.classList.add('hidden');
+
+      const optionsDiv = document.getElementById('quiz-options');
+      optionsDiv.innerHTML = quiz.options.map((opt, index) => `
+        <button onclick="checkQuizAnswer('${langKey}', ${index})"
+          class="w-full text-left px-3.5 py-2.5 rounded-xl bg-[#04110e] hover:bg-teal-900/50 border border-teal-800/80 hover:border-cyan-400 text-xs font-mono text-teal-100 transition flex items-center gap-2.5">
+          <span class="w-5 h-5 rounded-md bg-teal-950 border border-teal-700 flex items-center justify-center text-[11px] text-cyan-300 shrink-0">${String.fromCharCode(65 + index)}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `).join('');
+    }
+
+    function checkQuizAnswer(langKey, selectedIndex) {
+      const quiz = LANGUAGES[langKey].quiz;
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+
+      if (selectedIndex === quiz.correctIndex) {
+        feedback.className = 'text-xs p-3 rounded-xl font-medium bg-emerald-950/90 border border-emerald-500 text-emerald-200';
+        feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-400"></i>${quiz.explanation}`;
+        if (!completedQuizzes.has(langKey)) {
+          completedQuizzes.add(langKey);
+          addXP(50);
+          showToast('Jawaban Benar! +50 XP Hacker ditambahkan!', 'success');
+          renderLanguageQuiz(langKey);
+          // Re-show feedback after re-render
+          const fb = document.getElementById('quiz-feedback');
+          fb.classList.remove('hidden');
+          fb.className = 'text-xs p-3 rounded-xl font-medium bg-emerald-950/90 border border-emerald-500 text-emerald-200';
+          fb.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5 text-emerald-400"></i>${quiz.explanation}`;
+        }
+      } else {
+        feedback.className = 'text-xs p-3 rounded-xl font-medium bg-rose-950/90 border border-rose-500 text-rose-200';
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5 text-rose-400"></i>Kurang tepat! Coba baca kembali materi pengenalan di atas dan pilih jawaban lain.`;
+      }
+    }
+
+    // ==================== 6. MULTI-LANGUAGE CODE EXECUTION ENGINES ====================
+    function runCurrentCode() {
+      const code = document.getElementById('code-editor').value;
+      const lang = currentLangKey;
+
+      try {
+        if (lang === 'html' || lang === 'css') {
+          const iframe = document.getElementById('live-preview-iframe');
+          iframe.srcdoc = code;
+          showToast('Render HTML/CSS diperbarui!', 'success');
+        } else if (lang === 'javascript') {
+          runJavaScriptSandbox(code);
+        } else if (lang === 'python') {
+          runPythonSimulator(code);
+        } else if (lang === 'cpp' || lang === 'c') {
+          runCCppSimulator(code, lang);
+        } else if (lang === 'sql') {
+          runSqlSimulator(code);
+        }
+      } catch (err) {
+        document.getElementById('terminal-output-box').textContent = `[Runtime Error]: ${err.message}`;
+      }
+    }
+
+    // 6A. JavaScript Live Runner
+    function runJavaScriptSandbox(code) {
+      const logs = [];
+      const customConsole = {
+        log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')),
+        error: (...args) => logs.push('[ERROR] ' + args.join(' ')),
+        warn: (...args) => logs.push('[WARN] ' + args.join(' '))
+      };
+
+      const term = document.getElementById('terminal-output-box');
+      try {
+        const fn = new Function('console', code);
+        fn(customConsole);
+        term.textContent = logs.length > 0 ? logs.join('\n') : '(Program selesai dijalankan tanpa output console.log)';
+        showToast('JavaScript berhasil dieksekusi!', 'success');
+      } catch (e) {
+        term.textContent = `Syntax / Reference Error:\n${e.message}`;
+        showToast('Terdapat error pada kode JS', 'error');
+      }
+    }
+
+    // 6B. Client-Side Python Simulator (Supports variables, f-strings, math, lists, range, for, if/else, def)
+    function runPythonSimulator(code) {
+      const term = document.getElementById('terminal-output-box');
+      const output = [];
+      const lines = code.split('\n');
+      const vars = {};
+      const funcs = {};
+
+      function evalPyExpr(expr, localVars) {
+        expr = expr.trim();
+        // Handle f-strings: f"Hello {name}"
+        if ((expr.startsWith('f"') && expr.endsWith('"')) || (expr.startsWith("f'") && expr.endsWith("'"))) {
+          const inner = expr.slice(2, -1);
+          return inner.replace(/\{([^}]+)\}/g, (_, codeInside) => {
+            return evalPyExpr(codeInside, localVars);
+          });
+        }
+        // Standard strings
+        if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) {
+          return expr.slice(1, -1);
+        }
+        // List literal
+        if (expr.startsWith('[') && expr.endsWith(']')) {
+          const items = expr.slice(1, -1).split(',').map(s => s.trim()).filter(Boolean);
+          return items.map(i => evalPyExpr(i, localVars));
+        }
+        // Replace Python ** with JS ** and evaluate arithmetic/variables
+        let jsExpr = expr.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false').replace(/\band\b/g, '&&').replace(/\bor\b/g, '||');
+        const keys = Object.keys(localVars);
+        const vals = Object.values(localVars);
+        try {
+          const fn = new Function(...keys, `return (${jsExpr});`);
+          return fn(...vals);
+        } catch (e) {
+          return expr;
+        }
+      }
+
+      function splitPrintArgs(argStr) {
+        const args = [];
+        let current = '';
+        let inQuote = null;
+        let depth = 0;
+        for (let i = 0; i < argStr.length; i++) {
+          const ch = argStr[i];
+          if ((ch === '"' || ch === "'") && argStr[i - 1] !== '\\') {
+            inQuote = inQuote === ch ? null : (inQuote || ch);
+          }
+          if (!inQuote) {
+            if (ch === '(' || ch === '[') depth++;
+            if (ch === ')' || ch === ']') depth--;
+            if (ch === ',' && depth === 0) {
+              args.push(current.trim());
+              current = '';
+              continue;
+            }
+          }
+          current += ch;
+        }
+        if (current.trim()) args.push(current.trim());
+        return args;
+      }
+
+      function executeBlock(blockLines, scope) {
+        let i = 0;
+        while (i < blockLines.length) {
+          const raw = blockLines[i];
+          const trimmed = raw.trim();
+          if (!trimmed || trimmed.startsWith('#')) { i++; continue; }
+
+          const indent = raw.search(/\S/);
+
+          // Function definition: def name(param):
+          const defMatch = trimmed.match(/^def\s+([a-zA-Z_]\w*)\(([^)]*)\):$/);
+          if (defMatch) {
+            const fnName = defMatch[1];
+            const param = defMatch[2].trim();
+            const body = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].trim() === '' || blockLines[i].search(/\S/) > indent)) {
+              body.push(blockLines[i]);
+              i++;
+            }
+            funcs[fnName] = { param, body };
+            continue;
+          }
+
+          // For loop: for x in iterable:
+          const forMatch = trimmed.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+(.+):$/);
+          if (forMatch) {
+            const iterVar = forMatch[1];
+            const iterExpr = forMatch[2].trim();
+            const body = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].trim() === '' || blockLines[i].search(/\S/) > indent)) {
+              body.push(blockLines[i]);
+              i++;
+            }
+
+            let iterable = [];
+            const rangeMatch = iterExpr.match(/^range\(([^)]+)\)$/);
+            if (rangeMatch) {
+              const rArgs = rangeMatch[1].split(',').map(x => Number(evalPyExpr(x, scope)));
+              const start = rArgs.length > 1 ? rArgs[0] : 0;
+              const end = rArgs.length > 1 ? rArgs[1] : rArgs[0];
+              for (let k = start; k < end; k++) iterable.push(k);
+            } else {
+              const val = evalPyExpr(iterExpr, scope);
+              if (Array.isArray(val)) iterable = val;
+            }
+
+            for (const item of iterable) {
+              scope[iterVar] = item;
+              executeBlock(body, scope);
+            }
+            continue;
+          }
+
+          // If / Else block
+          const ifMatch = trimmed.match(/^if\s+(.+):$/);
+          if (ifMatch) {
+            const cond = evalPyExpr(ifMatch[1], scope);
+            const ifBody = [];
+            const elseBody = [];
+            i++;
+            while (i < blockLines.length && (blockLines[i].trim() === '' || blockLines[i].search(/\S/) > indent)) {
+              ifBody.push(blockLines[i]);
+              i++;
+            }
+            if (i < blockLines.length && blockLines[i].trim() === 'else:' && blockLines[i].search(/\S/) === indent) {
+              i++;
+              while (i < blockLines.length && (blockLines[i].trim() === '' || blockLines[i].search(/\S/) > indent)) {
+                elseBody.push(blockLines[i]);
+                i++;
+              }
+            }
+            if (cond) {
+              executeBlock(ifBody, scope);
+            } else if (elseBody.length > 0) {
+              executeBlock(elseBody, scope);
+            }
+            continue;
+          }
+
+          // Return statement inside function
+          if (trimmed.startsWith('return ')) {
+            scope.__return__ = evalPyExpr(trimmed.slice(7), scope);
+            return;
+          }
+
+          // Print statement
+          const printMatch = trimmed.match(/^print\((.*)\)$/);
+          if (printMatch) {
+            const parts = splitPrintArgs(printMatch[1]);
+            const evaluated = parts.map(p => {
+              const res = evalPyExpr(p, scope);
+              return Array.isArray(res) ? JSON.stringify(res) : res;
+            });
+            output.push(evaluated.join(' '));
+            i++;
+            continue;
+          }
+
+          // Variable Assignment (including custom function call)
+          const assignMatch = trimmed.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          if (assignMatch) {
+            const varName = assignMatch[1];
+            const rhs = assignMatch[2].trim();
+            const callMatch = rhs.match(/^([a-zA-Z_]\w*)\(([^)]*)\)$/);
+            if (callMatch && funcs[callMatch[1]]) {
+              const fnObj = funcs[callMatch[1]];
+              const argVal = evalPyExpr(callMatch[2], scope);
+              const fnScope = { ...scope };
+              if (fnObj.param) fnScope[fnObj.param] = argVal;
+              executeBlock(fnObj.body, fnScope);
+              scope[varName] = fnScope.__return__;
+            } else {
+              scope[varName] = evalPyExpr(rhs, scope);
+            }
+            i++;
+            continue;
+          }
+
+          i++;
+        }
+      }
+
+      try {
+        executeBlock(lines, vars);
+        term.textContent = output.length > 0
+          ? `>>> python3 main.py\n${output.join('\n')}`
+          : '>>> python3 main.py\n(Selesai tanpa output)';
+        showToast('Kode Python berhasil dijalankan!', 'success');
+      } catch (err) {
+        term.textContent = `Python Error: ${err.message}`;
+      }
+    }
+
+    // 6C. Client-Side C & C++ Simulator
+    function runCCppSimulator(code, lang) {
+      const term = document.getElementById('terminal-output-box');
+      const output = [];
+      const vars = {};
+
+      function evalCExpr(expr, scope) {
+        expr = expr.trim();
+        if (expr.startsWith('"') && expr.endsWith('"')) return expr.slice(1, -1);
+        const keys = Object.keys(scope);
+        const vals = Object.values(scope);
+        try {
+          const fn = new Function(...keys, `return (${expr});`);
+          return fn(...vals);
+        } catch (e) {
+          return expr;
+        }
+      }
+
+      // Extract inside of main()
+      const mainMatch = code.match(/int\s+main\s*\([^)]*\)\s*\{([\s\S]*)\}/);
+      const bodyText = mainMatch ? mainMatch[1] : code;
+
+      // Simple tokenizer/line processor supporting loops and conditionals
+      const lines = bodyText.split('\n');
+
+      function runLines(lineArr, scope) {
+        let i = 0;
+        while (i < lineArr.length) {
+          let line = lineArr[i].trim();
+          if (!line || line.startsWith('//') || line.startsWith('#') || line.startsWith('using ') || line.startsWith('return ')) {
+            i++;
+            continue;
+          }
+
+          // For loop: for (int i = 1; i <= 5; i++) {
+          const forMatch = line.match(/^for\s*\(\s*(?:int\s+)?([a-zA-Z_]\w*)\s*=\s*([^;]+);\s*([^;]+);\s*([^)]+)\)\s*\{?$/);
+          if (forMatch) {
+            const vName = forMatch[1];
+            const initVal = Number(evalCExpr(forMatch[2], scope));
+            const condStr = forMatch[3];
+            const stepStr = forMatch[4].trim();
+
+            const block = [];
+            i++;
+            let braceDepth = 1;
+            while (i < lineArr.length && braceDepth > 0) {
+              const l = lineArr[i].trim();
+              if (l.includes('{')) braceDepth++;
+              if (l.includes('}')) braceDepth--;
+              if (braceDepth > 0) block.push(lineArr[i]);
+              i++;
+            }
+
+            scope[vName] = initVal;
+            let safety = 0;
+            while (evalCExpr(condStr, scope) && safety < 100) {
+              runLines(block, scope);
+              if (stepStr.endsWith('++')) scope[vName]++;
+              else if (stepStr.endsWith('--')) scope[vName]--;
+              safety++;
+            }
+            continue;
+          }
+
+          // If / Else
+          const ifMatch = line.match(/^if\s*\((.+)\)\s*\{?$/);
+          if (ifMatch) {
+            const cond = evalCExpr(ifMatch[1], scope);
+            const ifBlock = [];
+            const elseBlock = [];
+            i++;
+            let depth = 1;
+            while (i < lineArr.length && depth > 0) {
+              const l = lineArr[i].trim();
+              if (l.includes('{')) depth++;
+              if (l.includes('}')) {
+                depth--;
+                if (depth === 0 && l.includes('else')) {
+                  // "} else {" on same line
+                  i++;
+                  let eDepth = 1;
+                  while (i < lineArr.length && eDepth > 0) {
+                    const el = lineArr[i].trim();
+                    if (el.includes('{')) eDepth++;
+                    if (el.includes('}')) eDepth--;
+                    if (eDepth > 0) elseBlock.push(lineArr[i]);
+                    i++;
+                  }
+                  break;
+                }
+              }
+              if (depth > 0) ifBlock.push(lineArr[i]);
+              i++;
+            }
+
+            if (cond) runLines(ifBlock, scope);
+            else if (elseBlock.length > 0) runLines(elseBlock, scope);
+            continue;
+          }
+
+          // Remove trailing semicolon
+          line = line.replace(/;$/, '');
+
+          // Variable declaration: int x = 10; string s = "abc";
+          const declMatch = line.match(/^(?:int|float|double|string|std::string|char)\s+([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          if (declMatch) {
+            scope[declMatch[1]] = evalCExpr(declMatch[2], scope);
+            i++;
+            continue;
+          }
+
+          // Variable reassignment: total = total + i;
+          const assignMatch = line.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          if (assignMatch && !line.startsWith('cout') && !line.startsWith('std::cout')) {
+            scope[assignMatch[1]] = evalCExpr(assignMatch[2], scope);
+            i++;
+            continue;
+          }
+
+          // C++ cout << ...
+          if (line.startsWith('cout') || line.startsWith('std::cout')) {
+            const parts = line.replace(/^(std::)?cout\s*<<\s*/, '').split('<<').map(p => p.trim());
+            let lineOut = '';
+            for (const p of parts) {
+              if (p === 'endl' || p === 'std::endl') {
+                continue;
+              }
+              lineOut += evalCExpr(p, scope);
+            }
+            output.push(lineOut);
+            i++;
+            continue;
+          }
+
+          // C printf("...", args...)
+          const printfMatch = line.match(/^printf\((.+)\)$/);
+          if (printfMatch) {
+            const rawArgs = printfMatch[1];
+            const firstQuoteEnd = rawArgs.indexOf('"', 1);
+            let fmt = rawArgs.slice(1, firstQuoteEnd).replace(/\\n/g, '');
+            const rest = rawArgs.slice(firstQuoteEnd + 1).trim();
+            if (rest.startsWith(',')) {
+              const vals = rest.slice(1).split(',').map(v => evalCExpr(v.trim(), scope));
+              let vIdx = 0;
+              fmt = fmt.replace(/%[dfsc]/g, () => vals[vIdx++] ?? '');
+            }
+            output.push(fmt);
+            i++;
+            continue;
+          }
+
+          i++;
+        }
+      }
+
+      runLines(lines, vars);
+      const compilerCmd = lang === 'cpp' ? 'g++ main.cpp -o app && ./app' : 'gcc program.c -o app && ./app';
+      term.textContent = `$ ${compilerCmd}\n${output.join('\n') || '(Program selesai)'}`;
+      showToast(`Kompilasi & Eksekusi ${lang.toUpperCase()} sukses!`, 'success');
+    }
+
+    // 6D. Client-Side SQL Engine (SELECT, WHERE, ORDER BY, INSERT INTO)
+    function runSqlSimulator(code) {
+      const sqlBox = document.getElementById('sql-output-box');
+      const statements = code
+        .split(';')
+        .map(s => s.replace(/--.*$/gm, '').trim())
+        .filter(Boolean);
+
+      let lastResultHtml = '';
+
+      for (const stmt of statements) {
+        // INSERT INTO table (cols) VALUES (vals)
+        const insertMatch = stmt.match(/^INSERT\s+INTO\s+(\w+)\s*\(([^)]+)\)\s*VALUES\s*\(([^)]+)\)$/i);
+        if (insertMatch) {
+          const tableName = insertMatch[1].toLowerCase();
+          const cols = insertMatch[2].split(',').map(c => c.trim());
+          const vals = insertMatch[3].split(',').map(v => {
+            v = v.trim();
+            if ((v.startsWith("'") && v.endsWith("'")) || (v.startsWith('"') && v.endsWith('"'))) {
+              return v.slice(1, -1);
+            }
+            return isNaN(Number(v)) ? v : Number(v);
+          });
+
+          if (sqlDatabase[tableName]) {
+            const newRow = {};
+            cols.forEach((col, idx) => { newRow[col] = vals[idx]; });
+            sqlDatabase[tableName].push(newRow);
+            lastResultHtml = `<div class="text-xs font-mono text-emerald-400 mb-2">✓ 1 baris berhasil ditambahkan ke tabel <b>${tableName}</b>.</div>`;
+          } else {
+            lastResultHtml = `<div class="text-xs font-mono text-rose-400">Error: Tabel '${tableName}' tidak ditemukan.</div>`;
+          }
+          continue;
+        }
+
+        // SELECT cols FROM table [WHERE cond] [ORDER BY col ASC|DESC]
+        const selectMatch = stmt.match(/^SELECT\s+(.+?)\s+FROM\s+(\w+)(?:\s+WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?)?$/i);
+        if (selectMatch) {
+          const colsPart = selectMatch[1].trim();
+          const tableName = selectMatch[2].toLowerCase();
+          const whereClause = selectMatch[3];
+          const orderCol = selectMatch[4];
+          const orderDir = (selectMatch[5] || 'ASC').toUpperCase();
+
+          if (!sqlDatabase[tableName]) {
+            lastResultHtml = `<div class="text-xs font-mono text-rose-400">Error: Tabel '${tableName}' tidak ditemukan. Tersedia: students, courses.</div>`;
+            continue;
+          }
+
+          let rows = [...sqlDatabase[tableName]];
+
+          // Apply WHERE filter
+          if (whereClause) {
+            const wMatch = whereClause.match(/^(\w+)\s*(=|>|<|>=|<=|!=)\s*(.+)$/);
+            if (wMatch) {
+              const col = wMatch[1];
+              const op = wMatch[2];
+              let target = wMatch[3].trim();
+              if ((target.startsWith("'") && target.endsWith("'")) || (target.startsWith('"') && target.endsWith('"'))) {
+                target = target.slice(1, -1);
+              } else if (!isNaN(Number(target))) {
+                target = Number(target);
+              }
+
+              rows = rows.filter(r => {
+                const val = r[col];
+                if (op === '=') return val == target;
+                if (op === '!=') return val != target;
+                if (op === '>') return val > target;
+                if (op === '<') return val < target;
+                if (op === '>=') return val >= target;
+                if (op === '<=') return val <= target;
+                return true;
+              });
+            }
+          }
+
+          // Apply ORDER BY
+          if (orderCol) {
+            rows.sort((a, b) => {
+              if (a[orderCol] < b[orderCol]) return orderDir === 'ASC' ? -1 : 1;
+              if (a[orderCol] > b[orderCol]) return orderDir === 'ASC' ? 1 : -1;
+              return 0;
+            });
+          }
+
+          const selectedCols = colsPart === '*'
+            ? (rows.length > 0 ? Object.keys(rows[0]) : Object.keys(sqlDatabase[tableName][0] || {}))
+            : colsPart.split(',').map(c => c.trim());
+
+          // Build HTML Table
+          const thead = selectedCols.map(c => `<th class="px-3 py-2 text-left text-xs font-mono text-cyan-300 border-b border-teal-700 bg-teal-950/90">${escapeHtml(c)}</th>`).join('');
+          const tbody = rows.length > 0
+            ? rows.map(row => `
+                <tr class="border-b border-teal-900/50 hover:bg-teal-900/30">
+                  ${selectedCols.map(c => `<td class="px-3 py-2 text-xs font-mono text-teal-100">${escapeHtml(String(row[c] ?? 'NULL'))}</td>`).join('')}
+                </tr>
+              `).join('')
+            : `<tr><td colspan="${selectedCols.length}" class="px-3 py-4 text-center text-xs font-mono text-teal-400">Tidak ada baris yang cocok dengan query.</td></tr>`;
+
+          lastResultHtml += `
+            <div class="text-[11px] font-mono text-emerald-400 mb-2">Query OK (${rows.length} baris ditemukan)</div>
+            <table class="w-full border-collapse rounded-lg overflow-hidden border border-teal-800">
+              <thead><tr>${thead}</tr></thead>
+              <tbody>${tbody}</tbody>
+            </table>
+          `;
+        } else {
+          lastResultHtml = `<div class="text-xs font-mono text-amber-300">Sintaks SQL didukung: SELECT ... FROM ..., WHERE, ORDER BY, dan INSERT INTO.</div>`;
+        }
+      }
+
+      sqlBox.innerHTML = lastResultHtml;
+      showToast('Query SQL berhasil dieksekusi!', 'success');
+    }
+
+    // ==================== 7. FULLSTACK MINI PROJECT STUDIO ====================
+    const fullstackFiles = {
+      html: {
+        desc: 'index.html — Kerangka tampilan antarmuka aplikasi Cyber Password Generator.',
+        code: `<div class="app-box">
+  <h2>🔐 Cyber Key Generator</h2>
+  <p class="sub">Frontend HTML + Backend Python API</p>
+  
+  <div class="control">
+    <label>Panjang Sandi: <span id="len-val">14</span> karakter</label>
+    <input type="range" id="length" min="8" max="24" value="14" oninput="document.getElementById('len-val').innerText=this.value">
+  </div>
+
+  <button id="gen-btn" onclick="requestPythonBackend()">⚡ Generate via Python</button>
+
+  <div class="result-area">
+    <code id="password-output">Klik tombol di atas...</code>
+    <span id="strength-badge" class="badge">READY</span>
+  </div>
+</div>`
+      },
+      css: {
+        desc: 'style.css — Memberi tema gelap, teal, dan gradasi biru muda pada komponen HTML.',
+        code: `body {
+  background: #030b08;
+  color: #e2f1ec;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.app-box {
+  background: linear-gradient(145deg, #071d18, #0b2c28);
+  border: 1px solid #14b8a6;
+  border-radius: 16px;
+  padding: 20px;
+  width: 88%;
+  max-width: 340px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+h2 { margin: 0 0 4px; font-size: 18px; color: #38bdf8; }
+.sub { margin: 0 0 14px; font-size: 12px; color: #99f6e4; }
+.control { margin-bottom: 14px; font-size: 13px; }
+input[type="range"] { width: 100%; accent-color: #38bdf8; margin-top: 6px; }
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #0d9488, #0284c7);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { opacity: 0.92; }
+.result-area {
+  margin-top: 14px;
+  background: #020907;
+  border: 1px dashed #38bdf8;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+code { color: #34d399; font-size: 13px; font-weight: bold; }
+.badge {
+  background: #134e4a;
+  color: #38bdf8;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 99px;
+}`
+      },
+      js: {
+        desc: 'app.js — Menangkap event klik di browser dan memanggil fungsi backend Python.',
+        code: `// Mengirim parameter dari Frontend ke Simulasi Python Backend
+function requestPythonBackend() {
+  const length = parseInt(document.getElementById('length').value, 10);
+  
+  // Memanggil endpoint simulasi Python di parent window
+  const response = window.parent.simulatePythonPasswordApi(length);
+  
+  // Memperbarui tampilan HTML secara dinamis tanpa reload
+  document.getElementById('password-output').innerText = response.password;
+  document.getElementById('strength-badge').innerText = response.strength;
+}`
+      },
+      py: {
+        desc: 'server.py — Kode logika Backend Python (Flask API) yang memproses pembuatan sandi.',
+        code: `# Simulasi Backend Python (Flask / FastAPI)
+import random
+import string
+
+def generate_password_api(length=14):
+    chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*"
+    password = "".join(random.choice(chars) for _ in range(length))
+    strength = "SANGAT KUAT" if length >= 12 else "SEDANG"
+    return {"password": password, "strength": strength}`
+      }
+    };
+
+    let activeFsTab = 'html';
+
+    function initFullstackStudio() {
+      switchFsTab(activeFsTab);
+      runFullstackApp();
+    }
+
+    function switchFsTab(tab) {
+      activeFsTab = tab;
+      ['html', 'css', 'js', 'py'].forEach(t => {
+        const btn = document.getElementById(`fs-tab-${t}`);
+        if (t === tab) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-teal-600/40 text-white border border-cyan-400';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-teal-950/70 text-teal-300 border border-teal-800 hover:border-teal-600';
+        }
+      });
+
+      document.getElementById('fs-file-desc').textContent = fullstackFiles[tab].desc;
+      document.getElementById('fs-code-editor').value = fullstackFiles[tab].code;
+    }
+
+    function saveCurrentFsCode() {
+      fullstackFiles[activeFsTab].code = document.getElementById('fs-code-editor').value;
+    }
+
+    // Simulated Python Backend Handler called by the Preview Iframe
+    window.simulatePythonPasswordApi = function(length) {
+      const pyCode = fullstackFiles.py.code;
+      // Extract custom charset if user modified it in server.py
+      const charsetMatch = pyCode.match(/chars\s*=\s*["']([^"']+)["']/);
+      const charset = charsetMatch ? charsetMatch[1] : 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+
+      let password = '';
+      for (let i = 0; i < length; i++) {
+        password += charset.charAt(Math.floor(Math.random() * charset.length));
+      }
+      const strength = length >= 12 ? 'SANGAT KUAT' : 'SEDANG';
+
+      const logBox = document.getElementById('fs-server-log');
+      const timestamp = new Date().toLocaleTimeString('id-ID');
+      logBox.textContent += `\n[${timestamp}] POST /api/generate (len=${length}) -> 200 OK {"strength": "${strength}"}`;
+      logBox.scrollTop = logBox.scrollHeight;
+
+      return { password, strength };
+    };
+
+    function runFullstackApp() {
+      saveCurrentFsCode();
+      const combinedDoc = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <style>${fullstackFiles.css.code}</style>
+        </head>
+        <body>
+          ${fullstackFiles.html.code}
+          <script>${fullstackFiles.js.code}<\/script>
+        </body>
+        </html>
+      `;
+      document.getElementById('fs-preview-iframe').srcdoc = combinedDoc;
+      showToast('Aplikasi Fullstack Mini berhasil di-deploy ke preview!', 'success');
+    }
+
+    // Utility: Escape HTML
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== 8. INITIALIZATION ON WINDOW LOAD ====================
+    window.onload = function () {
+      renderNavigation();
+      renderHomeCards();
+    };
+  </script>
+</body>
+</html>
+```
