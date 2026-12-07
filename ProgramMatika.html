@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program matika — Modul & Latihan Interaktif Matematika Kelas X</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            pinkbrand: {
+              50: '#FFF5F9',
+              100: '#FFE4EF',
+              200: '#FFC7DF',
+              300: '#FF9EC6',
+              400: '#FF6B9D',
+              500: '#F43F85',
+              600: '#DB276D',
+              700: '#B81D58',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFF9FB;
+      color: #1E293B;
+      scroll-behavior: smooth;
+    }
+    .math-expr {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 1.06em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.88em;
+      line-height: 1.1;
+      margin: 0 3px;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 1px 4px;
+    }
+    .frac-den {
+      padding: 1px 4px 0 4px;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-shadow {
+      box-shadow: 0 10px 28px -6px rgba(255, 107, 157, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+    }
+    .btn-pink {
+      background: linear-gradient(135deg, #FF6B9D 0%, #F43F85 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-pink:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(244, 63, 133, 0.45);
+    }
+    .btn-pink:active {
+      transform: translateY(0);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFC7DF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF6B9D;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .card-shadow { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pinkbrand-200 selection:text-pinkbrand-700">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 glass-header border-b border-pinkbrand-200/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pinkbrand-400 to-pinkbrand-600 flex items-center justify-center text-white shadow-md shadow-pinkbrand-300/40 shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25M9 7h.01M15 17h.01" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-pinkbrand-600 via-pinkbrand-500 to-rose-500 bg-clip-text text-transparent">
+                Program matika
+              </h1>
+              <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pinkbrand-100 text-pinkbrand-600 border border-pinkbrand-200">
+                Kelas X
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Modul Belajar & Latihan Interaktif Kurikulum Merdeka</p>
+          </div>
+        </div>
+
+        <!-- Score Badge & Reset Button -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="flex items-center gap-2.5 bg-pinkbrand-50 border border-pinkbrand-200 px-3.5 py-1.5 rounded-2xl">
+            <div class="w-8 h-8 rounded-xl bg-white flex items-center justify-center text-pinkbrand-500 shadow-sm">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-[11px] font-semibold text-pinkbrand-600 leading-none">Poin Belajar</div>
+              <div class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight">
+                <span id="headerScore">0</span> <span class="text-xs font-semibold text-slate-400">/ 100</span>
+              </div>
+            </div>
+            <div class="hidden md:block pl-2 ml-1 border-l border-pinkbrand-200">
+              <div class="text-[11px] font-semibold text-slate-500 leading-none">Progres</div>
+              <div class="text-xs font-bold text-pinkbrand-600 leading-tight mt-0.5"><span id="headerProgress">0</span>/35 Soal</div>
+            </div>
+          </div>
+
+          <button onclick="openResetModal()" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold transition shadow-sm" title="Reset semua poin dan jawaban">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span class="hidden sm:inline">Reset Semua</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex gap-2 mt-3 overflow-x-auto pb-1">
+        <button id="tab-materi" onclick="switchMainTab('materi')" class="main-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-pinkbrand-500 text-white shadow-sm">
+          <span>📚</span> 1. Modul Materi Lengkap
+        </button>
+        <button id="tab-latihan" onclick="switchMainTab('latihan')" class="main-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-white text-slate-600 hover:bg-pinkbrand-50 border border-pinkbrand-100">
+          <span>✍️</span> 2. Latihan Interaktif (35 Soal)
+        </button>
+        <button id="tab-rekap" onclick="switchMainTab('rekap')" class="main-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-white text-slate-600 hover:bg-pinkbrand-50 border border-pinkbrand-100">
+          <span>🏆</span> 3. Rekap & Pembahasan
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: MODUL MATERI LENGKAP ==================== -->
+    <section id="view-materi" class="space-y-8 animate-pop">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-pinkbrand-500 via-pinkbrand-400 to-rose-400 p-6 sm:p-8 text-white card-shadow relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold tracking-wide uppercase mb-3">
+            Kisi-Kisi PSAS Matematika Umum • TA 2026/2027
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+            Belajar Matematika Jadi Cerah, Mudah, dan Terstruktur!
+          </h2>
+          <p class="text-pink-50 text-sm sm:text-base leading-relaxed mb-5">
+            Pelajari rangkuman materi lengkap 3 Bab utama lengkap dengan diagram visual interaktif sebelum menguji kemampuanmu di 35 soal latihan berpoin.
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="#bab1" class="px-4 py-2 rounded-xl bg-white text-pinkbrand-600 font-bold text-xs sm:text-sm hover:bg-pink-50 transition shadow-sm">Bab 1: Eksponen & Logaritma</a>
+            <a href="#bab2" class="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm transition">Bab 2: Barisan & Deret</a>
+            <a href="#bab3" class="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm transition">Bab 3: Trigonometri</a>
+          </div>
+        </div>
+        <!-- Decorative SVG Circles -->
+        <svg class="hidden md:block absolute right-4 bottom-0 w-56 h-56 text-white/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <circle cx="130" cy="130" r="90" />
+          <circle cx="60" cy="160" r="50" />
+        </svg>
+      </div>
+
+      <!-- BAB 1: EKSPONEN, BENTUK AKAR, DAN LOGARITMA -->
+      <article id="bab1" class="bg-white rounded-3xl p-6 sm:p-8 border border-pinkbrand-100 card-shadow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pinkbrand-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pinkbrand-500">Bab 1 • Materi Pokok</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">Eksponen, Bentuk Akar, dan Logaritma</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-pinkbrand-50 text-pinkbrand-600 text-xs font-bold border border-pinkbrand-200">
+            Indikator Soal 1–10 & Uraian 1–2
+          </span>
+        </div>
+
+        <!-- 1.1 Eksponen -->
+        <div class="space-y-3">
+          <h4 class="text-lg font-bold text-pinkbrand-600 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-pinkbrand-100 text-pinkbrand-600 inline-flex items-center justify-center text-sm font-extrabold">1.1</span>
+            Bilangan Berpangkat (Eksponen)
+          </h4>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Jika <span class="math-expr font-semibold text-slate-800">a</span> adalah bilangan real dan <span class="math-expr font-semibold text-slate-800">n</span> bilangan bulat positif, maka <span class="math-expr font-semibold text-pinkbrand-600">a<sup>n</sup> = a × a × a × … × a</span> (sebanyak <span class="math-expr">n</span> faktor), dengan <span class="math-expr">a</span> disebut <strong>basis</strong> (bilangan pokok) dan <span class="math-expr">n</span> disebut <strong>eksponen</strong> (pangkat).
+          </p>
+
+          <div class="overflow-x-auto rounded-2xl border border-pinkbrand-100">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-pinkbrand-500 text-white">
+                  <th class="p-3 font-bold">Nama Sifat</th>
+                  <th class="p-3 font-bold">Rumus Umum (<span class="math-expr">a, b ≠ 0</span>)</th>
+                  <th class="p-3 font-bold">Contoh Penerapan</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pinkbrand-100">
+                <tr class="hover:bg-pinkbrand-50/50">
+                  <td class="p-3 font-semibold text-slate-700">Perkalian Basis Sama</td>
+                  <td class="p-3 math-expr font-bold text-pinkbrand-600">a<sup>m</sup> × a<sup>n</sup> = a<sup>m + n</sup></td>
+                  <td class="p-3 math-expr">2<sup>3</sup> × 2<sup>4</sup> = 2<sup>3+4</sup> = 2<sup>7</sup> = 128</td>
+                </tr>
+                <tr class="bg-pinkbrand-50/30 hover:bg-pinkbrand-50/50">
+                  <td class="p-3 font-semibold text-slate-700">Pembagian Basis Sama</td>
+                  <td class="p-3 math-expr font-bold text-pinkbrand-600">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup></td>
+                  <td class="p-3 math-expr">5<sup>6</sup> ÷ 5<sup>2</sup> = 5<sup>6−2</sup> = 5<sup>4</sup> = 625</td>
+                </tr>
+                <tr class="hover:bg-pinkbrand-50/50">
+                  <td class="p-3 font-semibold text-slate-700">Pangkat dari Pangkat</td>
+                  <td class="p-3 math-expr font-bold text-pinkbrand-600">(a<sup>m</sup>)<sup>n</sup> = a<sup>m × n</sup></td>
+                  <td class="p-3 math-expr">(3<sup>2</sup>)<sup>3</sup> = 3<sup>2×3</sup> = 3<sup>6</sup> = 729</td>
+                </tr>
+                <tr class="bg-pinkbrand-50/30 hover:bg-pinkbrand-50/50">
+                  <td class="p-3 font-semibold text-slate-700">Pangkat Perkalian & Pembagian</td>
+                  <td class="p-3 math-expr font-bold text-pinkbrand-600">(a × b)<sup>n</sup> = a<sup>n</sup>b<sup>n</sup> &nbsp;|&nbsp; (a/b)<sup>n</sup> = a<sup>n</sup>/b<sup>n</sup></td>
+                  <td class="p-3 math-expr">(2x)<sup>3</sup> = 2<sup>3</sup>x<sup>3</sup> = 8x<sup>3</sup></td>
+                </tr>
+                <tr class="hover:bg-pinkbrand-50/50">
+                  <td class="p-3 font-semibold text-slate-700">Pangkat Nol & Negatif</td>
+                  <td class="p-3 math-expr font-bold text-pinkbrand-600">a<sup>0</sup> = 1 &nbsp;|&nbsp; a<sup>−n</sup> = 1 / a<sup>n</sup></td>
+                  <td class="p-3 math-expr">7<sup>0</sup> = 1 &nbsp;|&nbsp; 4<sup>−2</sup> = 1/4<sup>2</sup> = 1/16</td>
+                </tr>
+                <tr class="bg-pinkbrand-50/30 hover:bg-pinkbrand-50/50">
+                  <td class="p-3 font-semibold text-slate-700">Pangkat Pecahan</td>
+                  <td class="p-3 math-expr font-bold text-pinkbrand-600">a<sup>m/n</sup> = <sup>n</sup>√(a<sup>m</sup>)</td>
+                  <td class="p-3 math-expr">8<sup>2/3</sup> = <sup>3</sup>√(8<sup>2</sup>) = <sup>3</sup>√64 = 4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Visual SVG Pertumbuhan Eksponensial -->
+          <div class="grid md:grid-cols-2 gap-4 items-center bg-pinkbrand-50/70 p-4 rounded-2xl border border-pinkbrand-200">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-pinkbrand-500 text-white text-xs font-bold">Aplikasi Kontekstual</span>
+              <h5 class="font-bold text-slate-800">Model Pertumbuhan Eksponensial</h5>
+              <p class="text-sm text-slate-600">
+                Pertumbuhan bakteri yang membelah diri atau tabungan bunga majemuk dimodelkan dengan fungsi:
+              </p>
+              <div class="p-3 bg-white rounded-xl border border-pinkbrand-200 math-expr font-bold text-pinkbrand-600 text-center">
+                P(t) = P<sub>0</sub> × (1 + r)<sup>t</sup> &nbsp;&nbsp;atau&nbsp;&nbsp; P(t) = P<sub>0</sub> × k<sup>t/T</sup>
+              </div>
+              <p class="text-xs text-slate-500">
+                Keterangan: <span class="math-expr">P<sub>0</sub></span> = jumlah awal, <span class="math-expr">r</span> = laju pertumbuhan, <span class="math-expr">k</span> = faktor pelipatan, <span class="math-expr">t</span> = waktu pengamatan, <span class="math-expr">T</span> = periode pelipatan.
+              </p>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-pinkbrand-100">
+              <svg viewBox="0 0 320 155" class="w-full h-auto">
+                <title>Grafik Kurva Pertumbuhan Eksponensial</title>
+                <!-- Grid -->
+                <line x1="40" y1="130" x2="300" y2="130" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="40" y1="15" x2="40" y2="130" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="40" y1="90" x2="300" y2="90" stroke="#fce7f3" stroke-dasharray="4" />
+                <line x1="40" y1="50" x2="300" y2="50" stroke="#fce7f3" stroke-dasharray="4" />
+                <!-- Exponential Curve -->
+                <path d="M 40 120 Q 130 115, 190 85 T 285 20" fill="none" stroke="#F43F85" stroke-width="3" stroke-linecap="round" />
+                <!-- Points -->
+                <circle cx="40" cy="120" r="4" fill="#DB276D" />
+                <circle cx="140" cy="106" r="4" fill="#DB276D" />
+                <circle cx="215" cy="70" r="4" fill="#DB276D" />
+                <circle cx="275" cy="28" r="4" fill="#DB276D" />
+                <!-- Labels -->
+                <text x="48" y="116" font-size="10" fill="#1e293b" font-weight="bold">P₀ (Awal)</text>
+                <text x="195" y="45" font-size="10" fill="#DB276D" font-weight="bold">f(x) = a · bˣ (b &gt; 1)</text>
+                <text x="275" y="144" font-size="10" fill="#64748b" text-anchor="middle">Waktu (t)</text>
+                <text x="15" y="75" font-size="10" fill="#64748b" transform="rotate(-90 15 75)" text-anchor="middle">Jumlah P(t)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 & 1.3 Bentuk Akar & Logaritma -->
+        <div class="grid md:grid-cols-2 gap-6 pt-2">
+          <!-- Bentuk Akar -->
+          <div class="bg-pinkbrand-50/40 rounded-2xl p-5 border border-pinkbrand-100 space-y-3">
+            <h4 class="text-lg font-bold text-pinkbrand-600 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-pinkbrand-100 text-pinkbrand-600 inline-flex items-center justify-center text-sm font-extrabold">1.2</span>
+              Bentuk Akar & Rasionalisasi
+            </h4>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="bg-white p-2.5 rounded-xl border border-pinkbrand-100">
+                <strong>Menyederhanakan:</strong> <span class="math-expr text-pinkbrand-600 font-bold">√(a × b) = √a × √b</span><br />
+                <span class="text-xs text-slate-500">Contoh: <span class="math-expr">√72 = √(36 × 2) = 6√2</span></span>
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-pinkbrand-100">
+                <strong>Tambah & Kurang:</strong> <span class="math-expr text-pinkbrand-600 font-bold">p√a ± q√a = (p ± q)√a</span><br />
+                <span class="text-xs text-slate-500">Syarat: bilangan di dalam akar harus sejenis.</span>
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-pinkbrand-100">
+                <strong>Kali & Bagi:</strong> <span class="math-expr text-pinkbrand-600 font-bold">√a × √b = √(ab)</span> &nbsp;|&nbsp; <span class="math-expr text-pinkbrand-600 font-bold">√a / √b = √(a/b)</span>
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-pinkbrand-100">
+                <strong>Merasionalkan Penyebut:</strong> Kalikan dengan akar sekawan:<br />
+                <span class="math-expr text-xs font-semibold">Sekawan dari (√a + √b) adalah (√a − √b) → hasil kali = a − b</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Logaritma -->
+          <div class="bg-pinkbrand-50/40 rounded-2xl p-5 border border-pinkbrand-100 space-y-3">
+            <h4 class="text-lg font-bold text-pinkbrand-600 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-pinkbrand-100 text-pinkbrand-600 inline-flex items-center justify-center text-sm font-extrabold">1.3</span>
+              Definisi & Sifat Logaritma
+            </h4>
+            <div class="bg-white p-3 rounded-xl border border-pinkbrand-200 text-center">
+              <span class="math-expr font-bold text-base text-pinkbrand-600"><sup>a</sup>log b = c &nbsp;⇔&nbsp; a<sup>c</sup> = b</span>
+              <p class="text-[11px] text-slate-500 mt-0.5">Syarat: <span class="math-expr">a &gt; 0, a ≠ 1</span> (basis) dan <span class="math-expr">b &gt; 0</span> (numerus)</p>
+            </div>
+            <ul class="space-y-1.5 text-sm text-slate-700">
+              <li class="flex justify-between bg-white px-3 py-2 rounded-xl border border-pinkbrand-100">
+                <span>Sifat Identitas</span>
+                <span class="math-expr font-bold text-pinkbrand-600"><sup>a</sup>log a = 1 &nbsp;;&nbsp; <sup>a</sup>log 1 = 0</span>
+              </li>
+              <li class="flex justify-between bg-white px-3 py-2 rounded-xl border border-pinkbrand-100">
+                <span>Perkalian Numerus</span>
+                <span class="math-expr font-bold text-pinkbrand-600"><sup>a</sup>log (b·c) = <sup>a</sup>log b + <sup>a</sup>log c</span>
+              </li>
+              <li class="flex justify-between bg-white px-3 py-2 rounded-xl border border-pinkbrand-100">
+                <span>Pembagian Numerus</span>
+                <span class="math-expr font-bold text-pinkbrand-600"><sup>a</sup>log (b/c) = <sup>a</sup>log b − <sup>a</sup>log c</span>
+              </li>
+              <li class="flex justify-between bg-white px-3 py-2 rounded-xl border border-pinkbrand-100">
+                <span>Pangkat Numerus</span>
+                <span class="math-expr font-bold text-pinkbrand-600"><sup>a</sup>log (b<sup>n</sup>) = n · <sup>a</sup>log b</span>
+              </li>
+              <li class="flex justify-between bg-white px-3 py-2 rounded-xl border border-pinkbrand-100">
+                <span>Sifat Berantai</span>
+                <span class="math-expr font-bold text-pinkbrand-600"><sup>a</sup>log b · <sup>b</sup>log c = <sup>a</sup>log c</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB 2: BARISAN DAN DERET ARITMATIKA & GEOMETRI -->
+      <article id="bab2" class="bg-white rounded-3xl p-6 sm:p-8 border border-pinkbrand-100 card-shadow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pinkbrand-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pinkbrand-500">Bab 2 • Materi Pokok</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">Barisan dan Deret Aritmatika & Geometri</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-pinkbrand-50 text-pinkbrand-600 text-xs font-bold border border-pinkbrand-200">
+            Indikator Soal 11–20 & Uraian 3–4
+          </span>
+        </div>
+
+        <!-- Visual Comparison SVG -->
+        <div class="bg-pinkbrand-50/50 p-4 rounded-2xl border border-pinkbrand-200">
+          <svg viewBox="0 0 680 155" class="w-full h-auto">
+            <title>Perbandingan Barisan Aritmatika dan Geometri</title>
+            <!-- Left Card: Arithmetic -->
+            <rect x="8" y="8" width="322" height="138" rx="14" fill="#ffffff" stroke="#FFC7DF" stroke-width="1.5" />
+            <text x="169" y="29" font-size="12" font-weight="bold" fill="#DB276D" text-anchor="middle">Barisan Aritmatika (Beda Tetap: +2)</text>
+            
+            <!-- U1 = 2 -->
+            <rect x="42" y="102" width="26" height="14" rx="3" fill="#FF9EC6" stroke="#DB276D" />
+            <rect x="42" y="86" width="26" height="14" rx="3" fill="#FF9EC6" stroke="#DB276D" />
+            <text x="55" y="132" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">U₁ = 2</text>
+
+            <!-- Arrow +2 -->
+            <path d="M 75 95 L 108 95" stroke="#F43F85" stroke-width="2" />
+            <polygon points="108,91 115,95 108,99" fill="#F43F85" />
+            <text x="93" y="88" font-size="10.5" font-weight="bold" fill="#F43F85" text-anchor="middle">+2</text>
+
+            <!-- U2 = 4 -->
+            <rect x="122" y="102" width="26" height="14" rx="3" fill="#FF9EC6" stroke="#DB276D" />
+            <rect x="122" y="86" width="26" height="14" rx="3" fill="#FF9EC6" stroke="#DB276D" />
+            <rect x="122" y="70" width="26" height="14" rx="3" fill="#FF6B9D" stroke="#DB276D" />
+            <rect x="122" y="54" width="26" height="14" rx="3" fill="#FF6B9D" stroke="#DB276D" />
+            <text x="135" y="132" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">U₂ = 4</text>
+
+            <!-- Arrow +2 -->
+            <path d="M 155 82 L 188 82" stroke="#F43F85" stroke-width="2" />
+            <polygon points="188,78 195,82 188,86" fill="#F43F85" />
+            <text x="173" y="75" font-size="10.5" font-weight="bold" fill="#F43F85" text-anchor="middle">+2</text>
+
+            <!-- U3 = 6 -->
+            <rect x="202" y="105" width="26" height="11" rx="2" fill="#FF9EC6" stroke="#DB276D" />
+            <rect x="202" y="92" width="26" height="11" rx="2" fill="#FF9EC6" stroke="#DB276D" />
+            <rect x="202" y="79" width="26" height="11" rx="2" fill="#FF9EC6" stroke="#DB276D" />
+            <rect x="202" y="66" width="26" height="11" rx="2" fill="#FF9EC6" stroke="#DB276D" />
+            <rect x="202" y="53" width="26" height="11" rx="2" fill="#FF6B9D" stroke="#DB276D" />
+            <rect x="202" y="40" width="26" height="11" rx="2" fill="#FF6B9D" stroke="#DB276D" />
+            <text x="215" y="132" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">U₃ = 6</text>
+
+            <!-- Formula Badge -->
+            <rect x="245" y="52" width="72" height="58" rx="10" fill="#FFF5F9" stroke="#FF9EC6" stroke-dasharray="3,2" />
+            <text x="281" y="76" font-size="10.5" font-weight="bold" fill="#DB276D" text-anchor="middle">Uₙ =</text>
+            <text x="281" y="93" font-size="10.5" font-weight="bold" fill="#DB276D" text-anchor="middle">a + (n-1)b</text>
+
+            <!-- Right Card: Geometric -->
+            <rect x="350" y="8" width="322" height="138" rx="14" fill="#ffffff" stroke="#FFC7DF" stroke-width="1.5" />
+            <text x="511" y="29" font-size="12" font-weight="bold" fill="#DB276D" text-anchor="middle">Barisan Geometri (Rasio Tetap: ×2)</text>
+
+            <!-- U1 = 1 -->
+            <circle cx="392" cy="82" r="9" fill="#FF6B9D" stroke="#B81D58" stroke-width="1.5" />
+            <text x="392" y="132" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">U₁ = 1</text>
+
+            <!-- Arrow x2 -->
+            <path d="M 410 82 L 442 82" stroke="#F43F85" stroke-width="2" />
+            <polygon points="442,78 449,82 442,86" fill="#F43F85" />
+            <text x="428" y="75" font-size="10.5" font-weight="bold" fill="#F43F85" text-anchor="middle">×2</text>
+
+            <!-- U2 = 2 -->
+            <circle cx="468" cy="70" r="9" fill="#FF6B9D" stroke="#B81D58" stroke-width="1.5" />
+            <circle cx="468" cy="94" r="9" fill="#FF9EC6" stroke="#B81D58" stroke-width="1.5" />
+            <text x="468" y="132" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">U₂ = 2</text>
+
+            <!-- Arrow x2 -->
+            <path d="M 486 82 L 518 82" stroke="#F43F85" stroke-width="2" />
+            <polygon points="518,78 525,82 518,86" fill="#F43F85" />
+            <text x="504" y="75" font-size="10.5" font-weight="bold" fill="#F43F85" text-anchor="middle">×2</text>
+
+            <!-- U3 = 4 -->
+            <circle cx="542" cy="70" r="8" fill="#FF6B9D" stroke="#B81D58" stroke-width="1.5" />
+            <circle cx="562" cy="70" r="8" fill="#FF6B9D" stroke="#B81D58" stroke-width="1.5" />
+            <circle cx="542" cy="94" r="8" fill="#FF9EC6" stroke="#B81D58" stroke-width="1.5" />
+            <circle cx="562" cy="94" r="8" fill="#FF9EC6" stroke="#B81D58" stroke-width="1.5" />
+            <text x="552" y="132" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">U₃ = 4</text>
+
+            <!-- Formula Badge -->
+            <rect x="588" y="52" width="72" height="58" rx="10" fill="#FFF5F9" stroke="#FF9EC6" stroke-dasharray="3,2" />
+            <text x="624" y="76" font-size="10.5" font-weight="bold" fill="#DB276D" text-anchor="middle">Uₙ =</text>
+            <text x="624" y="93" font-size="10.5" font-weight="bold" fill="#DB276D" text-anchor="middle">a · rⁿ⁻¹</text>
+          </svg>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-pinkbrand-100">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-pinkbrand-500 text-white">
+                <th class="p-3 font-bold w-1/4">Aspek</th>
+                <th class="p-3 font-bold w-3/8">Barisan & Deret Aritmatika</th>
+                <th class="p-3 font-bold w-3/8">Barisan & Deret Geometri</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-pinkbrand-100">
+              <tr>
+                <td class="p-3 font-bold text-slate-700">Ciri Utama</td>
+                <td class="p-3">Selisih dua suku berurutan tetap (<strong>beda / <span class="math-expr">b</span></strong>)<br><span class="math-expr font-bold text-pinkbrand-600">b = U<sub>n</sub> − U<sub>n−1</sub></span></td>
+                <td class="p-3">Perbandingan dua suku berurutan tetap (<strong>rasio / <span class="math-expr">r</span></strong>)<br><span class="math-expr font-bold text-pinkbrand-600">r = U<sub>n</sub> / U<sub>n−1</sub></span></td>
+              </tr>
+              <tr class="bg-pinkbrand-50/30">
+                <td class="p-3 font-bold text-slate-700">Rumus Suku ke-<span class="math-expr">n</span></td>
+                <td class="p-3"><span class="math-expr font-bold text-pinkbrand-600">U<sub>n</sub> = a + (n − 1)b</span><br><span class="text-xs text-slate-500">dengan <span class="math-expr">a = U<sub>1</sub></span> (suku pertama)</span></td>
+                <td class="p-3"><span class="math-expr font-bold text-pinkbrand-600">U<sub>n</sub> = a × r<sup>n−1</sup></span><br><span class="text-xs text-slate-500">dengan <span class="math-expr">a = U<sub>1</sub></span> (suku pertama)</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-700">Jumlah <span class="math-expr">n</span> Suku Pertama (<span class="math-expr">S<sub>n</sub></span>)</td>
+                <td class="p-3">
+                  <span class="math-expr font-bold text-pinkbrand-600">S<sub>n</sub> = (n/2) × (a + U<sub>n</sub>)</span><br>
+                  atau <span class="math-expr font-bold text-pinkbrand-600">S<sub>n</sub> = (n/2) × [2a + (n − 1)b]</span>
+                </td>
+                <td class="p-3">
+                  Untuk <span class="math-expr">r &gt; 1</span>: <span class="math-expr font-bold text-pinkbrand-600">S<sub>n</sub> = a(r<sup>n</sup> − 1) / (r − 1)</span><br>
+                  Untuk <span class="math-expr">r &lt; 1</span>: <span class="math-expr font-bold text-pinkbrand-600">S<sub>n</sub> = a(1 − r<sup>n</sup>) / (1 − r)</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- BAB 3: PERBANDINGAN TRIGONOMETRI -->
+      <article id="bab3" class="bg-white rounded-3xl p-6 sm:p-8 border border-pinkbrand-100 card-shadow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pinkbrand-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pinkbrand-500">Bab 3 • Materi Pokok</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">Perbandingan Trigonometri pada Segitiga Siku-Siku</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-pinkbrand-50 text-pinkbrand-600 text-xs font-bold border border-pinkbrand-200">
+            Indikator Soal 21–30 & Uraian 5
+          </span>
+        </div>
+
+        <!-- Interactive Triangle Explorer -->
+        <div class="grid md:grid-cols-2 gap-6 items-center bg-pinkbrand-50/50 p-5 rounded-2xl border border-pinkbrand-200">
+          <div class="bg-white p-4 rounded-2xl border border-pinkbrand-100">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-pinkbrand-600">Diagram Segitiga Siku-Siku ABC</span>
+              <div class="flex gap-1">
+                <button onclick="highlightTrigSide('all')" class="px-2 py-0.5 text-[11px] font-bold rounded bg-pinkbrand-100 text-pinkbrand-700 hover:bg-pinkbrand-200">Semua</button>
+                <button onclick="highlightTrigSide('sin')" class="px-2 py-0.5 text-[11px] font-bold rounded bg-rose-100 text-rose-700 hover:bg-rose-200">Sin θ</button>
+                <button onclick="highlightTrigSide('cos')" class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-100 text-amber-700 hover:bg-amber-200">Cos θ</button>
+                <button onclick="highlightTrigSide('tan')" class="px-2 py-0.5 text-[11px] font-bold rounded bg-emerald-100 text-emerald-700 hover:bg-emerald-200">Tan θ</button>
+              </div>
+            </div>
+            <svg id="trigExplorerSvg" viewBox="0 0 340 185" class="w-full h-auto">
+              <title>Segitiga Siku-Siku Interaktif</title>
+              <!-- Triangle Fill -->
+              <polygon points="55,150 255,150 255,35" fill="#FFF5F9" />
+              <!-- Right Angle -->
+              <polyline points="238,150 238,133 255,133" fill="none" stroke="#94a3b8" stroke-width="2" />
+              <!-- Angle Arc -->
+              <path d="M 98 150 A 43 43 0 0 0 92 128" fill="none" stroke="#F43F85" stroke-width="2.5" />
+              <text x="106" y="142" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#DB276D">θ</text>
+
+              <!-- Sides -->
+              <line id="side-sa" x1="55" y1="150" x2="255" y2="150" stroke="#334155" stroke-width="3.5" stroke-linecap="round" />
+              <line id="side-de" x1="255" y1="150" x2="255" y2="35" stroke="#F43F85" stroke-width="3.5" stroke-linecap="round" />
+              <line id="side-mi" x1="55" y1="150" x2="255" y2="35" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Vertex Labels -->
+              <text x="40" y="156" font-size="13" font-weight="bold" fill="#0f172a">A</text>
+              <text x="262" y="156" font-size="13" font-weight="bold" fill="#0f172a">B</text>
+              <text x="262" y="34" font-size="13" font-weight="bold" fill="#0f172a">C</text>
+
+              <!-- Side Labels -->
+              <text x="155" y="170" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">Sisi Samping (sa)</text>
+              <text x="298" y="95" font-size="11.5" font-weight="bold" fill="#F43F85" text-anchor="middle">Sisi Depan (de)</text>
+              <text x="142" y="78" font-size="11.5" font-weight="bold" fill="#0284c7" text-anchor="middle" transform="rotate(-30 142 78)">Sisi Miring (mi)</text>
+            </svg>
+            <p id="trigExplorerCaption" class="text-xs text-center text-slate-600 font-medium mt-1">
+              Klik tombol <strong>Sin θ, Cos θ,</strong> atau <strong>Tan θ</strong> di atas untuk menyorot pasangan sisinya!
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-lg font-bold text-pinkbrand-600">3 Perbandingan Utama Trigonometri</h4>
+            <div class="grid gap-2.5">
+              <div class="bg-white p-3.5 rounded-2xl border border-pinkbrand-200 flex items-center justify-between">
+                <div>
+                  <span class="font-extrabold text-pinkbrand-600 text-base math-expr">sin θ = <span class="frac"><span class="frac-num">de</span><span class="frac-den">mi</span></span></span>
+                  <p class="text-xs text-slate-500">Jembatan keledai: <strong>Sindemi</strong> (Sinus = Depan / Miring)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-pinkbrand-50 text-pinkbrand-600 text-xs font-bold">BC / AC</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-pinkbrand-200 flex items-center justify-between">
+                <div>
+                  <span class="font-extrabold text-pinkbrand-600 text-base math-expr">cos θ = <span class="frac"><span class="frac-num">sa</span><span class="frac-den">mi</span></span></span>
+                  <p class="text-xs text-slate-500">Jembatan keledai: <strong>Kosami</strong> (Cosinus = Samping / Miring)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-pinkbrand-50 text-pinkbrand-600 text-xs font-bold">AB / AC</span>
+              </div>
+              <div class="bg-white p-3.5 rounded-2xl border border-pinkbrand-200 flex items-center justify-between">
+                <div>
+                  <span class="font-extrabold text-pinkbrand-600 text-base math-expr">tan θ = <span class="frac"><span class="frac-num">de</span><span class="frac-den">sa</span></span></span>
+                  <p class="text-xs text-slate-500">Jembatan keledai: <strong>Tandesa</strong> (Tangen = Depan / Samping)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-pinkbrand-50 text-pinkbrand-600 text-xs font-bold">BC / AB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Sudut Istimewa -->
+        <div class="space-y-3">
+          <h4 class="text-lg font-bold text-pinkbrand-600">Tabel Nilai Perbandingan Trigonometri Sudut Istimewa</h4>
+          <div class="overflow-x-auto rounded-2xl border border-pinkbrand-100">
+            <table class="w-full text-center border-collapse text-sm">
+              <thead>
+                <tr class="bg-pinkbrand-500 text-white">
+                  <th class="p-3 text-left font-bold">Perbandingan</th>
+                  <th class="p-3 font-bold">0°</th>
+                  <th class="p-3 font-bold">30°</th>
+                  <th class="p-3 font-bold">45°</th>
+                  <th class="p-3 font-bold">60°</th>
+                  <th class="p-3 font-bold">90°</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-pinkbrand-100 font-semibold">
+                <tr>
+                  <td class="p-3 text-left font-extrabold text-pinkbrand-600 math-expr">sin θ</td>
+                  <td class="p-3 math-expr">0</td>
+                  <td class="p-3 math-expr">1/2</td>
+                  <td class="p-3 math-expr">(1/2)√2</td>
+                  <td class="p-3 math-expr">(1/2)√3</td>
+                  <td class="p-3 math-expr">1</td>
+                </tr>
+                <tr class="bg-pinkbrand-50/30">
+                  <td class="p-3 text-left font-extrabold text-pinkbrand-600 math-expr">cos θ</td>
+                  <td class="p-3 math-expr">1</td>
+                  <td class="p-3 math-expr">(1/2)√3</td>
+                  <td class="p-3 math-expr">(1/2)√2</td>
+                  <td class="p-3 math-expr">1/2</td>
+                  <td class="p-3 math-expr">0</td>
+                </tr>
+                <tr>
+                  <td class="p-3 text-left font-extrabold text-pinkbrand-600 math-expr">tan θ</td>
+                  <td class="p-3 math-expr">0</td>
+                  <td class="p-3 math-expr">(1/3)√3</td>
+                  <td class="p-3 math-expr">1</td>
+                  <td class="p-3 math-expr">√3</td>
+                  <td class="p-3 text-xs text-rose-500 font-bold">Tak Terdefinisi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sudut Elevasi dan Depresi SVG -->
+        <div class="bg-pinkbrand-50/50 p-4 rounded-2xl border border-pinkbrand-200 grid md:grid-cols-2 gap-4 items-center">
+          <div class="bg-white p-3 rounded-xl border border-pinkbrand-100">
+            <svg viewBox="0 0 340 155" class="w-full h-auto">
+              <title>Ilustrasi Sudut Elevasi dan Sudut Depresi</title>
+              <!-- Tower / Cliff -->
+              <rect x="260" y="25" width="35" height="115" fill="#FFE4EF" stroke="#F43F85" stroke-width="1.5" />
+              <line x1="20" y1="140" x2="320" y2="140" stroke="#64748b" stroke-width="2" />
+              <!-- Observer at bottom left -->
+              <circle cx="55" cy="122" r="5" fill="#DB276D" />
+              <line x1="55" y1="127" x2="55" y2="140" stroke="#DB276D" stroke-width="2" />
+              <!-- Horizontal eye line bottom -->
+              <line x1="55" y1="122" x2="260" y2="122" stroke="#94a3b8" stroke-dasharray="4" />
+              <!-- Line of sight to top -->
+              <line x1="55" y1="122" x2="260" y2="28" stroke="#F43F85" stroke-width="2" />
+              <!-- Elevation arc -->
+              <path d="M 95 122 A 40 40 0 0 0 90 106" fill="none" stroke="#F43F85" stroke-width="2" />
+              <text x="102" y="114" font-size="10" font-weight="bold" fill="#DB276D">Sudut Elevasi</text>
+
+              <!-- Horizontal eye line top -->
+              <line x1="120" y1="28" x2="260" y2="28" stroke="#94a3b8" stroke-dasharray="4" />
+              <!-- Depression arc -->
+              <path d="M 220 28 A 40 40 0 0 0 225 44" fill="none" stroke="#0284c7" stroke-width="2" />
+              <text x="135" y="42" font-size="10" font-weight="bold" fill="#0284c7">Sudut Depresi</text>
+            </svg>
+          </div>
+          <div class="space-y-2 text-sm text-slate-600">
+            <h5 class="font-bold text-slate-800 text-base">Sudut Elevasi & Sudut Depresi</h5>
+            <p>
+              <strong class="text-pinkbrand-600">• Sudut Elevasi:</strong> Sudut yang dibentuk oleh garis pandang horizontal ke arah <strong>atas</strong> menuju puncak objek (misal: mengukur tinggi menara atau pohon).
+            </p>
+            <p>
+              <strong class="text-sky-600">• Sudut Depresi:</strong> Sudut yang dibentuk oleh garis pandang horizontal ke arah <strong>bawah</strong> menuju objek di bawahnya (misal: melihat kapal dari atas mercusuar).
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: LATIHAN INTERAKTIF (35 SOAL) ==================== -->
+    <section id="view-latihan" class="hidden space-y-6 animate-pop">
+      <!-- Category Sub-Navigation & Score Guide -->
+      <div class="bg-white rounded-3xl p-5 border border-pinkbrand-100 card-shadow space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Bank Latihan Interaktif (35 Soal)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Setiap soal menggunakan penomoran <span class="font-bold text-pinkbrand-600">"[Angka] Soal"</span> sesuai kisi-kisi PSAS. Total skor maksimal = <strong>100 Poin</strong>.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-pinkbrand-50 text-pinkbrand-600 border border-pinkbrand-200">PG: 2 poin/soal</span>
+            <span class="px-2.5 py-1 rounded-lg bg-pinkbrand-50 text-pinkbrand-600 border border-pinkbrand-200">PG Kompleks: 3 poin/soal</span>
+            <span class="px-2.5 py-1 rounded-lg bg-pinkbrand-50 text-pinkbrand-600 border border-pinkbrand-200">Benar/Salah: 2 poin/soal</span>
+            <span class="px-2.5 py-1 rounded-lg bg-pinkbrand-50 text-pinkbrand-600 border border-pinkbrand-200">Esai: 6 poin/soal</span>
+          </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-pinkbrand-100">
+          <button onclick="filterCategory('all')" id="cat-all" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-pinkbrand-500 text-white transition">
+            Semua Soal (35)
+          </button>
+          <button onclick="filterCategory('pg')" id="cat-pg" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-pinkbrand-50 text-pinkbrand-700 hover:bg-pinkbrand-100 transition">
+            A. Pilihan Ganda (1–10 Soal)
+          </button>
+          <button onclick="filterCategory('mcma')" id="cat-mcma" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-pinkbrand-50 text-pinkbrand-700 hover:bg-pinkbrand-100 transition">
+            B. PG Kompleks (11–20 Soal)
+          </button>
+          <button onclick="filterCategory('tf')" id="cat-tf" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-pinkbrand-50 text-pinkbrand-700 hover:bg-pinkbrand-100 transition">
+            C. Benar / Salah (21–30 Soal)
+          </button>
+          <button onclick="filterCategory('essay')" id="cat-essay" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-pinkbrand-50 text-pinkbrand-700 hover:bg-pinkbrand-100 transition">
+            D. Esai / Uraian (31–35 Soal)
+          </button>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-6"></div>
+
+      <!-- Bottom Call to Action to Recap -->
+      <div class="bg-gradient-to-r from-pinkbrand-500 to-rose-500 rounded-3xl p-6 text-white flex flex-wrap items-center justify-between gap-4 card-shadow">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold">Sudah Selesai Mengerjakan Latihan?</h3>
+          <p class="text-xs sm:text-sm text-pink-100">Lihat ringkasan perolehan poin per kategori dan pembahasan lengkap seluruh 35 soal.</p>
+        </div>
+        <button onclick="switchMainTab('rekap')" class="px-5 py-3 rounded-2xl bg-white text-pinkbrand-600 font-extrabold text-sm hover:bg-pink-50 transition shadow-md">
+          Lihat Rekap & Pembahasan →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: REKAP & PEMBAHASAN ==================== -->
+    <section id="view-rekap" class="hidden space-y-6 animate-pop">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-pinkbrand-100 card-shadow space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-pinkbrand-100 pb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-pinkbrand-500">Laporan Hasil Belajar</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Rekap Poin & Kunci Pembahasan</h2>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-pinkbrand-50 hover:bg-pinkbrand-100 text-pinkbrand-700 border border-pinkbrand-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+              <span>🖨️</span> Cetak Hasil
+            </button>
+            <button onclick="openResetModal()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold transition">
+              Reset Poin
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Summary Cards -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="lg:col-span-2 rounded-2xl bg-gradient-to-br from-pinkbrand-500 to-rose-500 p-5 text-white flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-pink-100">Total Poin Diperoleh</div>
+              <div class="text-4xl sm:text-5xl font-extrabold mt-1"><span id="recapTotalScore">0</span> <span class="text-lg font-semibold text-pink-200">/ 100</span></div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/20">
+              <p id="recapMotivation" class="text-xs sm:text-sm font-semibold text-pink-50">
+                Ayo mulai kerjakan soal latihan untuk mengumpulkan poin belajarmu!
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-pinkbrand-50/70 p-4 border border-pinkbrand-200 flex flex-col justify-between">
+            <div class="text-xs font-bold text-pinkbrand-600">A. Pilihan Ganda</div>
+            <div class="text-2xl font-extrabold text-slate-800 my-1"><span id="recapScorePG">0</span> <span class="text-xs font-normal text-slate-500">/ 20</span></div>
+            <div class="text-[11px] text-slate-500"><span id="recapCountPG">0</span>/10 soal terjawab</div>
+          </div>
+
+          <div class="rounded-2xl bg-pinkbrand-50/70 p-4 border border-pinkbrand-200 flex flex-col justify-between">
+            <div class="text-xs font-bold text-pinkbrand-600">B. PG Kompleks</div>
+            <div class="text-2xl font-extrabold text-slate-800 my-1"><span id="recapScoreMCMA">0</span> <span class="text-xs font-normal text-slate-500">/ 30</span></div>
+            <div class="text-[11px] text-slate-500"><span id="recapCountMCMA">0</span>/10 soal terjawab</div>
+          </div>
+
+          <div class="rounded-2xl bg-pinkbrand-50/70 p-4 border border-pinkbrand-200 flex flex-col justify-between">
+            <div class="text-xs font-bold text-pinkbrand-600">C. Benar/Salah & D. Esai</div>
+            <div class="text-2xl font-extrabold text-slate-800 my-1"><span id="recapScoreTFEssay">0</span> <span class="text-xs font-normal text-slate-500">/ 50</span></div>
+            <div class="text-[11px] text-slate-500"><span id="recapCountTFEssay">0</span>/15 soal terjawab</div>
+          </div>
+        </div>
+
+        <!-- Full Solution List -->
+        <div class="space-y-4 pt-4">
+          <h3 class="text-lg font-extrabold text-slate-800 border-b border-pinkbrand-100 pb-2">
+            Kunci Jawaban & Pembahasan Lengkap (35 Soal)
+          </h3>
+          <div id="recapSolutionsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-pinkbrand-100 py-5 px-4 text-center text-xs text-slate-500 no-print">
+    <p class="font-bold text-pinkbrand-600">Program matika — Modul Pembelajaran & Latihan Interaktif Matematika Kelas X</p>
+    <p class="mt-1">Disusun sesuai Kisi-Kisi PSAS Kurikulum Merdeka • SMA Negeri 1 Sukatani</p>
+  </footer>
+
+  <!-- CUSTOM RESET CONFIRMATION MODAL -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-pinkbrand-200 shadow-2xl animate-pop space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+      </div>
+      <div class="text-center space-y-1.5">
+        <h3 class="text-lg font-extrabold text-slate-800">Reset Semua Jawaban & Poin?</h3>
+        <p class="text-sm text-slate-500">
+          Seluruh jawaban yang telah kamu pilih dan poin yang terkumpul akan dikembalikan ke <strong>0</strong>. Tindakan ini tidak dapat dibatalkan.
+        </p>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Batal
+        </button>
+        <button onclick="confirmResetAll()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition shadow-md shadow-rose-200">
+          Ya, Reset Semua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xl animate-pop">
+    <span id="toastIcon">✨</span>
+    <span id="toastMsg">Pesan notifikasi</span>
+  </div>
+
+  <script>
+    // ==================== DATA 35 SOAL SESUAI KISI-KISI ====================
+    const QUESTIONS = [
+      // BAGIAN A: 10 SOAL PILIHAN GANDA BIASA (2 poin/soal = 20 poin)
+      {
+        id: 1,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Eksponen (Perkalian Basis Sama)',
+        question: 'Bentuk sederhana dari operasi perpangkatan <span class="math-expr font-bold">3<sup>4</sup> × 3<sup>5</sup> × 3<sup>−2</sup></span> adalah …',
+        options: [
+          '<span class="math-expr">3<sup>6</sup></span>',
+          '<span class="math-expr">3<sup>7</sup></span>',
+          '<span class="math-expr">3<sup>9</sup></span>',
+          '<span class="math-expr">3<sup>11</sup></span>',
+          '<span class="math-expr">3<sup>20</sup></span>'
+        ],
+        correct: 1,
+        explanation: 'Gunakan sifat perkalian bilangan berpangkat dengan basis sama (<span class="math-expr">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></span>): <span class="math-expr">3<sup>4 + 5 + (−2)</sup> = 3<sup>7</sup></span>.'
+      },
+      {
+        id: 2,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Eksponen (Pembagian Basis Sama)',
+        question: 'Hasil penyederhanaan dari <span class="math-expr font-bold">(p<sup>8</sup> × q<sup>5</sup>) ÷ (p<sup>3</sup> × q<sup>2</sup>)</span> untuk <span class="math-expr">p, q ≠ 0</span> adalah …',
+        options: [
+          '<span class="math-expr">p<sup>5</sup>q<sup>3</sup></span>',
+          '<span class="math-expr">p<sup>11</sup>q<sup>7</sup></span>',
+          '<span class="math-expr">p<sup>5</sup>q<sup>7</sup></span>',
+          '<span class="math-expr">p<sup>4</sup>q<sup>3</sup></span>',
+          '<span class="math-expr">p<sup>24</sup>q<sup>10</sup></span>'
+        ],
+        correct: 0,
+        explanation: 'Gunakan sifat pembagian basis sama (<span class="math-expr">a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup></span>): <span class="math-expr">p<sup>8−3</sup> × q<sup>5−2</sup> = p<sup>5</sup>q<sup>3</sup></span>.'
+      },
+      {
+        id: 3,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Eksponen (Pangkat dari Pangkat)',
+        question: 'Bentuk sederhana dari <span class="math-expr font-bold">(2a<sup>3</sup>b<sup>2</sup>)<sup>4</sup></span> adalah …',
+        options: [
+          '<span class="math-expr">8a<sup>7</sup>b<sup>6</sup></span>',
+          '<span class="math-expr">8a<sup>12</sup>b<sup>8</sup></span>',
+          '<span class="math-expr">16a<sup>7</sup>b<sup>6</sup></span>',
+          '<span class="math-expr">16a<sup>12</sup>b<sup>8</sup></span>',
+          '<span class="math-expr">2a<sup>12</sup>b<sup>8</sup></span>'
+        ],
+        correct: 3,
+        explanation: 'Setiap faktor di dalam kurung dipangkatkan 4: <span class="math-expr">2<sup>4</sup> × (a<sup>3</sup>)<sup>4</sup> × (b<sup>2</sup>)<sup>4</sup> = 16a<sup>12</sup>b<sup>8</sup></span>.'
+      },
+      {
+        id: 4,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Eksponen (Pangkat Nol & Negatif)',
+        question: 'Nilai dari <span class="math-expr font-bold">5<sup>0</sup> + 2<sup>−3</sup> + 4<sup>−1</sup></span> adalah …',
+        options: [
+          '<span class="math-expr">3/8</span>',
+          '<span class="math-expr">7/8</span>',
+          '<span class="math-expr">11/8</span>',
+          '<span class="math-expr">13/8</span>',
+          '<span class="math-expr">15/8</span>'
+        ],
+        correct: 2,
+        explanation: '<span class="math-expr">5<sup>0</sup> = 1</span>, <span class="math-expr">2<sup>−3</sup> = 1/8</span>, dan <span class="math-expr">4<sup>−1</sup> = 1/4 = 2/8</span>. Jumlahnya: <span class="math-expr">1 + 1/8 + 2/8 = 8/8 + 3/8 = 11/8</span>.'
+      },
+      {
+        id: 5,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Operasi Campuran Eksponen',
+        question: 'Jika <span class="math-expr font-bold">x = 2</span> dan <span class="math-expr font-bold">y = 3</span>, nilai dari <span class="math-expr font-bold"><span class="frac"><span class="frac-num">x<sup>−2</sup>y<sup>3</sup></span><span class="frac-den">x<sup>−4</sup>y<sup>2</sup></span></span></span> adalah …',
+        options: [
+          '<span class="math-expr">6</span>',
+          '<span class="math-expr">12</span>',
+          '<span class="math-expr">18</span>',
+          '<span class="math-expr">24</span>',
+          '<span class="math-expr">36</span>'
+        ],
+        correct: 1,
+        explanation: 'Sederhanakan dulu: <span class="math-expr">x<sup>−2−(−4)</sup> × y<sup>3−2</sup> = x<sup>2</sup>y</span>. Substitusi <span class="math-expr">x=2, y=3</span> menjadi <span class="math-expr">2<sup>2</sup> × 3 = 4 × 3 = 12</span>.'
+      },
+      {
+        id: 6,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Penyederhanaan Bentuk Akar',
+        question: 'Bentuk paling sederhana dari <span class="math-expr font-bold">√108</span> adalah …',
+        options: [
+          '<span class="math-expr">3√6</span>',
+          '<span class="math-expr">4√3</span>',
+          '<span class="math-expr">6√3</span>',
+          '<span class="math-expr">9√2</span>',
+          '<span class="math-expr">12√3</span>'
+        ],
+        correct: 2,
+        explanation: 'Pecah 108 dengan bilangan kuadrat sempurna terbesar: <span class="math-expr">√108 = √(36 × 3) = √36 × √3 = 6√3</span>.'
+      },
+      {
+        id: 7,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Penjumlahan & Pengurangan Akar',
+        question: 'Hasil dari <span class="math-expr font-bold">3√48 + 2√75 − √108</span> adalah …',
+        options: [
+          '<span class="math-expr">14√3</span>',
+          '<span class="math-expr">16√3</span>',
+          '<span class="math-expr">18√3</span>',
+          '<span class="math-expr">20√3</span>',
+          '<span class="math-expr">22√3</span>'
+        ],
+        correct: 1,
+        explanation: '<span class="math-expr">3(4√3) + 2(5√3) − 6√3 = 12√3 + 10√3 − 6√3 = 16√3</span>.'
+      },
+      {
+        id: 8,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Perkalian & Pembagian Bentuk Akar',
+        question: 'Bentuk rasional dari pecahan <span class="math-expr font-bold"><span class="frac"><span class="frac-num">12</span><span class="frac-den">√7 − √3</span></span></span> adalah …',
+        options: [
+          '<span class="math-expr">3(√7 − √3)</span>',
+          '<span class="math-expr">3(√7 + √3)</span>',
+          '<span class="math-expr">4(√7 + √3)</span>',
+          '<span class="math-expr">6(√7 + √3)</span>',
+          '<span class="math-expr">12(√7 + √3)</span>'
+        ],
+        correct: 1,
+        explanation: 'Kalikan dengan sekawan <span class="math-expr">(√7 + √3)</span>: <span class="math-expr">12(√7 + √3) / (7 − 3) = 12(√7 + √3) / 4 = 3(√7 + √3)</span>.'
+      },
+      {
+        id: 9,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Definisi Logaritma',
+        question: 'Jika <span class="math-expr font-bold"><sup>3</sup>log x = 4</span>, maka nilai <span class="math-expr font-bold">x</span> yang memenuhi persamaan tersebut adalah …',
+        options: [
+          '<span class="math-expr">12</span>',
+          '<span class="math-expr">27</span>',
+          '<span class="math-expr">64</span>',
+          '<span class="math-expr">81</span>',
+          '<span class="math-expr">243</span>'
+        ],
+        correct: 3,
+        explanation: 'Berdasarkan definisi <span class="math-expr"><sup>a</sup>log b = c ⇔ a<sup>c</sup> = b</span>, maka <span class="math-expr">x = 3<sup>4</sup> = 81</span>.'
+      },
+      {
+        id: 10,
+        type: 'pg',
+        points: 2,
+        bab: 'Bab 1 • Operasi & Sifat Logaritma',
+        question: 'Nilai dari <span class="math-expr font-bold"><sup>2</sup>log 24 + <sup>2</sup>log 12 − <sup>2</sup>log 9</span> adalah …',
+        options: [
+          '<span class="math-expr">3</span>',
+          '<span class="math-expr">4</span>',
+          '<span class="math-expr">5</span>',
+          '<span class="math-expr">6</span>',
+          '<span class="math-expr">8</span>'
+        ],
+        correct: 2,
+        explanation: 'Gunakan sifat gabung logaritma: <span class="math-expr"><sup>2</sup>log ((24 × 12) / 9) = <sup>2</sup>log (288 / 9) = <sup>2</sup>log 32 = <sup>2</sup>log (2<sup>5</sup>) = 5</span>.'
+      },
+
+      // BAGIAN B: 10 SOAL PILIHAN GANDA KOMPLEKS / MCMA (3 poin/soal = 30 poin)
+      {
+        id: 11,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 2 • Identifikasi & Beda Barisan Aritmatika',
+        question: 'Perhatikan barisan bilangan: <span class="math-expr font-bold">5, 9, 13, 17, 21, …</span>. Pilih semua pernyataan yang <strong>BENAR</strong> mengenai barisan tersebut!',
+        options: [
+          'Barisan tersebut adalah barisan aritmatika karena memiliki selisih (beda) yang tetap.',
+          'Beda antar suku (<span class="math-expr">b</span>) pada barisan tersebut adalah <span class="math-expr">4</span>.',
+          'Suku pertama (<span class="math-expr">a</span>) barisan tersebut adalah <span class="math-expr">4</span>.',
+          'Suku ke-6 dari barisan tersebut adalah <span class="math-expr">25</span>.'
+        ],
+        correct: [0, 1, 3],
+        explanation: 'Selisih antar suku selalu tetap yaitu <span class="math-expr">b = 9 − 5 = 4</span>, dengan suku pertama <span class="math-expr">a = 5</span>. Suku ke-6 adalah <span class="math-expr">21 + 4 = 25</span>.'
+      },
+      {
+        id: 12,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 2 • Suku ke-n Barisan Aritmatika',
+        question: 'Diketahui suku pertama barisan aritmatika adalah <span class="math-expr font-bold">a = 7</span> dan bedanya <span class="math-expr font-bold">b = 3</span>. Manakah nilai suku yang <strong>BENAR</strong>?',
+        options: [
+          'Rumus suku ke-<span class="math-expr">n</span> adalah <span class="math-expr">U<sub>n</sub> = 3n + 4</span>.',
+          'Suku ke-10 (<span class="math-expr">U<sub>10</sub></span>) bernilai <span class="math-expr">34</span>.',
+          'Suku ke-15 (<span class="math-expr">U<sub>15</sub></span>) bernilai <span class="math-expr">52</span>.',
+          'Suku ke-20 (<span class="math-expr">U<sub>20</sub></span>) bernilai <span class="math-expr">64</span>.'
+        ],
+        correct: [0, 1, 3],
+        explanation: '<span class="math-expr">U<sub>n</sub> = 7 + (n − 1)3 = 3n + 4</span>. Maka <span class="math-expr">U<sub>10</sub> = 34</span>, <span class="math-expr">U<sub>15</sub> = 49</span> (bukan 52), dan <span class="math-expr">U<sub>20</sub> = 64</span>.'
+      },
+      {
+        id: 13,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 2 • Menentukan Unsur Barisan Aritmatika',
+        question: 'Suatu barisan aritmatika memiliki suku ke-3 adalah <span class="math-expr font-bold">14</span> dan suku ke-7 adalah <span class="math-expr font-bold">30</span>. Pernyataan manakah yang <strong>BENAR</strong>?',
+        options: [
+          'Beda barisan tersebut adalah <span class="math-expr">b = 4</span>.',
+          'Suku pertama barisan tersebut adalah <span class="math-expr">a = 6</span>.',
+          'Suku ke-10 barisan tersebut adalah <span class="math-expr">42</span>.',
+          'Beda barisan tersebut adalah <span class="math-expr">b = 5</span>.'
+        ],
+        correct: [0, 1, 2],
+        explanation: '<span class="math-expr">b = (30 − 14) / (7 − 3) = 16 / 4 = 4</span>. Dari <span class="math-expr">U<sub>3</sub> = a + 2(4) = 14 ⇒ a = 6</span>. Maka <span class="math-expr">U<sub>10</sub> = 6 + 9(4) = 42</span>.'
+      },
+      {
+        id: 14,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 2 • Jumlah n Suku Pertama Deret Aritmatika',
+        question: 'Diketahui deret aritmatika <span class="math-expr font-bold">4 + 7 + 10 + 13 + …</span>. Pilih semua pernyataan yang <strong>BENAR</strong>!',
+        options: [
+          'Jumlah 5 suku pertama (<span class="math-expr">S<sub>5</sub></span>) adalah <span class="math-expr">50</span>.',
+          'Jumlah 10 suku pertama (<span class="math-expr">S<sub>10</sub></span>) adalah <span class="math-expr">175</span>.',
+          'Suku ke-10 (<span class="math-expr">U<sub>10</sub></span>) adalah <span class="math-expr">31</span>.',
+          'Jumlah 10 suku pertama (<span class="math-expr">S<sub>10</sub></span>) adalah <span class="math-expr">185</span>.'
+        ],
+        correct: [0, 1, 2],
+        explanation: '<span class="math-expr">a = 4, b = 3</span>. <span class="math-expr">S<sub>5</sub> = (5/2)[8 + 4(3)] = 50</span>. <span class="math-expr">U<sub>10</sub> = 4 + 9(3) = 31</span>, sehingga <span class="math-expr">S<sub>10</sub> = (10/2)(4 + 31) = 5 × 35 = 175</span>.'
+      },
+      {
+        id: 15,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 2 • Masalah Kontekstual Deret Aritmatika',
+        question: 'Dalam aula sekolah, baris pertama memuat <span class="math-expr font-bold">15 kursi</span>, dan setiap baris berikutnya selalu bertambah <span class="math-expr font-bold">3 kursi</span> dari baris di depannya. Jika tersedia <span class="math-expr font-bold">10 baris</span> kursi, pernyataan yang <strong>BENAR</strong> adalah …',
+        options: [
+          'Banyak kursi pada baris ke-5 adalah <span class="math-expr">27 kursi</span>.',
+          'Banyak kursi pada baris paling belakang (baris ke-10) adalah <span class="math-expr">42 kursi</span>.',
+          'Total seluruh kursi di dalam aula tersebut adalah <span class="math-expr">285 kursi</span>.',
+          'Total seluruh kursi di dalam aula tersebut adalah <span class="math-expr">300 kursi</span>.'
+        ],
+        correct: [0, 1, 2],
+        explanation: '<span class="math-expr">a = 15, b = 3</span>. <span class="math-expr">U<sub>5</sub> = 15 + 4(3) = 27</span>. <span class="math-expr">U<sub>10</sub> = 15 + 9(3) = 42</span>. Total kursi <span class="math-expr">S<sub>10</sub> = (10/2)(15 + 42) = 5 × 57 = 285</span> kursi.'
+      },
+      {
+        id: 16,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 3 • Nilai Sinus Sudut Istimewa',
+        question: 'Berdasarkan tabel sudut istimewa trigonometri, manakah persamaan nilai <strong>sinus</strong> berikut yang <strong>BENAR</strong>?',
+        options: [
+          '<span class="math-expr">sin 30° = 1/2</span>',
+          '<span class="math-expr">sin 45° = (1/2)√2</span>',
+          '<span class="math-expr">sin 60° = (1/2)√3</span>',
+          '<span class="math-expr">sin 30° + sin 60° = 1</span>'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Nilai sudut istimewa: <span class="math-expr">sin 30° = 1/2</span>, <span class="math-expr">sin 45° = (1/2)√2</span>, dan <span class="math-expr">sin 60° = (1/2)√3</span>. Sedangkan <span class="math-expr">1/2 + (1/2)√3 ≠ 1</span>.'
+      },
+      {
+        id: 17,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 3 • Nilai Cosinus Sudut Istimewa',
+        question: 'Pilih semua pernyataan yang <strong>BENAR</strong> terkait nilai <strong>cosinus</strong> sudut istimewa berikut!',
+        options: [
+          '<span class="math-expr">cos 30° = (1/2)√3</span>',
+          '<span class="math-expr">cos 45° = (1/2)√2</span>',
+          '<span class="math-expr">cos 60° = 1/2</span>',
+          '<span class="math-expr">cos 30° = sin 60°</span>'
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: 'Keempat pernyataan tersebut benar! Sudut 30° dan 60° saling berpenyiku sehingga <span class="math-expr">cos 30° = sin 60° = (1/2)√3</span>.'
+      },
+      {
+        id: 18,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 3 • Nilai Tangen Sudut Istimewa',
+        question: 'Manakah pernyataan yang <strong>BENAR</strong> mengenai nilai <strong>tangen</strong> sudut istimewa?',
+        options: [
+          '<span class="math-expr">tan 30° = (1/3)√3</span>',
+          '<span class="math-expr">tan 45° = 1</span>',
+          '<span class="math-expr">tan 60° = √3</span>',
+          '<span class="math-expr">tan 30° × tan 60° = 1</span>'
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: '<span class="math-expr">tan 30° = (1/3)√3</span>, <span class="math-expr">tan 45° = 1</span>, <span class="math-expr">tan 60° = √3</span>, dan <span class="math-expr">(1/3)√3 × √3 = 3/3 = 1</span>.'
+      },
+      {
+        id: 19,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 3 • Kontekstual Sudut Elevasi',
+        question: 'Seorang siswa berdiri sejauh <span class="math-expr font-bold">10 meter</span> dari pangkal tiang bendera dan melihat puncak tiang dengan sudut elevasi <span class="math-expr font-bold">45°</span> (tinggi mata diabaikan). Pernyataan yang <strong>BENAR</strong> adalah …',
+        options: [
+          'Perbandingan trigonometri yang paling tepat digunakan untuk mencari tinggi tiang adalah <span class="math-expr">tan 45°</span>.',
+          'Jarak siswa ke tiang berperan sebagai sisi samping sudut elevasi.',
+          'Tinggi tiang bendera tersebut adalah <span class="math-expr">10 meter</span>.',
+          'Jarak pandang langsung dari mata siswa ke puncak tiang adalah <span class="math-expr">20 meter</span>.'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Diketahui sisi samping (<span class="math-expr">sa = 10 m</span>) dan dicari sisi depan (tinggi tiang), maka gunakan <span class="math-expr">tan 45° = de / 10 ⇒ de = 10 × 1 = 10 m</span>. Jarak miringnya adalah <span class="math-expr">10√2 m</span>.'
+      },
+      {
+        id: 20,
+        type: 'mcma',
+        points: 3,
+        bab: 'Bab 3 • Pemecahan Masalah Segitiga Siku-Siku',
+        question: 'Sebuah tangga sepanjang <span class="math-expr font-bold">8 meter</span> disandarkan pada dinding tembok dan membentuk sudut <span class="math-expr font-bold">60°</span> terhadap lantai mendatar. Kesimpulan yang <strong>BENAR</strong> adalah …',
+        options: [
+          'Panjang tangga merupakan sisi miring (hipotenusa) segitiga siku-siku.',
+          'Jarak kaki tangga ke dinding adalah <span class="math-expr">8 × cos 60° = 4 meter</span>.',
+          'Tinggi ujung atas tangga dari lantai adalah <span class="math-expr">8 × sin 60° = 4√3 meter</span>.',
+          'Sudut yang terbentuk antara tangga dan dinding vertikal adalah <span class="math-expr">30°</span>.'
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: 'Semua pernyataan benar: sisi miring = 8 m, sisi samping = <span class="math-expr">8(1/2) = 4 m</span>, sisi depan = <span class="math-expr">8(1/2√3) = 4√3 m</span>, dan sudut puncak = <span class="math-expr">90° − 60° = 30°</span>.'
+      },
+
+      // BAGIAN C: 10 SOAL BENAR / SALAH (2 poin/soal = 20 poin)
+      {
+        id: 21,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 2 • Identifikasi Barisan Geometri',
+        question: 'Perhatikan pernyataan berikut:<br><em>"Barisan bilangan <span class="math-expr font-bold">3, 6, 12, 24, 48, …</span> merupakan barisan geometri karena memiliki rasio tetap."</em>',
+        correct: true,
+        explanation: '<strong>BENAR.</strong> Perbandingan dua suku berurutan selalu tetap, yaitu <span class="math-expr">6/3 = 12/6 = 24/12 = 2</span>.'
+      },
+      {
+        id: 22,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 2 • Menentukan Rasio Barisan Geometri',
+        question: 'Perhatikan pernyataan berikut:<br><em>"Rasio (<span class="math-expr font-bold">r</span>) dari barisan geometri <span class="math-expr font-bold">81, 27, 9, 3, …</span> adalah <span class="math-expr font-bold">3</span>."</em>',
+        correct: false,
+        explanation: '<strong>SALAH.</strong> Rasio dihitung dari <span class="math-expr">r = U<sub>2</sub> / U<sub>1</sub> = 27 / 81 = 1/3</span> (barisan geometri turun), bukan 3.'
+      },
+      {
+        id: 23,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 2 • Suku ke-n Barisan Geometri',
+        question: 'Perhatikan pernyataan berikut:<br><em>"Jika suatu barisan geometri memiliki suku pertama <span class="math-expr font-bold">a = 2</span> dan rasio <span class="math-expr font-bold">r = 3</span>, maka suku ke-5 (<span class="math-expr font-bold">U<sub>5</sub></span>) adalah <span class="math-expr font-bold">162</span>."</em>',
+        correct: true,
+        explanation: '<strong>BENAR.</strong> Menggunakan rumus <span class="math-expr">U<sub>n</sub> = a · r<sup>n−1</sup></span>, diperoleh <span class="math-expr">U<sub>5</sub> = 2 × 3<sup>4</sup> = 2 × 81 = 162</span>.'
+      },
+      {
+        id: 24,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 2 • Jumlah n Suku Pertama Deret Geometri',
+        question: 'Perhatikan pernyataan berikut:<br><em>"Jumlah 4 suku pertama dari deret geometri <span class="math-expr font-bold">2 + 6 + 18 + …</span> adalah <span class="math-expr font-bold">80</span>."</em>',
+        correct: true,
+        explanation: '<strong>BENAR.</strong> <span class="math-expr">S<sub>4</sub> = 2(3<sup>4</sup> − 1) / (3 − 1) = 2(80) / 2 = 80</span> (atau <span class="math-expr">2 + 6 + 18 + 54 = 80</span>).'
+      },
+      {
+        id: 25,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 2 • Penerapan Deret Geometri',
+        question: 'Perhatikan pernyataan berikut:<br><em>"Sebuah bola dijatuhkan dari ketinggian 16 meter dan memantul kembali dengan rasio setengah (1/2) dari tinggi sebelumnya. Pada pantulan ke-3, bola mencapai ketinggian 4 meter."</em>',
+        correct: false,
+        explanation: '<strong>SALAH.</strong> Pantulan ke-1 = 8 m, pantulan ke-2 = 4 m, dan pantulan ke-3 = <span class="math-expr">16 × (1/2)<sup>3</sup> = 2 meter</span>.'
+      },
+      {
+        id: 26,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 3 • Identifikasi Sisi Segitiga Siku-Siku',
+        svg: `
+          <svg viewBox="0 0 320 115" class="w-full max-w-xs mx-auto my-2 bg-pinkbrand-50/50 rounded-xl border border-pinkbrand-100 p-2">
+            <polygon points="60,92 220,92 220,22" fill="#ffffff" stroke="#F43F85" stroke-width="2" />
+            <polyline points="208,92 208,80 220,80" fill="none" stroke="#F43F85" stroke-width="1.5" />
+            <path d="M 92 92 A 32 32 0 0 0 88 79" fill="none" stroke="#0284c7" stroke-width="2" />
+            <text x="100" y="87" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#0284c7">α</text>
+            <text x="48" y="96" font-size="11" font-weight="bold" fill="#0f172a">A</text>
+            <text x="225" y="96" font-size="11" font-weight="bold" fill="#0f172a">B</text>
+            <text x="225" y="24" font-size="11" font-weight="bold" fill="#0f172a">C</text>
+            <text x="140" y="106" font-size="10.5" font-weight="bold" fill="#334155" text-anchor="middle">AB = 8 cm</text>
+            <text x="255" y="60" font-size="10.5" font-weight="bold" fill="#334155" text-anchor="middle">BC = 6 cm</text>
+          </svg>
+        `,
+        question: 'Perhatikan gambar segitiga siku-siku ABC di atas! Terhadap sudut lancip <span class="math-expr font-bold">α</span> (di titik A), pernyataan berikut:<br><em>"Sisi depan sudut α adalah ruas garis <span class="math-expr font-bold">BC</span>, sisi sampingnya adalah <span class="math-expr font-bold">AB</span>, dan sisi miringnya adalah <span class="math-expr font-bold">AC</span> sepanjang <span class="math-expr font-bold">10 cm</span>."</em>',
+        correct: true,
+        explanation: '<strong>BENAR.</strong> Sisi di hadapan sudut A adalah <span class="math-expr">BC</span>, sisi di samping sudut A adalah <span class="math-expr">AB</span>, dan panjang <span class="math-expr">AC = √(8<sup>2</sup> + 6<sup>2</sup>) = √100 = 10 cm</span>.'
+      },
+      {
+        id: 27,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 3 • Menentukan Nilai Sinus Sudut',
+        question: 'Berdasarkan segitiga siku-siku ABC pada soal nomor 26 (<span class="math-expr font-bold">AB = 8 cm, BC = 6 cm, AC = 10 cm</span>), perhatikan pernyataan berikut:<br><em>"Nilai perbandingan <span class="math-expr font-bold">sin α</span> adalah <span class="math-expr font-bold">4/5</span>."</em>',
+        correct: false,
+        explanation: '<strong>SALAH.</strong> Rumus <span class="math-expr">sin α = de / mi = BC / AC = 6 / 10 = 3/5</span> (bukan 4/5).'
+      },
+      {
+        id: 28,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 3 • Menentukan Nilai Cosinus Sudut',
+        question: 'Berdasarkan segitiga siku-siku ABC pada soal nomor 26 (<span class="math-expr font-bold">AB = 8 cm, BC = 6 cm, AC = 10 cm</span>), perhatikan pernyataan berikut:<br><em>"Nilai perbandingan <span class="math-expr font-bold">cos α</span> adalah <span class="math-expr font-bold">4/5</span>."</em>',
+        correct: true,
+        explanation: '<strong>BENAR.</strong> Rumus <span class="math-expr">cos α = sa / mi = AB / AC = 8 / 10 = 4/5</span>.'
+      },
+      {
+        id: 29,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 3 • Menentukan Nilai Tangen Sudut',
+        question: 'Berdasarkan segitiga siku-siku ABC pada soal nomor 26 (<span class="math-expr font-bold">AB = 8 cm, BC = 6 cm, AC = 10 cm</span>), perhatikan pernyataan berikut:<br><em>"Nilai perbandingan <span class="math-expr font-bold">tan α</span> adalah <span class="math-expr font-bold">3/4</span>."</em>',
+        correct: true,
+        explanation: '<strong>BENAR.</strong> Rumus <span class="math-expr">tan α = de / sa = BC / AB = 6 / 8 = 3/4</span>.'
+      },
+      {
+        id: 30,
+        type: 'tf',
+        points: 2,
+        bab: 'Bab 3 • Perbandingan Trigonometri Sudut Berpenyiku',
+        question: 'Pada segitiga siku-siku PQR dengan siku-siku di Q, panjang <span class="math-expr font-bold">PQ = 5 cm</span> dan <span class="math-expr font-bold">QR = 12 cm</span>. Perhatikan pernyataan berikut:<br><em>"Nilai <span class="math-expr font-bold">sin P = 12/13</span> dan <span class="math-expr font-bold">tan R = 5/12</span>."</em>',
+        correct: true,
+        explanation: '<strong>BENAR.</strong> Hipotenusa <span class="math-expr">PR = √(5<sup>2</sup> + 12<sup>2</sup>) = 13 cm</span>. Terhadap sudut P: <span class="math-expr">sin P = QR/PR = 12/13</span>. Terhadap sudut R: <span class="math-expr">tan R = PQ/QR = 5/12</span>.'
+      },
+
+      // BAGIAN D: 5 SOAL ESAI / URAIAN (6 poin/soal = 30 poin)
+      {
+        id: 31,
+        type: 'essay',
+        points: 6,
+        bab: 'Bab 1 • Uraian 1: Operasi Campuran Eksponen, Akar & Logaritma',
+        question: 'Sederhanakan dan hitunglah nilai akhir dari operasi campuran berikut dengan menuliskan langkah-langkahnya secara jelas:<br><div class="mt-2 p-3 rounded-xl bg-pinkbrand-50/70 border border-pinkbrand-200 math-expr font-bold text-center text-pinkbrand-700"><span class="frac"><span class="frac-num">27<sup>2/3</sup> × 16<sup>3/4</sup></span><span class="frac-den">6<sup>2</sup></span></span> + √75 − √12 + <sup>3</sup>log 81</div>',
+        placeholder: 'Tuliskan langkah perhitunganmu di sini (misal: 27^(2/3) = 9, dst.)...',
+        explanation: `
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Sederhanakan eksponen pecahan: <span class="math-expr">27<sup>2/3</sup> = (3<sup>3</sup>)<sup>2/3</sup> = 3<sup>2</sup> = 9</span> dan <span class="math-expr">16<sup>3/4</sup> = (2<sup>4</sup>)<sup>3/4</sup> = 2<sup>3</sup> = 8</span>.</li>
+            <li>Hitung bagian pecahan: <span class="math-expr">(9 × 8) / 6<sup>2</sup> = 72 / 36 = 2</span>.</li>
+            <li>Sederhanakan bentuk akar: <span class="math-expr">√75 − √12 = √(25×3) − √(4×3) = 5√3 − 2√3 = 3√3</span>.</li>
+            <li>Hitung logaritma: <span class="math-expr"><sup>3</sup>log 81 = <sup>3</sup>log (3<sup>4</sup>) = 4</span>.</li>
+            <li>Jumlahkan seluruh bagian: <span class="math-expr">2 + 3√3 + 4 = <strong>6 + 3√3</strong></span>.</li>
+          </ol>
+        `
+      },
+      {
+        id: 32,
+        type: 'essay',
+        points: 6,
+        bab: 'Bab 1 • Uraian 2: Pemodelan Pertumbuhan Eksponensial',
+        question: 'Suatu koloni bakteri berkembang biak dengan membelah diri menjadi dua setiap 20 menit. Jika pada pukul 08.00 terdapat <strong>50 bakteri</strong> di dalam wadah penelitian, susunlah model fungsi eksponensialnya dan tentukan banyak bakteri pada pukul <strong>10.00</strong>!',
+        placeholder: 'Tuliskan model P(t), banyak pembelahan, dan hasil akhir jumlah bakteri...',
+        explanation: `
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Diketahui jumlah awal <span class="math-expr">P<sub>0</sub> = 50</span>, faktor pelipatan <span class="math-expr">k = 2</span>, dan periode pembelahan <span class="math-expr">T = 20 menit</span>.</li>
+            <li>Model fungsi eksponensial setelah <span class="math-expr">t</span> menit: <span class="math-expr font-bold">P(t) = 50 × 2<sup>t/20</sup></span>.</li>
+            <li>Dari pukul 08.00 ke 10.00 selang waktunya <span class="math-expr">t = 2 jam = 120 menit</span> (terjadi <span class="math-expr">120/20 = 6</span> kali pembelahan).</li>
+            <li>Substitusi <span class="math-expr">t = 120</span>: <span class="math-expr">P(120) = 50 × 2<sup>6</sup> = 50 × 64 = <strong>3.200 bakteri</strong></span>.</li>
+          </ol>
+        `
+      },
+      {
+        id: 33,
+        type: 'essay',
+        points: 6,
+        bab: 'Bab 2 • Uraian 3: Masalah Kontekstual Barisan & Deret Aritmatika',
+        question: 'Rani menabung setiap minggu dengan nominal yang selalu bertambah tetap. Pada minggu pertama ia menabung <strong>Rp15.000,00</strong>, minggu kedua <strong>Rp20.000,00</strong>, minggu ketiga <strong>Rp25.000,00</strong>, dan seterusnya. Tentukan jenis barisannya, besar tabungan Rani pada <strong>minggu ke-16</strong>, serta <strong>total seluruh tabungan</strong> Rani setelah 16 minggu!',
+        placeholder: 'Tuliskan a, b, perhitungan U16 dan S16 di sini...',
+        explanation: `
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Jenis pola: <strong>Barisan dan Deret Aritmatika</strong> karena pertambahannya tetap, dengan <span class="math-expr">a = 15.000</span> dan <span class="math-expr">b = 5.000</span>.</li>
+            <li>Tabungan minggu ke-16 (<span class="math-expr">U<sub>16</sub></span>): <span class="math-expr">15.000 + (16 − 1) × 5.000 = 15.000 + 75.000 = <strong>Rp90.000,00</strong></span>.</li>
+            <li>Total tabungan 16 minggu (<span class="math-expr">S<sub>16</sub></span>): <span class="math-expr">(16 / 2) × (15.000 + 90.000) = 8 × 105.000 = <strong>Rp840.000,00</strong></span>.</li>
+          </ol>
+        `
+      },
+      {
+        id: 34,
+        type: 'essay',
+        points: 6,
+        bab: 'Bab 2 • Uraian 4: Model Matematika Deret Geometri',
+        question: 'Seutas pita dipotong menjadi <strong>5 bagian</strong> sehingga panjang potongan-potongannya membentuk barisan geometri. Jika panjang potongan terpendek adalah <strong>4 cm</strong> dan potongan terpanjang adalah <strong>64 cm</strong>, tentukan rasio barisan tersebut dan panjang pita mula-mula sebelum dipotong!',
+        placeholder: 'Tuliskan persamaan U5 = a·r^4, nilai rasio r, dan jumlah S5...',
+        explanation: `
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Diketahui <span class="math-expr">n = 5</span>, suku pertama <span class="math-expr">a = 4</span>, dan suku ke-5 <span class="math-expr">U<sub>5</sub> = 64</span>.</li>
+            <li>Mencari rasio (<span class="math-expr">r</span>): <span class="math-expr">U<sub>5</sub> = a · r<sup>4</sup> ⇒ 64 = 4 · r<sup>4</sup> ⇒ r<sup>4</sup> = 16 ⇒ <strong>r = 2</strong></span>.</li>
+            <li>Panjang pita mula-mula (<span class="math-expr">S<sub>5</sub></span>): <span class="math-expr">S<sub>5</sub> = 4(2<sup>5</sup> − 1) / (2 − 1) = 4 × (32 − 1) / 1 = 4 × 31 = <strong>124 cm</strong></span>.</li>
+          </ol>
+        `
+      },
+      {
+        id: 35,
+        type: 'essay',
+        points: 6,
+        bab: 'Bab 3 • Uraian 5: Pengukuran Tinggi Objek dengan Trigonometri',
+        svg: `
+          <svg viewBox="0 0 360 125" class="w-full max-w-sm mx-auto my-2 bg-pinkbrand-50/50 rounded-xl border border-pinkbrand-100 p-2">
+            <rect x="275" y="15" width="24" height="95" fill="#FFE4EF" stroke="#F43F85" stroke-width="1.5" />
+            <line x1="25" y1="110" x2="335" y2="110" stroke="#64748b" stroke-width="1.5" />
+            <!-- Observer -->
+            <circle cx="65" cy="92" r="4" fill="#DB276D" />
+            <line x1="65" y1="96" x2="65" y2="110" stroke="#DB276D" stroke-width="2" />
+            <text x="40" y="104" font-size="9.5" font-weight="bold" fill="#334155">1,6 m</text>
+            <!-- Triangle -->
+            <line x1="65" y1="92" x2="275" y2="92" stroke="#94a3b8" stroke-dasharray="4" />
+            <line x1="65" y1="92" x2="275" y2="18" stroke="#F43F85" stroke-width="2" />
+            <text x="115" y="86" font-size="10.5" font-weight="bold" fill="#DB276D">30°</text>
+            <text x="170" y="105" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">Jarak = 12√3 m</text>
+            <text x="315" y="58" font-size="10" font-weight="bold" fill="#F43F85" text-anchor="middle">x = ?</text>
+          </svg>
+        `,
+        question: 'Seorang pengamat dengan tinggi mata <strong>1,6 meter</strong> berdiri pada jarak <span class="math-expr font-bold">12√3 meter</span> dari kaki sebuah menara. Ia melihat puncak menara dengan sudut elevasi <strong>30°</strong> (seperti pada ilustrasi di atas). Tentukan perbandingan trigonometri yang digunakan serta hitunglah <strong>tinggi menara seluruhnya</strong>!',
+        placeholder: 'Tuliskan perhitungan menggunakan tan 30° dan penjumlahan dengan tinggi pengamat...',
+        explanation: `
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Diketahui jarak mendatar (sisi samping) <span class="math-expr">sa = 12√3 m</span> dan sudut elevasi <span class="math-expr">θ = 30°</span>.</li>
+            <li>Gunakan perbandingan tangen: <span class="math-expr">tan 30° = de / sa ⇒ (1/3)√3 = x / (12√3)</span>.</li>
+            <li>Hitung tinggi menara di atas garis mata (<span class="math-expr">x</span>): <span class="math-expr">x = 12√3 × (1/3)√3 = 4 × 3 = <strong>12 meter</strong></span>.</li>
+            <li>Tinggi menara seluruhnya = <span class="math-expr">12 m + 1,6 m = <strong>13,6 meter</strong></span>.</li>
+          </ol>
+        `
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let userState = {}; // { [id]: { answered: bool, correct: bool, score: number, userAnswer: any, essayText: string } }
+    let activeCategory = 'all';
+
+    function initApp() {
+      const saved = localStorage.getItem('program_matika_state_v1');
+      if (saved) {
+        try {
+          userState = JSON.parse(saved);
+        } catch (e) {
+          userState = {};
+        }
+      }
+      renderQuestions();
+      updateDashboardStats();
+      renderRecapSolutions();
+    }
+
+    function saveState() {
+      localStorage.setItem('program_matika_state_v1', JSON.stringify(userState));
+      updateDashboardStats();
+      renderRecapSolutions();
+    }
+
+    // ==================== TAB & FILTER NAVIGATION ====================
+    function switchMainTab(tabName) {
+      ['materi', 'latihan', 'rekap'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('bg-pinkbrand-500', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-pinkbrand-100');
+      });
+
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-pinkbrand-100');
+      activeBtn.classList.add('bg-pinkbrand-500', 'text-white', 'shadow-sm');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-pinkbrand-500', 'text-white');
+        btn.classList.add('bg-pinkbrand-50', 'text-pinkbrand-700');
+      });
+      const activeBtn = document.getElementById(`cat-${cat}`);
+      activeBtn.classList.remove('bg-pinkbrand-50', 'text-pinkbrand-700');
+      activeBtn.classList.add('bg-pinkbrand-500', 'text-white');
+
+      document.querySelectorAll('.question-card').forEach(card => {
+        if (cat === 'all' || card.dataset.type === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // ==================== RENDER QUESTIONS ====================
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      const sectionHeaders = {
+        1: { title: 'Bagian A: Soal Pilihan Ganda Biasa (1 – 10 Soal)', desc: 'Pilih satu jawaban yang paling tepat (2 poin per soal).' },
+        11: { title: 'Bagian B: Soal Pilihan Ganda Kompleks / MCMA (11 – 20 Soal)', desc: 'Centang semua pernyataan yang bernilai benar — jawaban benar lebih dari satu (3 poin per soal).' },
+        21: { title: 'Bagian C: Soal Benar atau Salah (21 – 30 Soal)', desc: 'Tentukan apakah pernyataan matematika berikut bernilai Benar atau Salah (2 poin per soal).' },
+        31: { title: 'Bagian D: Soal Esai / Uraian Extended Abstract (31 – 35 Soal)', desc: 'Tuliskan langkah penyelesaianmu secara sistematis, lalu periksa dengan kunci pembahasan untuk mengklaim poin (6 poin per soal).' }
+      };
+
+      QUESTIONS.forEach(q => {
+        if (sectionHeaders[q.id]) {
+          const banner = document.createElement('div');
+          banner.dataset.type = q.type;
+          banner.className = 'question-card rounded-2xl bg-pinkbrand-100/80 border border-pinkbrand-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2';
+          banner.innerHTML = `
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-pinkbrand-700">${sectionHeaders[q.id].title}</h3>
+              <p class="text-xs text-pinkbrand-600 font-medium">${sectionHeaders[q.id].desc}</p>
+            </div>
+          `;
+          container.appendChild(banner);
+        }
+
+        const st = userState[q.id] || {};
+        const card = document.createElement('div');
+        card.id = `q-card-${q.id}`;
+        card.dataset.type = q.type;
+        card.className = `question-card bg-white rounded-3xl p-5 sm:p-6 border transition ${
+          st.answered
+            ? st.correct
+              ? 'border-emerald-300 bg-emerald-50/10'
+              : 'border-rose-300 bg-rose-50/10'
+            : 'border-pinkbrand-100'
+        } card-shadow space-y-4`;
+
+        let statusBadge = `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Belum Dijawab • ${q.points} Poin</span>`;
+        if (st.answered) {
+          statusBadge = st.correct
+            ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">✓ Benar (+${st.score} Poin)</span>`
+            : `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">✕ Kurang Tepat (0 Poin)</span>`;
+        }
+
+        let bodyHtml = '';
+
+        // 1. Pilihan Ganda Biasa
+        if (q.type === 'pg') {
+          const letters = ['A', 'B', 'C', 'D', 'E'];
+          bodyHtml = `<div class="space-y-2">`;
+          q.options.forEach((opt, idx) => {
+            const isSelected = st.userAnswer === idx;
+            let optStyle = 'border-pinkbrand-100 hover:border-pinkbrand-300 hover:bg-pinkbrand-50/50 bg-white';
+            if (st.answered) {
+              if (idx === q.correct) {
+                optStyle = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold';
+              } else if (isSelected && idx !== q.correct) {
+                optStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+              } else {
+                optStyle = 'border-slate-100 bg-slate-50/60 opacity-75';
+              }
+            }
+            bodyHtml += `
+              <button onclick="answerPG(${q.id}, ${idx})" ${st.answered ? 'disabled' : ''} class="w-full text-left p-3 rounded-2xl border-2 transition flex items-center gap-3 ${optStyle}">
+                <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                  st.answered && idx === q.correct
+                    ? 'bg-emerald-500 text-white'
+                    : isSelected
+                    ? 'bg-pinkbrand-500 text-white'
+                    : 'bg-pinkbrand-100 text-pinkbrand-700'
+                }">${letters[idx]}</span>
+                <span class="text-sm sm:text-base">${opt}</span>
+              </button>
+            `;
+          });
+          bodyHtml += `</div>`;
+        }
+
+        // 2. Pilihan Ganda Kompleks (MCMA)
+        if (q.type === 'mcma') {
+          const selectedArr = Array.isArray(st.userAnswer) ? st.userAnswer : [];
+          bodyHtml = `<div class="space-y-2">`;
+          q.options.forEach((opt, idx) => {
+            const checked = selectedArr.includes(idx);
+            const isActuallyCorrect = q.correct.includes(idx);
+            let boxStyle = checked
+              ? 'border-pinkbrand-400 bg-pinkbrand-50/70'
+              : 'border-pinkbrand-100 hover:border-pinkbrand-300 bg-white';
+
+            if (st.answered) {
+              if (isActuallyCorrect) {
+                boxStyle = 'border-emerald-400 bg-emerald-50 text-emerald-900';
+              } else if (checked && !isActuallyCorrect) {
+                boxStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+              } else {
+                boxStyle = 'border-slate-100 bg-slate-50/60 opacity-75';
+              }
+            }
+
+            bodyHtml += `
+              <label class="flex items-start gap-3 p-3 rounded-2xl border-2 cursor-pointer transition ${boxStyle}">
+                <input type="checkbox" onchange="toggleMCMA(${q.id}, ${idx})" ${checked ? 'checked' : ''} ${st.answered ? 'disabled' : ''} class="mt-1 w-4 h-4 accent-pinkbrand-500 rounded cursor-pointer" />
+                <span class="text-sm sm:text-base flex-1">${opt}</span>
+                ${
+                  st.answered && isActuallyCorrect
+                    ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-200 text-emerald-800 shrink-0">Pernyataan Benar</span>'
+                    : ''
+                }
+              </label>
+            `;
+          });
+          if (!st.answered) {
+            bodyHtml += `
+              <div class="pt-2">
+                <button onclick="submitMCMA(${q.id})" class="btn-pink text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl">
+                  Cek Jawaban Pilihan Ganda Kompleks
+                </button>
+              </div>
+            `;
+          }
+          bodyHtml += `</div>`;
+        }
+
+        // 3. Benar / Salah
+        if (q.type === 'tf') {
+          const isTrueSelected = st.userAnswer === true;
+          const isFalseSelected = st.userAnswer === false;
+
+          let trueBtnStyle = 'border-pinkbrand-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-slate-700';
+          let falseBtnStyle = 'border-pinkbrand-200 bg-white hover:bg-rose-50 hover:border-rose-300 text-slate-700';
+
+          if (st.answered) {
+            if (q.correct === true) {
+              trueBtnStyle = 'border-emerald-500 bg-emerald-500 text-white shadow-sm';
+              falseBtnStyle = isFalseSelected ? 'border-rose-400 bg-rose-100 text-rose-800' : 'border-slate-100 bg-slate-50 text-slate-400';
+            } else {
+              falseBtnStyle = 'border-emerald-500 bg-emerald-500 text-white shadow-sm';
+              trueBtnStyle = isTrueSelected ? 'border-rose-400 bg-rose-100 text-rose-800' : 'border-slate-100 bg-slate-50 text-slate-400';
+            }
+          }
+
+          bodyHtml = `
+            <div class="grid grid-cols-2 gap-3 max-w-md pt-1">
+              <button onclick="answerTF(${q.id}, true)" ${st.answered ? 'disabled' : ''} class="py-3 px-4 rounded-2xl border-2 font-extrabold text-sm transition flex items-center justify-center gap-2 ${trueBtnStyle}">
+                <span>✓</span> BENAR
+              </button>
+              <button onclick="answerTF(${q.id}, false)" ${st.answered ? 'disabled' : ''} class="py-3 px-4 rounded-2xl border-2 font-extrabold text-sm transition flex items-center justify-center gap-2 ${falseBtnStyle}">
+                <span>✕</span> SALAH
+              </button>
+            </div>
+          `;
+        }
+
+        // 4. Esai / Uraian
+        if (q.type === 'essay') {
+          const draft = st.essayText || '';
+          bodyHtml = `
+            <div class="space-y-3">
+              <textarea id="essay-input-${q.id}" rows="3" placeholder="${q.placeholder}" ${st.answered ? 'readonly' : ''} class="w-full rounded-2xl border-2 border-pinkbrand-200 focus:border-pinkbrand-500 focus:outline-none p-3.5 text-sm text-slate-700 bg-pinkbrand-50/20">${draft}</textarea>
+              ${
+                !st.answered
+                  ? `<div class="flex flex-wrap gap-2">
+                      <button onclick="revealEssayKey(${q.id})" class="btn-pink text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl">
+                        Simpan Jawaban & Lihat Kunci Pembahasan
+                      </button>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        }
+
+        // Explanation Box (Shown after answered)
+        let explanationHtml = '';
+        if (st.answered) {
+          explanationHtml = `
+            <div class="p-4 rounded-2xl bg-pinkbrand-50/90 border border-pinkbrand-200 text-sm text-slate-700 space-y-1.5 animate-pop">
+              <div class="font-extrabold text-pinkbrand-700 flex items-center gap-1.5">
+                <span>💡</span> Kunci & Pembahasan:
+              </div>
+              <div class="leading-relaxed">${q.explanation}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-3.5 py-1 rounded-xl bg-gradient-to-r from-pinkbrand-500 to-rose-400 text-white font-extrabold text-xs sm:text-sm shadow-sm">
+                ${q.id} Soal
+              </span>
+              <span class="text-xs font-bold text-pinkbrand-600">${q.bab}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          ${q.svg ? `<div>${q.svg}</div>` : ''}
+          <div class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+            ${q.question}
+          </div>
+          ${bodyHtml}
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (activeCategory !== 'all') {
+        filterCategory(activeCategory);
+      }
+    }
+
+    // ==================== INTERACTION HANDLERS ====================
+    function answerPG(id, selectedIdx) {
+      const q = QUESTIONS.find(item => item.id === id);
+      if (!q || (userState[id] && userState[id].answered)) return;
+
+      const isCorrect = selectedIdx === q.correct;
+      userState[id] = {
+        answered: true,
+        correct: isCorrect,
+        score: isCorrect ? q.points : 0,
+        userAnswer: selectedIdx
+      };
+      saveState();
+      renderQuestions();
+      showToast(isCorrect ? `Hebat! +${q.points} Poin diperoleh.` : 'Jawaban belum tepat, cek pembahasannya ya!', isCorrect ? '🎉' : '💡');
+    }
+
+    function toggleMCMA(id, optIdx) {
+      if (userState[id] && userState[id].answered) return;
+      if (!userState[id]) userState[id] = { answered: false, userAnswer: [] };
+      const arr = userState[id].userAnswer || [];
+      const pos = arr.indexOf(optIdx);
+      if (pos >= 0) arr.splice(pos, 1);
+      else arr.push(optIdx);
+      userState[id].userAnswer = arr;
+    }
+
+    function submitMCMA(id) {
+      const q = QUESTIONS.find(item => item.id === id);
+      const selected = (userState[id] && userState[id].userAnswer) || [];
+      if (selected.length === 0) {
+        showToast('Pilih minimal satu pernyataan terlebih dahulu!', '⚠️');
+        return;
+      }
+      const sortedSel = [...selected].sort().join(',');
+      const sortedCor = [...q.correct].sort().join(',');
+      const isCorrect = sortedSel === sortedCor;
+
+      userState[id] = {
+        answered: true,
+        correct: isCorrect,
+        score: isCorrect ? q.points : 0,
+        userAnswer: selected
+      };
+      saveState();
+      renderQuestions();
+      showToast(isCorrect ? `Sempurna! +${q.points} Poin diperoleh.` : 'Masih ada pilihan yang belum pas, yuk pelajari kuncinya!', isCorrect ? '🌟' : '💡');
+    }
+
+    function answerTF(id, boolVal) {
+      const q = QUESTIONS.find(item => item.id === id);
+      if (!q || (userState[id] && userState[id].answered)) return;
+
+      const isCorrect = boolVal === q.correct;
+      userState[id] = {
+        answered: true,
+        correct: isCorrect,
+        score: isCorrect ? q.points : 0,
+        userAnswer: boolVal
+      };
+      saveState();
+      renderQuestions();
+      showToast(isCorrect ? `Tepat sekali! +${q.points} Poin.` : 'Kurang tepat, baca pembahasannya di bawah!', isCorrect ? '✨' : '💡');
+    }
+
+    function revealEssayKey(id) {
+      const q = QUESTIONS.find(item => item.id === id);
+      const textarea = document.getElementById(`essay-input-${id}`);
+      const textVal = textarea ? textarea.value.trim() : '';
+
+      if (textVal.length < 3) {
+        showToast('Tuliskan langkah jawabanmu terlebih dahulu sebelum membuka kunci!', '✍️');
+        return;
+      }
+
+      userState[id] = {
+        answered: true,
+        correct: true,
+        score: q.points,
+        essayText: textVal
+      };
+      saveState();
+      renderQuestions();
+      showToast(`Jawaban esai tersimpan! +${q.points} Poin pemahaman.`, '🏆');
+    }
+
+    // ==================== STATS & RECAP ====================
+    function updateDashboardStats() {
+      let totalScore = 0;
+      let totalAnswered = 0;
+      let scorePG = 0, countPG = 0;
+      let scoreMCMA = 0, countMCMA = 0;
+      let scoreTFEssay = 0, countTFEssay = 0;
+
+      QUESTIONS.forEach(q => {
+        const st = userState[q.id];
+        if (st && st.answered) {
+          totalAnswered++;
+          totalScore += st.score || 0;
+          if (q.type === 'pg') { scorePG += st.score; countPG++; }
+          else if (q.type === 'mcma') { scoreMCMA += st.score; countMCMA++; }
+          else { scoreTFEssay += st.score; countTFEssay++; }
+        }
+      });
+
+      document.getElementById('headerScore').textContent = totalScore;
+      document.getElementById('headerProgress').textContent = totalAnswered;
+
+      document.getElementById('recapTotalScore').textContent = totalScore;
+      document.getElementById('recapScorePG').textContent = scorePG;
+      document.getElementById('recapCountPG').textContent = countPG;
+      document.getElementById('recapScoreMCMA').textContent = scoreMCMA;
+      document.getElementById('recapCountMCMA').textContent = countMCMA;
+      document.getElementById('recapScoreTFEssay').textContent = scoreTFEssay;
+      document.getElementById('recapCountTFEssay').textContent = countTFEssay;
+
+      const motEl = document.getElementById('recapMotivation');
+      if (totalAnswered === 0) {
+        motEl.textContent = 'Ayo mulai kerjakan soal latihan untuk mengumpulkan poin belajarmu!';
+      } else if (totalScore >= 85) {
+        motEl.textContent = 'Luar biasa! Pemahamanmu terhadap materi Matematika Kelas X sangat matang dan siap menghadapi PSAS!';
+      } else if (totalScore >= 65) {
+        motEl.textContent = 'Bagus sekali! Terus pelajari pembahasan pada nomor yang masih keliru agar nilaimu semakin maksimal.';
+      } else {
+        motEl.textContent = 'Semangat belajar! Ulangi membaca Modul Materi di Tab 1 dan coba kerjakan kembali latihan soalnya.';
+      }
+    }
+
+    function renderRecapSolutions() {
+      const list = document.getElementById('recapSolutionsList');
+      list.innerHTML = '';
+
+      QUESTIONS.forEach(q => {
+        const st = userState[q.id];
+        const statusText = st && st.answered
+          ? (st.correct ? `<span class="text-emerald-600 font-bold">✓ Benar (+${st.score} Poin)</span>` : `<span class="text-rose-600 font-bold">✕ Salah (0 Poin)</span>`)
+          : `<span class="text-slate-400 font-semibold">Belum dikerjakan</span>`;
+
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-2xl border border-pinkbrand-100 bg-pinkbrand-50/30 space-y-1.5';
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-pinkbrand-600 text-sm">${q.id} Soal <span class="text-xs font-semibold text-slate-500">(${q.bab})</span></span>
+            <span class="text-xs">${statusText}</span>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700">${q.question}</div>
+          <div class="text-xs sm:text-sm text-slate-800 bg-white p-3 rounded-xl border border-pinkbrand-100">
+            <strong class="text-pinkbrand-600">Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    // ==================== RESET & TOAST ====================
+    function openResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      userState = {};
+      localStorage.removeItem('program_matika_state_v1');
+      closeResetModal();
+      renderQuestions();
+      updateDashboardStats();
+      renderRecapSolutions();
+      showToast('Semua poin dan jawaban berhasil di-reset ke 0!', '🔄');
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Interactive SVG Helper in Tab 1
+    function highlightTrigSide(mode) {
+      const sa = document.getElementById('side-sa');
+      const de = document.getElementById('side-de');
+      const mi = document.getElementById('side-mi');
+      const cap = document.getElementById('trigExplorerCaption');
+
+      sa.setAttribute('stroke-width', '3.5');
+      de.setAttribute('stroke-width', '3.5');
+      mi.setAttribute('stroke-width', '3.5');
+      sa.style.opacity = '1';
+      de.style.opacity = '1';
+      mi.style.opacity = '1';
+
+      if (mode === 'sin') {
+        sa.style.opacity = '0.25';
+        de.setAttribute('stroke-width', '6');
+        mi.setAttribute('stroke-width', '6');
+        cap.innerHTML = '<strong class="text-pinkbrand-600">sin θ = de / mi</strong> → Perbandingan Sisi Depan (BC) dengan Sisi Miring (AC).';
+      } else if (mode === 'cos') {
+        de.style.opacity = '0.25';
+        sa.setAttribute('stroke-width', '6');
+        mi.setAttribute('stroke-width', '6');
+        cap.innerHTML = '<strong class="text-amber-600">cos θ = sa / mi</strong> → Perbandingan Sisi Samping (AB) dengan Sisi Miring (AC).';
+      } else if (mode === 'tan') {
+        mi.style.opacity = '0.25';
+        de.setAttribute('stroke-width', '6');
+        sa.setAttribute('stroke-width', '6');
+        cap.innerHTML = '<strong class="text-emerald-600">tan θ = de / sa</strong> → Perbandingan Sisi Depan (BC) dengan Sisi Samping (AB).';
+      } else {
+        cap.innerHTML = 'Klik tombol <strong>Sin θ, Cos θ,</strong> atau <strong>Tan θ</strong> di atas untuk menyorot pasangan sisinya!';
+      }
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
+```
